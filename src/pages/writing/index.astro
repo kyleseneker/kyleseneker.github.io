@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { profile } from '../../data/profile';
+import { getPosts } from '../../lib/substack';
+
+const posts = await getPosts();
+---
+
+<Base title="Writing" description="Essays on the often unspoken work of leading infrastructure teams">
+  <h1>Writing</h1>
+  <p class="page-intro">
+    Essays on the often unspoken work of leading infrastructure teams. New posts go out on <a href={profile.links.substack}>Substack</a>, where you can subscribe.
+  </p>
+  <PostList posts={posts} />
+</Base>

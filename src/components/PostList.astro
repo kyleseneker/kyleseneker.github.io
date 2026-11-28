@@ -1,0 +1,29 @@
+---
+import type { Post } from '../lib/substack';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+const format = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'America/Chicago',
+});
+---
+
+<ul class="posts">
+  {
+    posts.map((post) => (
+      <li>
+        <time datetime={post.date.toISOString()}>{format.format(post.date)}</time>
+        <div>
+          <a href={post.url}>{post.title}</a>
+          {post.subtitle && <p>{post.subtitle}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>

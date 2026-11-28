@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { getPosts } from '../lib/substack';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+
+<Base>
+  <h1 class="visually-hidden">{profile.name}</h1>
+  <section class="intro">
+    <p class="lede">
+      I lead the Compute team for NVIDIA DGX Cloud. We build the automation that turns racks of bare metal into AI
+      infrastructure.
+    </p>
+    <p>
+      I work mostly in Go, Ruby and Python. I write about the messy parts of engineering and leadership, and I build
+      open source tools for Kubernetes and self-hosting on the side.
+    </p>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    <PostList posts={posts} />
+    <p class="more"><a href="/writing/">All writing</a></p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <ul class="projects">
+      {
+        projects.map((project) => (
+          <li>
+            <a href={project.url}>{project.name}</a>
+            <span>{project.description}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
