@@ -225,7 +225,11 @@
   padding: 8px 16px 6px;
   text-align: center;
 }
+.reaction strong { display: block; font: 700 .85em/1.3 var(--display); color: #864218; }
 .scene:has(.reaction.visible) .tooltip { opacity: 0; }
+@media (hover: none) {
+  .no-hints.purring .spot:hover:not(:focus-visible) .point { opacity: 0; }
+}
 @media (max-width: 760px) {
   #office .spot { min-width: 28px; min-height: 29px; }
   .point { width: 12px; border-width: 1px; }

@@ -1,7 +1,7 @@
 import { navigate } from 'astro:transitions/client';
 import { toys } from './toys';
 import { labExtras } from './lab-extras';
-import { monitor, slope } from '../data/room';
+import { monitor, petNames, slope } from '../data/room';
 import { rackControls } from './rack';
 import { movieNight } from './film';
 import { terminal } from './terminal';
@@ -44,13 +44,17 @@ returnButton.className = 'panel-return';
 const saver = document.getElementById('saver')!;
 const nap = document.getElementById('nap')!;
 let hide: number;
-function say(message: string, x = 47, y = 35) {
+function say(message: string, x = 47, y = 35, speaker?: string) {
   if (document.querySelector('dialog[open]')) return;
   clearTimeout(hide);
   office.classList.remove('purring');
   reaction.style.left = x + '%';
   reaction.style.bottom = y + '%';
-  reaction.textContent = message;
+  if (speaker) {
+    const name = document.createElement('strong');
+    name.textContent = speaker;
+    reaction.replaceChildren(name, message);
+  } else reaction.textContent = message;
   reaction.classList.add('visible');
   hide = window.setTimeout(() => {
     reaction.classList.remove('visible');
@@ -333,7 +337,8 @@ function pet(id: keyof typeof pets) {
   const { x, y, replies: usual } = pets[id];
   const inBox = office.dataset.room === 'homelab';
   const replies = id === 'cat' && rack.blackouts() ? alibi : inBox ? ['I took the shortcut.', 'Please keep the box.', 'It’s a very good box.'] : usual;
-  say(replies[pats[id]++ % replies.length], inBox ? 41 : Math.max(25, x/15.36), inBox ? 32 : 100 - y/10.24 + 5);
+  const reply = replies[pats[id]++ % replies.length];
+  say(reply, inBox ? 41 : Math.max(25, x/15.36), inBox ? 36 : 100 - y/10.24 + 5, petNames[id]);
   heart.setAttribute('transform', `translate(${x} ${y})`);
   office.classList.add('purring');
   if (id === 'cat' || id === 'tabby') scratchCat();
@@ -374,7 +379,7 @@ const tricks: Record<string, () => void> = {
   tabby: () => pet('tabby'),
   dog: () => pet('dog'),
   pup: () => pet('pup'),
-  ball: () => say(pats.pup ? 'YES. THAT ONE.' : 'Somewhere, a tail starts up.', 60, 26),
+  ball: () => pats.pup ? say('YES. THAT ONE.', 60, 26, petNames.pup) : say('Somewhere, a tail starts up.', 60, 26),
   plant: () => say(plant[Math.min(drinks++, plant.length - 1)], 53, 72),
   headphones: () => { if (rack.available()) music.toggle(); else open('lab'); },
   computer: () => open('computer'),

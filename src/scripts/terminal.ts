@@ -1,3 +1,4 @@
+import { petNames } from '../data/room';
 import type { rackControls } from './rack';
 
 // This is a room remote. Only the actions below can run.
@@ -42,7 +43,13 @@ export function terminal(office: HTMLElement, open: (id: string) => void, rain: 
         ? `exhibit A\n\nblackouts caused by guest   ${rack.blackouts()}\nblackouts caused by cat     0\n\nsigned, root`
         : 'prrrrp'));
       case 'dog': return print('U・ᴥ・U   you can spell it. i know what w-a-l-k means.');
-      case 'pets': return print('tuxedo cat    logged in as root\norange cat    sleep mode\npit bull mix  dreaming in surround sound\nterrier mix   waiting for input (ball)\n\nTry cat or dog');
+      case 'pets': return print([
+        petNames.cat.padEnd(8) + 'logged in as root',
+        petNames.tabby.padEnd(8) + 'sleep mode',
+        petNames.dog.padEnd(8) + 'dreaming in surround sound',
+        petNames.pup.padEnd(8) + 'waiting for input (ball)',
+        '\nTry cat or dog',
+      ].join('\n'));
       case 'date': return print(document.getElementById('clock')!.textContent + ' in Kansas City');
       case 'rgb': return print('Gaming PC → ' + cycle());
       case 'rain': return rain();

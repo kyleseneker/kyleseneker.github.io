@@ -19,6 +19,8 @@ export const cartTop = project(2720, 550, 660);
 export const officeWindow = { x: 945, y: 94, width: 478, height: 304 };
 export const monitor = { x: 278, y: 393, width: 130, height: 99 };
 
+export const petNames = { cat: 'Ellie', tabby: 'Laney', dog: 'Clover', pup: 'Molly' } as const;
+
 const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago' });
 export function roomCalendar(now: Date) {
   const date = calendar.format(now);

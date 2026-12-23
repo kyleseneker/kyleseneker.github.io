@@ -12,7 +12,7 @@ export const thickness = 24;
 export const models = [
   {
     id: 'cat', title: 'Stowaway',
-    note: 'The cat gets the box the printer came in. You get the cat.',
+    note: 'Ellie gets the box the printer came in. You get the cat.',
     rows: [
       '###.............###',
       '####...........####',

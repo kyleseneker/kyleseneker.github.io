@@ -42,8 +42,8 @@ export function labExtras(office: HTMLElement, say: (message: string, x: number,
       lab.classList.add('pinging');
       packetTimer = window.setTimeout(() => {
         endPing();
-        if (!online || !rack.available()) return say('No route to cat. Check the rack.', 35, 59);
-        const answers = ['pong.', '64 bytes of purr.', 'Request ignored on purpose.', 'Stop pinging me. I live in a box.'];
+        if (!online || !rack.available()) return say('No route to Ellie. Check the rack.', 35, 59);
+        const answers = ['Ellie says pong.', '64 bytes of purr.', 'Request ignored on purpose.', 'Stop pinging me. I live in a box.'];
         say(answers[reply++ % answers.length], 42, 32);
       }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : online ? 950 : 480);
     },
