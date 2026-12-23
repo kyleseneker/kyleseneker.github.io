@@ -1,0 +1,42 @@
+---
+import { center, total } from '../../scripts/wires';
+import '../../styles/power-lines.css';
+---
+<dialog id="wires" aria-labelledby="wires-title">
+  <div class="city">
+    <span class="city-lit"></span>
+    <span id="circuit-date"></span>
+    <h2 id="wires-title">Power lines</h2>
+  </div>
+  <div class="board-wrap">
+    <div class="puzzle-week" role="group" aria-label="Last seven Kansas City puzzles">
+      {Array.from({length:7},() => <button><span></span><b></b></button>)}
+    </div>
+    <div class="board-text">
+      <span id="connection" role="status">Turn the tiles to light up the city.</span>
+      <output id="lit"></output>
+    </div>
+    <div class="board" role="group" aria-label="Power lines. Tap to turn a tile. Use arrows to move and space to turn.">
+      {Array.from({length:total},(_,i) => (
+        <button tabindex={i===center?0:-1}>
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <g class="wire">
+              <path d="M40 40V0"/><path d="M40 40H80"/><path d="M40 40V80"/><path d="M40 40H0"/>
+            </g>
+            <circle cx="40" cy="40" r={i===center ? 17 : 8}/>
+            {i===center && <path class="bolt" d="M42 27 32 42h7l-1 11 10-16h-7Z"/>}
+          </svg>
+        </button>
+      ))}
+    </div>
+    <div class="choices">
+      <button id="nudge">Hint</button>
+      <button id="rewind">Restart</button>
+      <button id="another" class="primary">Free play</button>
+    </div>
+    <div class="links">
+      <span id="week-count"></span>
+      <button data-open="stickers">Sticker book →</button>
+    </div>
+  </div>
+</dialog>

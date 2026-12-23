@@ -1,0 +1,357 @@
+@import './essay.css';
+
+#office h2 {
+  font: 650 clamp(31px,3.2vw,44px)/1.07 var(--display);
+  letter-spacing: -.045em;
+  margin: 0 20px 22px 0;
+}
+#office dialog p { font: 400 1.025rem/1.58 var(--ui); color: var(--ink-2); margin: 0 0 1em; }
+#office dialog p:last-child { margin-bottom: 0; }
+#office dialog .eyebrow, #office legend {
+  color: var(--rust);
+  font: 500 13px/1.4 var(--mono);
+  margin: 0 0 10px;
+  padding: 0;
+}
+#office dialog > .eyebrow { margin-right: 36px; min-height: 24px; }
+#office dialog p a, #office summary { text-decoration: underline; text-underline-offset: 4px; }
+#office summary { cursor: pointer; width: fit-content; font-size: 15px; margin-bottom: 12px; }
+#office details p { font-size: 1rem; }
+@media (max-width: 460px) {
+  #office #work .career li { padding-top: 12px; margin-top: 12px; }
+  #office #work .career p { line-height: 1.45; }
+}
+#office .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  font: 600 15px/1.45 var(--display);
+  padding-top: 18px;
+  margin-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+#office .links > * { display: inline-flex; align-items: center; gap: 3px; }
+#office [data-peer=back]::before { content: '←'; }
+#office [data-peer=next]::after { content: '→'; }
+#office :is(#writing,#projects,#work) { width: min(92vw, 690px); }
+.career { list-style: none; padding: 0; margin: 0; }
+.career li { border-top: 1px solid var(--rule); padding-top: 16px; margin-top: 16px; }
+.career li div { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.career strong { font: 650 20px var(--display); letter-spacing: -.03em; }
+.career span { font: 13px var(--mono); color: var(--rust); }
+#office .career p { font-size: 15px; }
+#office .cv { display: flex; align-items: center; gap: 16px; }
+#office .cv a { font: 600 15px var(--display); display: inline-flex; gap: 6px; align-items: center; }
+#office .cv a:first-child { padding: 10px 14px; background: var(--rust); color: var(--canvas); border-radius: 8px; }
+#office .cv a:first-child:hover { background: var(--rust); }
+#office .posts { font-family: var(--display); }
+.notebook-head { display: flex; align-items: center; gap: 10px; margin: 0 48px 20px 0; }
+#office #writing-title { margin: 0 auto 0 0; }
+#office #writing [data-play] { width: 34px; height: 34px; }
+#office #writing[open] { display: flex; flex-direction: column; }
+#office #writing .pages {
+  position: relative;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  padding-bottom: 22px;
+  mask-image: linear-gradient(black calc(100% - 24px), transparent);
+}
+#office #writing .posts a:focus-visible { outline-offset: 0; }
+#office #writing .title { color: inherit; }
+#office #writing .links { margin-top: 0; }
+#office #contents { margin-right: auto; }
+#office #writing:has(#reader:not([hidden])) { width: min(92vw, 750px); }
+#office #writing .pages:focus-visible { outline-offset: 0; }
+#office #reader { -webkit-font-smoothing: antialiased; padding: 0 6px 6px 0; }
+#office #reading-title:focus { outline: none; }
+#office .essay h1 { font-size: clamp(1.85rem,4.4vw,2.7rem); }
+#office .essay .byline { font-size: .77rem; }
+#office .essay .subtitle { font: 450 1.1em/1.42 var(--display); }
+#office .essay a { text-decoration: underline; text-underline-offset: .2em; }
+#office .essay .prose :is(h2,h3,h4) { font: 620 1.32em/1.2 var(--display); letter-spacing: -.02em; margin: 1.4em 0 .65em; }
+#office .essay .prose h4 { font-size: 1.14em; }
+#office .essay .prose p { color: inherit; font: inherit; margin: 1em 0; }
+#office .essay .prose li p { margin: .5em 0; }
+#office #writing:has(#reader:not([hidden])) .links { position: relative; }
+#office #writing .links::before { content: ''; background: var(--pine); height: 2px; width: var(--progress,0); position: absolute; top: -1px; left: 0; }
+@media (max-width: 420px) {
+  #office .essay { font-size: 1.065rem; line-height: 1.6; }
+  #office #writing .links { font-size: 13px; }
+}
+#office #projects:has([data-project]:not([hidden])) { width: min(92vw, 780px); }
+#office :is(#back-folder, #contents, .panel-return) {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: fit-content;
+  min-height: 30px;
+  color: var(--rust);
+  font: 600 15px/1.35 var(--display);
+}
+#office :is(#back-folder, #contents, .panel-return):hover { text-decoration: underline; text-underline-offset: 4px; }
+#office #back-folder, #office .panel-return { margin: 0 36px 12px 0; }
+#office .panel-return + .eyebrow,
+#office .panel-return + #folder .eyebrow,
+#office #projects:has([data-from$=notes]) #back-folder,
+#office #projects:has(#folder[hidden]) [data-from=computer],
+#office #writing:has(#writing-title[hidden]) [data-from=computer],
+#office #writing:has([data-from=notes]) #contents { display: none; }
+#office #writing .notebook-head .panel-return { margin: 0 auto 0 0; }
+#office #folder .eyebrow { margin-right: 36px; min-height: 24px; }
+.files a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.4; }
+.files a:first-child { border-top: 0; }
+.files strong { display: block; font: 650 19px/1.3 var(--display); letter-spacing: -.04em; margin-bottom: 3px; }
+.files [data-icon="folder"] { fill: #ebaa52; stroke: #673812; stroke-width: 1.4; }
+.files [data-icon="monitor"] { color: var(--pine); }
+.choices, .palette, .transport { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#office :is(.choices,.transport) button:not(.round) {
+  border: 1px solid var(--rule);
+  padding: 8px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  font: 550 14px/1.35 var(--display);
+  border-radius: 9px;
+}
+#office .choices :is(button[aria-pressed="true"],button.primary), #office .transport button.primary { background: var(--rust); color: var(--canvas); }
+#office :is(.choices,.transport) button:not(:disabled):hover { background: var(--rust); color: var(--paper); }
+#office #radio { width: min(94vw, 836px); }
+.radio-body { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px,4vw,44px); }
+#office #radio .eyebrow { min-height: 24px; margin-right: 32px; }
+.radio-options { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.radio-options label { display: flex; align-items: center; gap: 7px; min-height: 28px; font-size: 14px; cursor: pointer; }
+.radio-options input { margin: 0; width: 17px; height: 17px; accent-color: var(--pine); }
+#office #radio #station-info { min-height: 4.74em; }
+#office .presets button {
+  display: grid;
+  grid-template-columns: 18px auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 39px;
+  padding: 4px 10px;
+  font: 15px/1.25 var(--display);
+  text-align: left;
+  border-radius: 6px;
+}
+.presets strong { font-weight: 620; }
+.presets small { color: var(--ink-2); text-align: right; font-size: 13px; }
+.presets span { font: 12px var(--mono); color: var(--ink-3); }
+#office .presets button:hover { background: var(--paper-2); }
+#office .presets [aria-current="true"] { background: var(--well); color: var(--rust); }
+.presets [aria-current="true"] span, .presets button:not([aria-current="true"]) svg { display: none; }
+@media (max-width: 760px) and (min-height: 541px), (max-width: 559px) {
+  #office #radio { width: min(94vw, 550px); }
+  .radio-body { grid-template-columns: 1fr; gap: 16px; }
+  #office #radio .eyebrow { margin-bottom: 4px; }
+  #office #radio h2 { margin-bottom: 14px; }
+  #office #radio .transport { margin-block: 10px; }
+  #office #radio #station-info { font-size: 15px; line-height: 1.45; min-height: 4.35em; margin-bottom: 6px; }
+  .radio-options { min-height: 28px; }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; }
+  #office .presets button { grid-template-columns: 16px 1fr; gap: 2px 5px; min-height: 48px; padding: 5px; font-size: 14px; }
+  .presets small { grid-column: 2; text-align: left; font-size: 12px; }
+  .presets span { font-size: 11px; }
+}
+@media (max-width: 370px) {
+  #office #radio { padding-inline: 15px; }
+  #office .presets button { font-size: 13px; }
+}
+#track > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: 4px; }
+#song-title { font: 500 14px/1.35 var(--display); color: var(--ink); }
+#song-time { font: 12px var(--mono); white-space: nowrap; }
+#seek { display: block; width: 100%; margin: 3px 0 0; accent-color: var(--rust); height: 22px; cursor: pointer; }
+#office .receiver { border-radius: 8px; padding: 16px 20px 10px; background: #131314; color: #ffbf58; box-shadow: inset 0 0 18px #110900; }
+.dial {
+  background: repeating-linear-gradient(90deg, #ffbf585e 0 1px, transparent 1px 2.5%), linear-gradient(90deg, transparent 49%, #ffbf58 49% calc(49% + 2px), transparent 0) 0 100% / 10% 55% repeat-x;
+  height: 22px;
+  margin-bottom: 9px;
+}
+.dial::after { content: ''; display: block; height: 100%; width: 3px; background: #ff754a; box-shadow: 0 0 9px #ff8657; position: relative; left: var(--tuning, 10%); transition: left .3s; }
+#station { font: 500 clamp(16px, 3vw, 20px) var(--mono); }
+#office .transport { margin: 21px 0; flex-wrap: nowrap; }
+#office .transport button:not(.primary) { padding: 0; width: 40px; flex-shrink: 0; border: 0; }
+.transport > svg { margin-left: auto; }
+#volume { width: 42%; min-width: 50px; accent-color: var(--rust); }
+#office .palette { margin: 16px 0 22px; gap: 0; justify-content: space-between; }
+#office [data-color] { width: min(8vw,38px); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--rule); background: var(--paint); }
+#office [data-color][aria-pressed="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+#pad, #print { display: block; width: 100%; height: auto; }
+#pad { image-rendering: pixelated; touch-action: none; cursor: crosshair; }
+#print { box-shadow: 1px 3px 14px #1d13082b; background: white; transform: rotate(-1deg); }
+#shot-name { font-size: 14px; }
+#save-shot { margin-left: auto; white-space: nowrap; }
+
+@media (max-width: 575px) {
+  #office .links { gap: 12px; }
+  #office .transport { gap: 3px; }
+  #office .transport button:not(.primary) { width: 35px; }
+  #office #save-shot { padding-inline: 8px; }
+  #office .files a { gap: 11px; }
+}
+
+#office #computer {
+  padding: 0;
+  width: min(92vw, 800px);
+  background: #202122;
+  color: #fffaf1;
+  border: 2px solid #444445;
+  box-shadow: 0 20px 60px #1212126b;
+  font: 500 14px var(--mono);
+}
+.menubar { display: flex; align-items: center; justify-content: space-between; background: #282929; color: #fff9f0; padding: 15px 56px 15px 18px; }
+#office #computer .close { top: 4px; right: 6px; color: #fff9f0; }
+#office .desktop {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-content: space-between;
+  padding: 18px;
+  min-height: 346px;
+  aspect-ratio: 16/9;
+  width: 100%;
+  overflow: hidden;
+}
+#background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+#office .desktop button:not([hidden]) {
+  display: grid;
+  font: 500 13px var(--mono);
+  color: #fff;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  padding: 10px;
+  width: 112px;
+  text-shadow: 0 1px 2px #1f1720, 0 0 6px #151724;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+#office .desktop button:hover { background: #1b263c52; border-color: #fffc; }
+.desktop [data-icon="folder"] { fill: #f7be61; color: #fcecc2; }
+.desktop [data-icon="book"] { fill: #bb4b29; }
+.desktop :is(svg, img) { filter: drop-shadow(1px 2px 2px #29151a9e); }
+#office .desktop #saver:not([hidden]) { position: absolute; width: 100%; height: 100%; background: #151617; border: none; border-radius: 0; }
+#saver img { position: absolute; animation: bounce-x 4.6s linear infinite alternate, bounce-y 3s linear infinite alternate; }
+@keyframes bounce-x { from {left: 0} to {left: calc(100% - 80px)} }
+@keyframes bounce-y { from {top: 0} to {top: calc(100% - 72px)} }
+#office #capsule summary { margin-bottom: 0; color: var(--rust); }
+#office #capsule p { font-size: 1rem; margin-top: 12px; }
+#office #capsule #delivery-time { margin: 0 0 12px; font-size: .88rem; }
+#seal input { background: transparent; color: inherit; border: 1px solid var(--rule); border-radius: 6px; padding: 9px 12px; width: 100%; font: 16px var(--ui); margin-bottom: 12px; }
+#office #delivery:empty, #office [hidden] { display: none !important; }
+#office [data-object="camera"].mail .point { opacity: 1; background: var(--rust); outline: 4px solid #fff8; }
+@media (max-height: 800px) {
+  #office #camera { width: min(92vw, 445px); padding: 20px; }
+  #office #camera h2 { margin-bottom: 14px; }
+  #office #camera .transport { margin-block: 14px; }
+  #office #camera .links { margin-top: 14px; padding-top: 12px; }
+  #office dialog { padding-block: 22px; }
+  #office h2 { margin-bottom: 16px; }
+  #office .links { margin-top: 16px; padding-top: 14px; }
+}
+@media (max-height: 650px) {
+  #office dialog .panel-return { margin-bottom: 4px; }
+  #office dialog { padding-block: 16px; }
+  #office dialog > .eyebrow { min-height: 28px; margin-bottom: 6px; }
+  #office .links { margin-top: 12px; padding-top: 10px; }
+  #office .close { top: 8px; right: 8px; }
+  #office #camera { padding: 16px; }
+  #office #camera .transport { margin-block: 10px; }
+  #office #camera .links { margin-top: 10px; padding-top: 8px; }
+  #office .receiver { padding: 12px 16px; }
+  #office .transport { margin-block: 14px; }
+}
+@media (max-height: 610px) and (max-width: 549px) {
+  #office dialog:is(#shelf,#ms01,#printer,#camera,#projects) { padding-block: 10px; }
+  #office #shelf #shelf-title, #office #server-name, #office #camera h2 { font-size: 26px; margin-bottom: 8px; }
+  #office #ms01 .drawing-sheet { width: min(100%, 37dvh); }
+  #office #camera:has(#capsule[open]) #print { width: min(100%, 32dvh); margin-inline: auto; }
+  #office #camera .links { font-size: 13px; }
+  #office #projects .story p { line-height: 1.42; font-size: 15px; }
+}
+@media (max-height: 650px) {
+  #office #capsule #seal p { margin: 6px 0; font-size: 14px; line-height: 1.35; }
+  #office #seal input { margin-bottom: 0; }
+}
+
+
+/* One side for the activity, the other for its controls on landscape phones. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 630px) {
+  #office dialog { max-height: calc(100dvh - 16px); }
+  #office dialog h2 { font-size: 26px; }
+  #office .links { gap: 9px 14px; font-size: 13px; }
+  #office :is(#film,#wires,#bench,#scope,#pixels,#records,#stickers,#goodbye)[open] {
+    display: grid;
+    width: var(--compact-width, min(96vw, 800px));
+    padding: 12px;
+    column-gap: 16px;
+    grid-template-columns: minmax(0, 1fr) var(--sidebar, clamp(176px, 34vw, 260px));
+    align-items: center;
+    align-content: safe center;
+  }
+  #office :is(#film,#bench,#scope,#pixels,#stickers,#goodbye) > .eyebrow:not(.panel-return + .eyebrow) {
+    font-size: 12px; margin-bottom: 4px; line-height: 1.3; min-height: 32px; display: flex; align-items: center; gap: 5px;
+  }
+  #office :is(#film,#bench,#scope,#pixels,#stickers,#goodbye) h2 { font-size: 23px; margin-bottom: 10px; }
+  #office #pixels[open] { --sidebar: 172px; --compact-width: min(96vw, 780px, 212px + (100dvh - 48px) * 1.77); }
+  #pad { grid-area: 1 / 1 / 5; }
+  #office #pixels .palette { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; justify-items: center; margin: 0 0 8px; }
+  #office #pixels [data-color] { width: clamp(24px,8dvh,34px); }
+  #office #pixels .choices { gap: 4px; }
+  #office #pixels .choices button { flex: auto; padding: 5px; font-size: 12px; min-height: 32px; }
+  #office #camera { width: min(94vw, 710px); }
+  #office #camera[open] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; align-items: center; padding: 12px; }
+  #office #camera h2 { grid-area: 1 / 2; margin: 0 36px 6px 0; }
+  #office #camera .panel-return { grid-area: 1 / 1; margin: 0; }
+  #office #camera .postcard-photo { grid-area: 1 / 1 / 4; }
+  #office #camera .panel-return ~ .postcard-photo { grid-row-start: 2; }
+  #office #camera #print { width: min(100%, 68dvh); margin-inline: auto; }
+  #office #camera .transport { flex-wrap: wrap; margin: 10px 0 0; gap: 4px; }
+  #office #camera #save-shot { padding-inline: 7px; font-size: 13px; }
+  #office #camera .links { gap: 6px; justify-content: space-between; font-size: 12px; }
+  #office .panel-return { font-size: 13px; }
+  #office :is(#projects,#writing) { padding: 12px 16px; }
+  #office #back-folder { margin-bottom: 4px; }
+  #office #projects .story p { line-height: 1.4; font-size: 15px; margin-bottom: .6rem; }
+  #office #projects .sources { gap: .5rem 1rem; margin-top: .5rem; }
+  #office .notebook-head { margin-bottom: 8px; }
+  #office #computer { width: min(94vw, 800px, (100dvh - 72px) * 1.7778); }
+  #office #computer .desktop { min-height: 230px; padding: 8px; }
+  #office #computer .desktop button:not(#saver) { padding: 4px; }
+  #office #computer .desktop :is(svg,img) { width: 28px; height: 28px; }
+  #office #radio .eyebrow { margin-bottom: 0; }
+  #office #radio h2 { margin-bottom: 10px; }
+  #office #radio .receiver { padding: 8px 14px 5px; }
+  #office #radio .dial { height: 12px; margin-bottom: 4px; }
+  #track > div { margin-top: 0; }
+  #song-title, #song-time { font-size: 12px; }
+  #office #radio .transport { margin-block: 9px; }
+  #office #radio #station-info { font-size: 14px; line-height: 1.4; margin-bottom: 6px; min-height: 4.2em; }
+}
+@media (min-width: 560px) and (max-height: 540px) {
+  #office #radio { padding: 14px; }
+  .radio-body { gap: 14px; grid-template-columns: 1fr 1.15fr; }
+  #office #radio .eyebrow { margin: 0 0 5px; }
+  #office #radio .radio-body > :last-child .eyebrow { min-height: 35px; }
+  #office .presets button { min-height: 43px; font-size: 13px; }
+  #office #radio .links { margin-top: 6px; padding-top: 8px; }
+  #office #radio .transport { gap: 3px; }
+  #office #radio #station { font-size: clamp(15px, 2.6vw, 19px); }
+}
+@media (max-width: 760px) and (max-height: 740px) and (orientation: portrait) {
+  #office #radio .receiver { padding: 10px 16px; }
+  #office #radio .dial { height: 16px; margin-bottom: 6px; }
+  #office #radio #station-info { font-size: 14px; line-height: 1.4; min-height: 4.2em; }
+  #office #radio .links { font-size: 13px; margin-top: 10px; padding-top: 10px; }
+  .radio-body { gap: 8px; }
+}

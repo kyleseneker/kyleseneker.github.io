@@ -1,0 +1,67 @@
+---
+import { slope } from '../../data/room';
+import { teams } from '../../data/pennants';
+---
+<defs>
+  <linearGradient id="wool" x1="0" y1="0" x2=".18" y2="1">
+    <stop stop-color="#ffc070" stop-opacity=".16"/>
+    <stop offset=".45" stop-color="#ffe5c4" stop-opacity=".025"/>
+    <stop offset="1" stop-color="#240e00" stop-opacity=".28"/>
+  </linearGradient>
+  <radialGradient id="pin" cx=".3" cy=".25" r=".68">
+    <stop stop-color="#fff5be"/><stop offset=".5" stop-color="#c48c46"/><stop offset="1" stop-color="#59391f"/>
+  </radialGradient>
+  <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse">
+    <path d="M0 0h1v1H0zM1 2h1v1H1z" fill="#ffeec9" opacity=".15"/>
+  </pattern>
+  <path id="felt" d="M15 2 190 45 15 88Z"/>
+  <g id="pennant-base">
+    <path fill="var(--trim)" d="M19 11 0 6l4 6-3 4 18 5Zm0 58L1 74l3 4-4 6 19-5Z"/>
+    <use href="#felt" fill="var(--felt)"/>
+    <path d="M17 3 187 45 17 87V79L172 45 17 11Z" fill="var(--trim)"/>
+    <path d="M19 8 174 45 19 82" fill="none" stroke="#fff1cb" stroke-width="1.3" stroke-dasharray="2.4 1.5"/>
+    <path d="M14 1h11v88H14z" fill="#ebd8ad"/>
+    <path d="M16 2v85m7-85v85" stroke="#765537" stroke-dasharray="1 2"/>
+    <path fill="#fff2cd" d="M34 23h16v6h-3v12l10-12h-3v-6h16v6h-4L54 43l13 18h4v6H54v-6h3L47 48v13h3v6H34v-6h4V29h-4Z"/>
+  </g>
+  <g id="pennant-top">
+    <use href="#felt" fill="url(#wool)"/><use href="#felt" fill="url(#weave)"/>
+    <g fill="url(#pin)">
+      <circle cx="19.5" cy="10" r="3"/><circle cx="19.5" cy="80" r="3"/><circle cx="173" cy="45" r="2.3"/>
+    </g>
+  </g>
+  <g id="pennant-ku" style="--felt:#1645a1;--trim:#e23841">
+    <use href="#pennant-base"/>
+    <path transform="translate(2)" fill="#fff2cd" d="M72 28h14v6h-3v20l2 2h5l2-2V34h-3v-6h14v6h-3v22l-6 6H81l-6-6V34h-3Z"/>
+    <path d="m121 34 3.2 7.2 7.8.5-6 5.4 1.8 7.7-6.8-4.2-6.8 4.2 1.8-7.7-6-5.4 7.8-.5Z" fill="#ffcb4e"/>
+    <use href="#pennant-top"/>
+  </g>
+  <g id="sport-football" transform="rotate(-30)">
+    <path d="M-14 0Q0-18 14 0-1 18-14 0Z" fill="#fff0d1"/>
+    <path d="M-8-5V5M8-5V5M-5 0H5M0-3v6M-3-3v6M3-3v6" stroke="#73341e" stroke-width="1.6"/>
+  </g>
+  <g id="sport-baseball">
+    <circle r="11" fill="#fff0d1"/>
+    <path d="M-7-8Q2 0-7 8M7-8Q-2 0 7 8" fill="none" stroke="#aa2b21" stroke-width="2" stroke-dasharray="2 1"/>
+  </g>
+  <g id="sport-soccer">
+    <circle r="11" fill="#fff0d1"/>
+    <path d="M0-5 5-1 3 5H-3L-5-1ZM0-7-4-10H4ZM6-2 8-7 11-1ZM4 6 9 5 5 10ZM-4 6-9 5-5 10ZM-6-2-8-7-11-1Z" fill="#282026"/>
+  </g>
+  <g id="sport-puck" transform="rotate(-18)">
+    <path d="M-11-3Q0-12 11-3V6Q0 13-11 6Z" fill="#1d2130" stroke="#fff0d1" stroke-width="1.8"/>
+    <path d="M-11-3Q0 5 11-3" fill="none" stroke="#fff0d1" stroke-width="1.8"/>
+  </g>
+  {teams.map(team => (
+    <g id={`pennant-${team.id}`} style={`--felt:${team.felt};--trim:${team.trim}`}>
+      <use href="#pennant-base"/>
+      <path transform="translate(2)" fill="#fff2cd" d="M78 28h16l6 6v7h-8v-4l-2-2h-8l-2 2v16l2 2h8l2-2v-4h8v7l-6 6H78l-6-6V34Z"/>
+      <use href={`#sport-${team.ball}`} x="121" y="45"/>
+      <use href="#pennant-top"/>
+    </g>
+  ))}
+</defs>
+<g class="wall-flags" transform={`matrix(.77 ${.77*slope} 0 .85 779 64)`}>
+  <use href="#pennant-ku"/>
+  <use id="kc-flag" href="#pennant-chiefs" y="109"/>
+</g>

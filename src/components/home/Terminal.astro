@@ -1,0 +1,42 @@
+<dialog id="terminal" aria-labelledby="terminal-name">
+  <div class="menubar"><strong id="terminal-name">guest@kyle · ~/office</strong></div>
+  <div class="console">
+    <div class="history" role="log" aria-label="Terminal history" tabindex="0">
+      <div>root@kyle ~ # <strong>jjjjjjjjjjjjjjjjj</strong></div>
+      <div>Type <strong>help</strong> or tap a command.</div>
+      <div class="prompt">ls</div>
+      <div>desktop/  projects/  writing/  radio/  stickers/  window/  lab/</div>
+    </div>
+    <form autocomplete="off">
+      <label class="prompt" for="command"><span class="visually-hidden">Room command</span></label>
+      <input id="command" type="text" maxlength="72" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"/>
+      <button type="submit" aria-label="Run command">↵</button>
+    </form>
+    <div class="shortcuts">
+      {['help', 'status', 'rack', 'pets', 'rules', 'clear'].map(command => <button data-command={command}>{command}</button>)}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  :global(#office) #terminal { width: min(94vw,640px); padding: 0; font: 500 14px/1.75 var(--mono); background: #121314; }
+  :global(#office) #terminal :global(.close) { top: 6px; right: 7px; }
+  .console { padding: 20px clamp(15px,4vw,25px); }
+  .history { height: clamp(100px,34dvh,270px); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #efe7d9; scrollbar-width: thin; }
+  .history :global(.prompt):first-child { margin-top: 0; }
+  .history strong { color: #ff946b; }
+  .console :global(.prompt) { color: #ffca73; }
+  .history :global(.prompt) { margin-top: .8em; }
+  .console :global(.prompt)::before { content: '❯  '; color: #ff8552; }
+  form { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--rule); }
+  :global(#office) #command { width: 100%; min-width: 0; font: 16px var(--mono); color: var(--rust); border: 0; background: none; caret-color: currentColor; }
+  :global(#office) #command:focus { outline: 0; }
+  form:focus-within { border-color: var(--pine); }
+  .shortcuts { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+  :global(#office) .console button { font: 500 13px var(--mono); border-radius: 6px; background: #303132; padding: 9px 13px; }
+  @media (max-width: 460px) {
+    .shortcuts { display: grid; grid-template-columns: repeat(3, 1fr); }
+    :global(#office) #terminal { font-size: 12px; }
+    :global(#office) .console button { font-size: 12px; padding: 10px; }
+  }
+</style>

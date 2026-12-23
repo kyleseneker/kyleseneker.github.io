@@ -1,0 +1,455 @@
+---
+// Minisforum MS-01, top view with the lid off. Simplified composite: parts from both sides of the
+// board are shown in one plan; the CPU cooler and fans are drawn as hidden lines over the package.
+// Drawing units: 1000 units = 300 mm, so 10/3 units per mm. All part geometry below is in mm from
+// the chassis' outer rear-left corner (rear wall along the top edge, front panel along the bottom).
+import Sheet from './kit/Sheet.astro';
+import Callout from './kit/Callout.astro';
+import Dim from './kit/Dim.astro';
+
+const W = 1000;
+const H = 800;
+const K = 10 / 3;
+const X0 = 90;
+const Y0 = 108;
+const n = (v: number) => Math.round(v * 100) / 100;
+const X = (mm: number) => n(X0 + mm * K);
+const Y = (mm: number) => n(Y0 + mm * K);
+const L = (mm: number) => n(mm * K);
+const R = (x: number, y: number, w: number, h: number) => ({ x: X(x), y: Y(y), width: L(w), height: L(h) });
+const box = (x: number, y: number, w: number, h: number) => `M${X(x)} ${Y(y)}h${L(w)}v${L(h)}h${-L(w)}z`;
+const arc = (r: number, sweep: 0 | 1, x: number, y: number) => `A${L(r)} ${L(r)} 0 0 ${sweep} ${X(x)} ${Y(y)}`;
+const P = (x: number, y: number) => `${X(x)} ${Y(y)}`;
+const polar = (cx: number, cy: number, r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return P(cx + r * Math.cos(a), cy + r * Math.sin(a));
+};
+const circlePath = (cx: number, cy: number, r: number) =>
+  `M${X(cx - r)} ${Y(cy)}${arc(r, 1, cx + r, cy)}${arc(r, 1, cx - r, cy)}z`;
+
+// ---- chassis ----
+const OW = 196; // outer width (mm)
+const OD = 189; // outer depth (mm)
+const WALL = 2;
+const wallPath = `${box(0, 0, OW, OD)} ${box(WALL, WALL, OW - 2 * WALL, OD - 2 * WALL)}`;
+const ventSlots = Array.from({ length: 11 }, (_, i) => box(149 + i * 3.9, 0.55, 2.2, 0.9)).join(' ');
+const bracket = { x: 3, w: 79 };
+
+// board mounting screws
+const screws = [
+  [110, 22],
+  [50, 51],
+  [163, 107],
+  [8, 162],
+  [178, 172],
+] as const;
+const screwCross = screws
+  .map(([x, y]) => `M${X(x - 1.6)} ${Y(y)}H${X(x + 1.6)}M${X(x)} ${Y(y - 1.6)}V${Y(y + 1.6)}`)
+  .join('');
+
+// ---- rear I/O (plan view of the connector bodies) ----
+const sfp = { x: 5, w: 29.4, d: 47 };
+const sfpVents = [0, 1].map((i) => R(sfp.x + 2.2 + i * 14.7, 22, 10.3, 21)).map((r) => r);
+const sfpFingers = Array.from({ length: 19 }, (_, i) => {
+  const x = sfp.x + 0.9 + i * 1.5;
+  return `M${X(x)} ${Y(2.2)}l${L(0.5)} ${L(2.6)}l${L(0.5)} ${-L(2.6)}`;
+}).join('');
+const rj45 = [38, 56].map((x) => ({ x, w: 16, d: 21 }));
+const usb4 = [76, 87].map((x) => ({ x, w: 9, d: 8 }));
+const hdmi = { x: 100, w: 15, d: 12 };
+const usbA = { x: 119, w: 14, d: 16 };
+const dc = { x: 137, w: 9, d: 14 };
+const i226 = [42.5, 60.5];
+const x710 = { x: 86, y: 26, s: 18 };
+const passives = [
+  ...Array.from({ length: 6 }, (_, i) => box(x710.x + 2 + i * 2.6, x710.y + x710.s + 1.4, 1.2, 0.7)),
+  ...Array.from({ length: 6 }, (_, i) => box(x710.x + x710.s + 1.4, x710.y + 2 + i * 2.6, 0.7, 1.2)),
+  ...[42.5, 60.5].flatMap((x) => [box(x + 8.2, 28, 0.7, 1.2), box(x + 8.2, 30.4, 0.7, 1.2), box(x + 1, 35.2, 1.2, 0.7), box(x + 3.4, 35.2, 1.2, 0.7)]),
+].join(' ');
+
+// ---- front I/O ----
+const front = [
+  { x: 27, w: 13, d: 14 },
+  { x: 43, w: 13, d: 14 },
+  { x: 60, w: 13, d: 14 },
+];
+
+// ---- PCIe x16 slot (empty) ----
+const pcie = { x: 4, y: 55, w: 7.5, len: 89 };
+const envelope = { x: pcie.x + pcie.w, y: 2.5, w: 68.9, h: 157.5 };
+
+// ---- M.2 slots ----
+const m2 = [13, 37, 61].map((x, i) => ({ x, i: i + 1, cx: x + 11 }));
+const M2Y = 56; // socket rear edge
+const CARD = { y: M2Y + 5.5, len: 80 };
+
+// ---- CPU ----
+const pkg = { x: 100, y: 70, w: 50, h: 25 };
+const slot = { w: 45, h: 36 };
+const dieC = { cx: 118, cy: 82.5 };
+const slotX = n(X(dieC.cx) - slot.w / 2);
+const slotY = n(Y(dieC.cy) - slot.h / 2);
+const pch = { x: 133, y: 79.5, w: 8, h: 6 };
+// die-side capacitors along the long edges of the substrate
+const caps = [
+  ...Array.from({ length: 14 }, (_, i) => box(pkg.x + 4 + i * 3.1, pkg.y + 1.6, 1.4, 0.8)),
+  ...Array.from({ length: 14 }, (_, i) => box(pkg.x + 4 + i * 3.1, pkg.y + pkg.h - 2.4, 1.4, 0.8)),
+  ...Array.from({ length: 5 }, (_, i) => box(pkg.x + 1.6, pkg.y + 6 + i * 3, 0.8, 1.4)),
+].join(' ');
+const pin1 = `M${P(pkg.x + 0.8, pkg.y + 0.8)}L${P(pkg.x + 3.6, pkg.y + 0.8)}L${P(pkg.x + 0.8, pkg.y + 3.6)}z`;
+// VRM chokes beside the package
+const chokes = [64, 72.5, 81, 89.5].map((y) => ({ x: 87.5, y }));
+
+// ---- cooler (hidden) ----
+const plate = { x: 98, y: 63, w: 56, h: 39 };
+const pipeA = [
+  `M${P(103, 64.5)}H${X(172)}${arc(4, 0, 176, 60.5)}V${Y(6)}H${X(181)}V${Y(60.5)}${arc(9, 1, 172, 69.5)}`,
+  `H${X(103)}${arc(2.5, 1, 103, 64.5)}z`,
+].join('');
+const pipeB = [
+  `M${P(103, 95.5)}H${X(179)}${arc(4, 0, 183, 91.5)}V${Y(6)}H${X(188)}V${Y(91.5)}${arc(9, 1, 179, 100.5)}`,
+  `H${X(103)}${arc(2.5, 1, 103, 95.5)}z`,
+].join('');
+const fins = { x: 146, y: 3, w: 46, h: 15 };
+const finLines = Array.from({ length: 28 }, (_, i) => {
+  const x = fins.x + 1.4 + i * 1.6;
+  return `M${X(x)} ${Y(fins.y + 0.6)}V${Y(fins.y + fins.h - 0.6)}`;
+}).join('');
+
+// CPU blower: scroll housing that opens toward the fin stack at the rear vent
+const blower = { cx: 163, cy: 40 };
+const scroll = (() => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    const deg = -70 + 250 * t;
+    pts.push(polar(blower.cx, blower.cy, 12 + 4 * t, deg));
+  }
+  const a = (-70 * Math.PI) / 180;
+  const sx = blower.cx + 12 * Math.cos(a);
+  return `M${X(sx)} ${Y(19)}L${pts.join('L')}L${X(blower.cx - 16)} ${Y(19)}`;
+})();
+const blades = (cx: number, cy: number, r0: number, r1: number, count: number, sweep: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const d = (360 / count) * i;
+    return `M${polar(cx, cy, r0, d)}Q${polar(cx, cy, (r0 + r1) / 2, d + sweep * 0.35)} ${polar(cx, cy, r1, d + sweep)}`;
+  }).join('');
+const blowerBlades = blades(blower.cx, blower.cy, 5.2, 9.6, 11, 28);
+const ssdFan = { cx: 60, cy: 118, r: 17 };
+const ssdBlades = blades(ssdFan.cx, ssdFan.cy, 5.8, 15.5, 7, 42);
+
+// ---- memory ----
+const dimms = [117, 154].map((y) => ({ x: 88, y, w: 69.6, h: 30 }));
+const dimmOutline = (d: { x: number; y: number; w: number; h: number }) => {
+  const ny = d.y + 13;
+  const x1 = d.x + d.w;
+  const y1 = d.y + d.h;
+  return [
+    `M${P(d.x, d.y)}H${X(x1)}V${Y(ny - 1.6)}${arc(1.6, 0, x1, ny + 1.6)}V${Y(y1)}`,
+    `H${X(d.x)}V${Y(ny + 1.6)}${arc(1.6, 0, d.x, ny - 1.6)}z`,
+  ].join('');
+};
+const chipX = [2.5, 10, 17.5, 25, 39.5, 47, 54.5, 62];
+const dimmChips = dimms.map((d) => chipX.map((cx) => box(d.x + cx, d.y + 9, 6.6, 10)).join(' '));
+
+// ---- Wi-Fi (M.2 2230, E key) ----
+const wifi = { x: 166, y: 116, w: 22, h: 30 };
+
+// ---- labels ----
+const RT = 790; // right-hand label column
+const top1 = 50;
+const top2 = 78;
+---
+
+<Sheet
+  w={W}
+  h={H}
+  label="Top view of the Minisforum MS-01 mini PC with the lid removed: Core i9-13900H with its heat-pipe cooler and fans shown dashed, two DDR5 SO-DIMMs, a WD Black SN850X in M.2 slot 1, two empty M.2 slots, an empty PCIe slot, the Wi-Fi card and the rear ports"
+>
+  <!-- board -->
+  <rect class="t f2" {...R(3, 3, OW - 6, OD - 6)}></rect>
+  <g class="screws">
+    {screws.map(([x, y]) => <circle class="t fp" cx={X(x)} cy={Y(y)} r={L(2.8)} />)}
+    {screws.map(([x, y]) => <circle class="x" cx={X(x)} cy={Y(y)} r={L(1.9)} />)}
+    <path class="t" d={screwCross}></path>
+  </g>
+
+  <!-- VRM chokes -->
+  <g class="vrm">
+    {chokes.map((c) => <rect class="t fp" {...R(c.x, c.y, 6.5, 6.5)} />)}
+    <path class="x" d={chokes.map((c) => `M${P(c.x + 1.2, c.y + 1.2)}L${P(c.x + 5.3, c.y + 5.3)}M${P(c.x + 5.3, c.y + 1.2)}L${P(c.x + 1.2, c.y + 5.3)}`).join('')}></path>
+  </g>
+
+  <!-- rear I/O: 10G SFP+ (Intel X710) -->
+  <g data-part="sfp">
+    <rect class="o fp" {...R(sfp.x, WALL, sfp.w, sfp.d)}></rect>
+    {sfpVents.map((r) => <rect fill="url(#h-dots)" {...r} />)}
+    <path class="t" d={`M${X(sfp.x + 14.7)} ${Y(WALL)}V${Y(WALL + sfp.d)}M${X(sfp.x)} ${Y(6.2)}H${X(sfp.x + sfp.w)}`}></path>
+    <path class="x" d={sfpFingers}></path>
+    {[0, 1].map((i) => <rect class="t" {...R(sfp.x + 4.2 + i * 14.7, 9, 6.3, 7)} />)}
+    <rect class="o fp" {...R(x710.x, x710.y, x710.s, x710.s)}></rect>
+    <rect class="t f3" {...R(x710.x + 5, x710.y + 5, 8, 8)}></rect>
+    <path class="x" d={passives}></path>
+    <text class="xs m fine" x={X(x710.x + 9)} y={Y(x710.y + x710.s - 1.4)} text-anchor="middle">X710</text>
+    <rect class="glow" {...R(sfp.x, WALL, sfp.w, sfp.d)}></rect>
+    <rect class="glow" {...R(x710.x, x710.y, x710.s, x710.s)}></rect>
+  </g>
+
+  <!-- rear I/O: 2.5G RJ45 (Intel I226-V, I226-LM) -->
+  <g data-part="rj45">
+    {
+      rj45.map((j) => (
+        <g>
+          <rect class="o fp" {...R(j.x, WALL, j.w, j.d)} />
+          <path class="t" d={`M${X(j.x)} ${Y(5.6)}H${X(j.x + j.w)}M${X(j.x + 4)} ${Y(9)}H${X(j.x + 12)}V${Y(17)}H${X(j.x + 4)}z`} />
+        </g>
+      ))
+    }
+    {i226.map((x) => <rect class="t fp" {...R(x, 27, 7, 7)} />)}
+    {i226.map((x) => <circle class="fi" cx={X(x + 1.2)} cy={Y(28.2)} r="0.9" />)}
+    {rj45.map((j) => <rect class="glow" {...R(j.x, WALL, j.w, j.d)} />)}
+  </g>
+
+  <!-- rear I/O: USB4, HDMI, USB 3.2, DC in -->
+  <g class="io">
+    {
+      usb4.map((p) => (
+        <g>
+          <rect class="o fp" {...R(p.x, WALL, p.w, p.d)} />
+          <rect class="t" rx={L(1.2)} {...R(p.x + 1.5, WALL + 1.2, p.w - 3, 2.6)} />
+        </g>
+      ))
+    }
+    <rect class="o fp" {...R(hdmi.x, WALL, hdmi.w, hdmi.d)}></rect>
+    <path class="t" d={`M${X(hdmi.x)} ${Y(5.2)}H${X(hdmi.x + hdmi.w)}M${X(hdmi.x + 2)} ${Y(8.5)}H${X(hdmi.x + hdmi.w - 2)}`}></path>
+    <rect class="o fp" {...R(usbA.x, WALL, usbA.w, usbA.d)}></rect>
+    <path class="t" d={`M${X(usbA.x)} ${Y(5.4)}H${X(usbA.x + usbA.w)}M${X(usbA.x + 2)} ${Y(10.5)}H${X(usbA.x + usbA.w - 2)}`}></path>
+    <rect class="o fp" {...R(dc.x, WALL, dc.w, dc.d)}></rect>
+    <circle class="t" cx={X(dc.x + dc.w / 2)} cy={Y(9.5)} r={L(2.6)}></circle>
+  </g>
+
+  <!-- front I/O -->
+  <g class="front-io">
+    <rect class="o fp" {...R(6, OD - WALL - 6, 6, 6)}></rect>
+    <circle class="t" cx={X(9)} cy={Y(OD - WALL - 3)} r={L(1.9)}></circle>
+    <rect class="o fp" {...R(16, OD - WALL - 11, 6, 11)}></rect>
+    <circle class="t" cx={X(19)} cy={Y(OD - WALL - 5)} r={L(1.6)}></circle>
+    {
+      front.map((p) => (
+        <g>
+          <rect class="o fp" {...R(p.x, OD - WALL - p.d, p.w, p.d)} />
+          <path class="t" d={`M${X(p.x)} ${Y(OD - WALL - 3.4)}H${X(p.x + p.w)}`} />
+        </g>
+      ))
+    }
+  </g>
+
+  <!-- M.2 slots -->
+  <g class="m2">
+    {
+      m2.map((s) => (
+        <g>
+          <rect class="o fp" {...R(s.x - 1, M2Y, 24, 5.5)} />
+          <path class="t" d={`M${X(s.x + 1)} ${Y(M2Y + 2.75)}H${X(s.x + 15.5)}M${X(s.x + 17.5)} ${Y(M2Y + 2.75)}H${X(s.x + 21)}`} />
+        </g>
+      ))
+    }
+    {
+      m2.slice(1).map((s) => (
+        <g>
+          <rect class="hl" {...R(s.x, CARD.y, 22, CARD.len)} />
+          <circle class="t fp" cx={X(s.cx)} cy={Y(CARD.y + CARD.len)} r={L(2.6)} />
+          <circle class="t" cx={X(s.cx)} cy={Y(CARD.y + CARD.len)} r={L(1.1)} />
+          <text
+            class="xs"
+            x={X(s.cx + 1.4)}
+            y={Y(CARD.y + 5)}
+            text-anchor="end"
+            transform={`rotate(-90 ${X(s.cx + 1.4)} ${Y(CARD.y + 5)})`}
+          >
+            {`M.2 slot ${s.i} · empty`}
+          </text>
+        </g>
+      ))
+    }
+  </g>
+
+  <!-- M.2 slot 1: WD Black SN850X 2 TB -->
+  <g data-part="nvme">
+    <path
+      class="o fp"
+      d={`M${P(m2[0].x, CARD.y)}H${X(m2[0].x + 22)}V${Y(CARD.y + CARD.len)}H${X(m2[0].cx + 1.8)}${arc(1.8, 0, m2[0].cx - 1.8, CARD.y + CARD.len)}H${X(m2[0].x)}z`}
+    ></path>
+    <rect class="t f3" {...R(m2[0].cx - 5, CARD.y + 3, 10, 10)}></rect>
+    <rect class="t" {...R(m2[0].x + 1.2, CARD.y + 15, 19.6, 62)}></rect>
+    <circle class="o fp" cx={X(m2[0].cx)} cy={Y(CARD.y + CARD.len)} r={L(2.6)}></circle>
+    <path class="t" d={`M${X(m2[0].cx - 1.5)} ${Y(CARD.y + CARD.len)}H${X(m2[0].cx + 1.5)}M${X(m2[0].cx)} ${Y(CARD.y + CARD.len - 1.5)}V${Y(CARD.y + CARD.len + 1.5)}`}></path>
+    <text
+      class="s"
+      x={X(m2[0].cx - 1)}
+      y={Y(CARD.y + 46)}
+      text-anchor="middle"
+      transform={`rotate(-90 ${X(m2[0].cx - 1)} ${Y(CARD.y + 46)})`}
+    >
+      WD Black SN850X
+    </text>
+    <text
+      class="xs fine"
+      x={X(m2[0].cx + 5)}
+      y={Y(CARD.y + 46)}
+      text-anchor="middle"
+      transform={`rotate(-90 ${X(m2[0].cx + 5)} ${Y(CARD.y + 46)})`}
+    >
+      2 TB · M.2 slot 1 · 2280
+    </text>
+    <rect class="glow" {...R(m2[0].x, CARD.y, 22, CARD.len)}></rect>
+  </g>
+
+  <!-- CPU: Core i9-13900H, BGA, soldered -->
+  <g data-part="cpu">
+    <rect class="o fp" {...R(pkg.x, pkg.y, pkg.w, pkg.h)}></rect>
+    <path class="x" d={caps}></path>
+    <path class="fi" d={pin1}></path>
+    <rect class="o f3" x={slotX} y={slotY} width={slot.w} height={slot.h}></rect>
+    <rect class="t f3" {...R(pch.x, pch.y, pch.w, pch.h)}></rect>
+    <rect class="glow" {...R(pkg.x, pkg.y, pkg.w, pkg.h)}></rect>
+  </g>
+
+  <!-- memory: 2 x 32 GB DDR5-5200 SO-DIMM -->
+  <g data-part="ram">
+    {
+      dimms.map((d, i) => (
+        <g>
+          <rect class="o f3" {...R(d.x - 3, d.y - 6, d.w + 6, 6)} />
+          <path class="t" d={`M${X(d.x - 1)} ${Y(d.y - 3)}H${X(d.x + 44)}M${X(d.x + 46)} ${Y(d.y - 3)}H${X(d.x + d.w + 1)}`} />
+          <rect class="t fp" {...R(d.x - 3, d.y + 9, 2.6, 9)} />
+          <rect class="t fp" {...R(d.x + d.w + 0.4, d.y + 9, 2.6, 9)} />
+          <path class="o fp" d={dimmOutline(d)} />
+          <path class="t f3" d={dimmChips[i]} />
+          <rect class="t fp" {...R(d.x + 33, d.y + 11, 4.5, 4.5)} />
+          <rect class="t" {...R(d.x + 34, d.y + 21, 2.4, 2)} />
+          <rect class="t fp" {...R(d.x + 40, d.y + 21.2, 26, 6.6)} />
+          <text class="xs m fine" x={X(d.x + 53)} y={Y(d.y + 26.3)} text-anchor="middle">
+            32GB DDR5-5200
+          </text>
+        </g>
+      ))
+    }
+    {dimms.map((d) => <rect class="glow" {...R(d.x, d.y, d.w, d.h)} />)}
+  </g>
+
+  <!-- Wi-Fi: Intel AX211 (unused) -->
+  <g data-part="wifi">
+    <rect class="o f3" {...R(wifi.x - 1, wifi.y - 4, wifi.w + 2, 4)}></rect>
+    <path
+      class="o fp"
+      d={`M${P(wifi.x, wifi.y)}H${X(wifi.x + wifi.w)}V${Y(wifi.y + wifi.h)}H${X(wifi.x + wifi.w / 2 + 1.7)}${arc(1.7, 0, wifi.x + wifi.w / 2 - 1.7, wifi.y + wifi.h)}H${X(wifi.x)}z`}
+    ></path>
+    <rect class="t f2" {...R(wifi.x + 2, wifi.y + 2.5, wifi.w - 4, 18)}></rect>
+    <text class="xs m fine" x={X(wifi.x + wifi.w / 2)} y={Y(wifi.y + 13)} text-anchor="middle">AX211</text>
+    {[5, 17].map((dx) => <circle class="t fp" cx={X(wifi.x + dx)} cy={Y(wifi.y + 25)} r={L(1.4)} />)}
+    {[5, 17].map((dx) => <circle class="fi" cx={X(wifi.x + dx)} cy={Y(wifi.y + 25)} r="1" />)}
+    <circle class="o fp" cx={X(wifi.x + wifi.w / 2)} cy={Y(wifi.y + wifi.h)} r={L(2.4)}></circle>
+    <rect class="glow" {...R(wifi.x, wifi.y, wifi.w, wifi.h)}></rect>
+  </g>
+
+  <!-- cooler, hidden: cold plate, two heat pipes, fin stack at the rear vent -->
+  <g class="cooler">
+    <path class="hl" d={box(plate.x, plate.y, plate.w, plate.h)}></path>
+    <path class="hl" d={pipeA}></path>
+    <path class="hl" d={pipeB}></path>
+    <path class="hl" d={box(fins.x, fins.y, fins.w, fins.h)}></path>
+    <path class="x" d={finLines}></path>
+  </g>
+
+  <!-- fans, hidden: CPU blower and the fan over the SSDs -->
+  <g data-part="fan">
+    <path class="hl" d={scroll}></path>
+    <path class="hl" d={circlePath(blower.cx, blower.cy, 10.2)}></path>
+    <path class="hl" d={circlePath(blower.cx, blower.cy, 4)}></path>
+    <path class="x" d={blowerBlades}></path>
+    <path class="hl" d={circlePath(ssdFan.cx, ssdFan.cy, ssdFan.r)}></path>
+    <path class="hl" d={circlePath(ssdFan.cx, ssdFan.cy, 5.2)}></path>
+    <path class="x" d={ssdBlades}></path>
+    <circle class="glow" cx={X(blower.cx)} cy={Y(blower.cy)} r={L(12)}></circle>
+    <circle class="glow" cx={X(ssdFan.cx)} cy={Y(ssdFan.cy)} r={L(ssdFan.r)}></circle>
+  </g>
+
+  <!-- chassis walls, cut at the lid line -->
+  <path d={wallPath} fill="url(#h-diag)" fill-rule="evenodd"></path>
+  <rect class="o" {...R(0, 0, OW, OD)}></rect>
+  <rect class="t" {...R(WALL, WALL, OW - 2 * WALL, OD - 2 * WALL)}></rect>
+  <path class="t fp" d={ventSlots}></path>
+
+  <!-- PCIe 4.0 x16, half-height, single slot (empty) -->
+  <g data-part="pcie">
+    <rect class="fp" x={X(bracket.x)} y={Y(0) - 1.4} width={L(bracket.w)} height={L(WALL) + 2.8}></rect>
+    <path class="t" d={`M${X(bracket.x)} ${Y(0)}V${Y(WALL)}M${X(bracket.x + bracket.w)} ${Y(0)}V${Y(WALL)}`}></path>
+    <rect class="t f3" {...R(bracket.x, 0.6, bracket.w, 0.8)}></rect>
+    <path class="ph" d={box(envelope.x, envelope.y, envelope.w, envelope.h)}></path>
+    <rect class="o fp" {...R(pcie.x, pcie.y, pcie.w, pcie.len)}></rect>
+    <path
+      class="t"
+      d={`M${X(pcie.x + pcie.w / 2)} ${Y(pcie.y + 2)}V${Y(pcie.y + 10.4)}M${X(pcie.x + pcie.w / 2)} ${Y(pcie.y + 12.6)}V${Y(pcie.y + pcie.len - 2)}`}
+    ></path>
+    <rect class="t f3" {...R(pcie.x + 1.2, pcie.y + pcie.len, pcie.w - 2.4, 4)}></rect>
+    <rect class="glow" {...R(pcie.x, pcie.y, pcie.w, pcie.len + 4)}></rect>
+    <rect class="glow" {...R(bracket.x, 0, bracket.w, WALL)}></rect>
+  </g>
+
+  <!-- rear I/O labels -->
+  <Callout x={X(sfp.x + 14.7)} y={Y(14)} tx={X(sfp.x + 14.7) + 10} ty={top1} text="10G SFP+ × 2" />
+  <text class="xs mute fine" x={X(sfp.x + 14.7) + 3} y={top1 + 13}>Intel X710 · unused</text>
+  <Callout x={X(55)} y={Y(14)} tx={X(55) + 10} ty={top2} text="2.5G RJ45 × 2" />
+  <text class="xs mute fine" x={X(55) + 3} y={top2 + 13}>I226-V + I226-LM</text>
+  <Callout x={X(86)} y={Y(6)} tx={X(86) + 10} ty={top1} text="USB4 × 2" />
+  <Callout x={X(hdmi.x + hdmi.w / 2)} y={Y(9)} tx={X(hdmi.x + hdmi.w / 2) + 10} ty={top2} text="HDMI" />
+  <Callout x={X(usbA.x + usbA.w / 2)} y={Y(12)} tx={X(usbA.x + usbA.w / 2) + 10} ty={top1} text="USB 3.2" />
+  <Callout x={X(dc.x + dc.w / 2)} y={Y(12)} tx={X(dc.x + dc.w / 2) + 10} ty={top2} text="DC in" />
+  <Callout class="fine" x={X(184)} y={Y(13)} tx={X(184) + 10} ty={top1} text="Fin stack" size="xs" />
+  <text class="xs mute fine" x={X(184) + 3} y={top1 + 12}>rear vent</text>
+
+  <!-- right-hand labels -->
+  <Callout x={X(171)} y={Y(47)} tx={RT} ty={208} text="Fans" />
+  <text class="xs mute fine" x={RT - 7} y={221}>CPU blower + SSD fan</text>
+  <text class="xs mute fine" x={RT - 7} y={233}>drawn dashed (hidden)</text>
+  <Callout x={X(147)} y={Y(91)} tx={RT} ty={372} text="Core i9-13900H" />
+  <text class="xs mute fine" x={RT - 7} y={385}>soldered BGA, under a</text>
+  <text class="xs mute fine" x={RT - 7} y={397}>2-pipe cooler</text>
+  <Callout x={X(wifi.x + 18)} y={Y(wifi.y + 14)} tx={RT} ty={520} text="Wi-Fi" />
+  <text class="xs mute fine" x={RT - 7} y={533}>Intel AX211 · unused</text>
+  <Callout x={X(dimms[1].x + 65.3)} y={Y(dimms[1].y + 14)} tx={RT} ty={662} text="64 GB DDR5" />
+  <text class="xs mute fine" x={RT - 7} y={675}>2 × 32 GB DDR5-5200</text>
+  <text class="xs mute fine" x={RT - 7} y={687}>SO-DIMM · Crucial</text>
+
+  <!-- in-envelope labels -->
+  <Callout x={X(pcie.x + pcie.w / 2)} y={Y(pcie.y + pcie.len + 3)} tx={X(19)} ty={Y(150.5)} text="PCIe 4.0 ×16 · empty" />
+  <text class="xs mute fine" x={X(19) - 7} y={Y(150.5) + 13}>half-height, single slot</text>
+  <text class="xs mute fine" x={X(5)} y={Y(OD - WALL - 17)}>Front: power, headset, USB 3.2, 2 × USB 2.0</text>
+
+  <Dim x1={X(0)} y1={Y(OD)} x2={X(OW)} y2={Y(OD)} off={26} text="196 mm" />
+  <Dim x1={X(0)} y1={Y(0)} x2={X(0)} y2={Y(OD)} off={24} text="189 mm" />
+  <text class="xs mute" x={W - 30} y={H - 14} text-anchor="end">simplified</text>
+</Sheet>
+
+<style>
+  .glow {
+    fill: var(--hi);
+    stroke: none;
+    mix-blend-mode: var(--highlight-blend);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  [data-part].active .glow {
+    opacity: 0.7;
+  }
+
+  .ph {
+    fill: none;
+    stroke: var(--ink-2);
+    stroke-width: 0.7;
+    stroke-dasharray: 14 3 3 3 3 3;
+  }
+</style>

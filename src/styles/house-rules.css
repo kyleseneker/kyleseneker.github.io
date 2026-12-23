@@ -1,0 +1,204 @@
+#office .controls #wiring {
+  gap: 6px;
+  position: relative;
+  justify-content: center;
+  min-width: 30px;
+}
+#office #wiring.active svg { color: var(--rust); }
+#wiring.active::after {
+  content: '';
+  position: absolute;
+  inset: 8px auto auto 17px;
+  width: 6px;
+  height: 6px;
+  background: #b8da73;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--canvas);
+}
+@media (max-width: 1100px), (orientation: landscape) and (max-height: 600px) {
+  #wiring span { display: none; }
+  #wiring.active::after { left: 22px; }
+}
+
+#office #rules {
+  width: min(94vw, 670px);
+  padding: clamp(16px, 3.8vw, 32px);
+}
+#office #rules-title { margin-bottom: .2em; }
+#office #rules-help { font-size: 16px; line-height: 1.45; max-width: 52ch; }
+.patchboard {
+  --inset: 12px;
+  --jack: 18px;
+  --row: clamp(48px, 8dvh, 65px);
+  display: grid;
+  grid-template-columns: 1fr 25% 1fr;
+  align-items: center;
+  padding: 18px var(--inset);
+  position: relative;
+  border: 1px solid #43413c;
+  border-radius: 12px;
+  background: radial-gradient(#ffffff12 1px, transparent 1.15px) center / 8px 8px, linear-gradient(#19191a, #101112);
+  box-shadow: inset 0 2px 12px #000a, 0 1px #ffffff17;
+}
+.patchboard::before, .patchboard::after {
+  content: '';
+  position: absolute;
+  height: 8px;
+  inset-inline: 8px;
+  --screw: radial-gradient(circle at center, #463729 1px, #887762 2px, #221c17 3px, #000 4px, transparent 4px);
+  background: var(--screw) left center / 8px 8px no-repeat, var(--screw) right center / 8px 8px no-repeat;
+}
+.patchboard::before { top: 8px; }
+.patchboard::after { bottom: 8px; }
+#office .patchboard .jacks {
+  display: grid;
+  grid-auto-rows: var(--row);
+  position: relative;
+}
+.patchboard .outputs { grid-column: 3; }
+#office .jacks button {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px,1.5vw,13px);
+  font: 600 clamp(14px, 3.35vw, 17px)/1.12 var(--display);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0 10px;
+  margin-block: 4px;
+  user-select: none;
+  text-align: left;
+  min-width: 0;
+  -webkit-user-select: none;
+}
+#office .jacks [data-trigger] { margin-right: calc(-11px - var(--jack) / 2); touch-action: none; }
+#office .jacks [data-effect] { margin-left: calc(-11px - var(--jack) / 2); text-align: right; }
+#office .jacks button:hover, #office .jacks .over { background: #ffffff12; }
+#office .jacks [aria-pressed="true"] {
+  color: var(--cable);
+  background: color-mix(in srgb, var(--cable) 11%, #151515);
+  border-color: color-mix(in srgb, var(--cable) 50%, transparent);
+}
+#office .jacks .over { outline: 2px solid var(--rust); }
+.jacks svg { width: 29px; flex: none; filter: drop-shadow(0 2px #070707); }
+.jacks span { flex: 1; }
+.jacks i {
+  display: grid;
+  place-content: center;
+  width: var(--jack);
+  height: var(--jack);
+  flex: none;
+  border-radius: 50%;
+  background: #070707;
+  border: 3px solid #978470;
+  box-shadow: 0 0 0 2px #000, inset 0 2px 2px #000, 0 3px 2px #000;
+  font: 600 11px/1 var(--mono);
+  color: #1a130e;
+  position: relative;
+  z-index: 2;
+}
+.jacks i:not(:empty) {
+  border-color: var(--cable);
+  background: var(--cable);
+  box-shadow: 0 0 0 2px #131313, inset 0 1px #ffffff6e, 0 2px 4px #000;
+}
+.patchcords {
+  position: absolute;
+  z-index: 1;
+  width: calc((100% - 2 * var(--inset)) * .25);
+  left: 50%;
+  transform: translateX(-50%);
+  height: calc(5 * var(--row));
+  pointer-events: none;
+  fill: none;
+  overflow: visible;
+}
+.patchcords path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#office #rule-status {
+  min-height: 3.2em;
+  display: flex;
+  align-items: center;
+  color: var(--pine);
+  font: 500 14px/1.35 var(--mono);
+}
+#office #rules-url { width: 100%; padding: 6px; font: 16px var(--mono); margin-bottom: 10px; }
+#office #rules #apply-rules { margin-left: auto; }
+#office #rules #copy-rules { padding: 0; width: 40px; }
+#office .studio-only .spot.wired .point { background: var(--wire); box-shadow: 0 0 0 1.5px #1b1109, 0 0 10px var(--wire); border: 0; }
+#office .studio-only .spot.wired .point::after { background: #271905; }
+#office:not(.no-hints) .studio-only .spot.wired .point { opacity: 1; }
+.reaction small { display: block; font: 500 .84em/1.4 var(--mono); color: #864218; }
+.scene .rule-signal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.rule-signal path { stroke-linecap: round; fill: none; }
+.scene .rule-heart {
+  position: absolute;
+  width: 2.8%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  translate: -50% -50%;
+  clip-path: polygon(0 15%,15% 15%,15% 0,40% 0,40% 15%,60% 15%,60% 0,85% 0,85% 15%,100% 15%,100% 55%,85% 55%,85% 70%,70% 70%,70% 85%,60% 85%,60% 100%,40% 100%,40% 85%,30% 85%,30% 70%,15% 70%,15% 55%,0 55%);
+}
+.rule-signal .spark { stroke-dasharray: 9 101; animation: house-signal .82s ease-in-out both; }
+@keyframes house-signal { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -100; } }
+@media (max-width: 580px) {
+  #office #rules { padding: 16px; }
+  #office #rules-help { font-size: 14px; }
+  .patchboard { --jack: 16px; --inset: 6px; --row: clamp(48px, 8dvh, 60px); }
+  #office .jacks button { padding-inline: 4px; margin-block: 2px; gap: 5px; }
+  #office .jacks [data-trigger] { margin-right: -13px; }
+  #office .jacks [data-effect] { margin-left: -13px; }
+  .jacks svg { width: clamp(17px, 5.5vw, 26px); }
+  .jacks i { font-size: 10px; }
+  #office #rule-status { font-size: 12px; min-height: 44px; }
+  #office #rules .choices { gap: 5px; }
+  #office #rules .choices button { font-size: 13px; padding-inline: 10px; }
+}
+@media (max-width: 360px) {
+  #office #rules { padding-inline: 10px; }
+  #office .jacks button { font-size: 12px; gap: 3px; }
+  #office #rules .choices button { padding-inline: 7px; }
+}
+@media (max-height: 650px) {
+  #office #rules { padding-block: 14px; }
+  #office #rules .eyebrow { margin-bottom: 4px; }
+  #office #rules-title { font-size: 30px; }
+  #office #rules-help { font-size: 14px; margin-bottom: 9px; max-width: none; }
+  .patchboard { padding-block: 13px; }
+}
+@media (min-width: 550px) and (max-height: 520px) {
+  #office #rules[open] {
+    width: min(96vw, 940px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    grid-template-rows: auto auto auto 1fr auto auto;
+    column-gap: 2vw;
+    padding: 12px;
+  }
+  #office #rules .patchboard {
+    grid-area: 1 / 1 / 7;
+    --row: clamp(42px, 13dvh, 60px);
+    align-self: center;
+  }
+  #office #rules .eyebrow { font-size: 11px; }
+  #office #rules-title { font-size: clamp(22px, 4vw, 34px); }
+  #office #rules-help { margin-bottom: 0; }
+  #office #rule-status { font-size: 12px; }
+  #office #rules .choices { grid-row: 6; gap: 6px; }
+  #office #rules .choices button { padding-inline: 9px; }
+  #office #rules #apply-rules { flex: 1 0 100%; }
+  #office #rules .close { top: 5px; right: 5px; }
+}
+@media (min-width: 550px) and (max-width: 820px) and (max-height: 520px) {
+  #office #rules .jacks button { padding-inline: 4px; gap: 5px; font-size: 13px; margin-block: 2px; }
+  #office .jacks [data-trigger] { margin-right: calc(-5px - var(--jack) / 2); }
+  #office .jacks [data-effect] { margin-left: calc(-5px - var(--jack) / 2); }
+  .jacks svg { width: 19px; }
+  #office #rules-help { font-size: 13px; }
+  #office #rules .choices button { font-size: 13px; padding-inline: 7px; }
+}

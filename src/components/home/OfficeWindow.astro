@@ -1,0 +1,115 @@
+---
+import { officeWindow, slope } from '../../data/room';
+import { skyline } from '../../data/skyline';
+
+const { x, y, width, height } = officeWindow;
+---
+<defs>
+  <!-- Leave the monitor, globe lamp, speaker and leaves in front of the opening. -->
+  <clipPath id="behind-desk">
+    <path d="M912 70V430L965 415L1030.6 433V330Q1031 328.6 1033 329L1175 367L1179.5 368V474L1204 481
+      A33.04 33.04 0 0 1 1270 478L1270 500L1316 513V481Q1316 479 1319 478L1345 471.5L1366.5 478
+      Q1373 472 1379.5 476Q1376 465 1386.5 469.5L1382 465Q1372 467 1366.5 467Q1372 450 1383 462
+      L1392 464C1386 444 1382 452 1369 441C1372 436 1390 436 1388 450L1389 452
+      Q1392 444 1403 452Q1395 446 1390 454L1392 461Q1395 455 1400 458Q1401 454 1406 454L1407 444
+      Q1401 442 1400 439Q1403 436 1407 441Q1405 433 1389 424Q1404 417 1408 434
+      Q1409 429 1414 433L1408 436V440L1416 433Q1420 423 1434 425L1437 432
+      Q1429 429 1417 434Q1408 440 1408 451Q1419 441 1430 447L1432 452
+      Q1438 438 1452 444V70Z"/>
+  </clipPath>
+  <clipPath id="panes">
+    <rect x="20" y="19" width={width-34} height={height-45}/>
+  </clipPath>
+  <filter id="window-shadow" x="-15%" y="-40%" width="130%" height="180%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <linearGradient id="casing" x2=".17" y2="1">
+    <stop stop-color="#b2a190"/><stop offset=".44" stop-color="#94806d"/><stop offset="1" stop-color="#625143"/>
+  </linearGradient>
+  <linearGradient id="sash">
+    <stop stop-color="#403734"/><stop offset=".32" stop-color="#685846"/><stop offset=".33" stop-color="#dbd0bb"/>
+    <stop offset=".42" stop-color="#b9aa96"/><stop offset="1" stop-color="#857363"/>
+  </linearGradient>
+  <linearGradient id="sill" x2="0" y2="1">
+    <stop stop-color="#52443b"/><stop offset=".27" stop-color="#ad9680"/><stop offset="1" stop-color="#ebcfac"/>
+  </linearGradient>
+  <linearGradient id="slat" x2="0" y2="1">
+    <stop stop-color="#66513e"/><stop offset=".22" stop-color="#967452"/><stop offset=".82" stop-color="#b08a63"/>
+    <stop offset=".85" stop-color="#ebc197"/><stop offset="1" stop-color="#4b2d1a"/>
+  </linearGradient>
+  <radialGradient id="bulb-light">
+    <stop stop-color="#ffc064" stop-opacity=".87"/><stop offset=".45" stop-color="#ff9c2e" stop-opacity=".48"/>
+    <stop offset="1" stop-color="#ff942e" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="window-light" x2=".15" y2="1">
+    <stop stop-color="#091627" stop-opacity=".55"/><stop offset=".16" stop-color="#badaff" stop-opacity=".08"/>
+    <stop offset=".62" stop-color="#fff5db" stop-opacity="0"/><stop offset="1" stop-color="#19202d" stop-opacity=".36"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#behind-desk)">
+  <g transform={`matrix(1 ${slope} 0 1 ${x} ${y})`} stroke-linejoin="round">
+    <path d="M-1 3H481V307H-12V296H-1Z" fill="#170e09" opacity=".75" filter="url(#window-shadow)"/>
+    <path d="M0 0L4 -2H482V291L478 293V0Z" fill="#3d2f25"/>
+    <path d="M0 0L4 -2H482L478 0Z" fill="#d1bca6"/>
+    <rect width={width} height={height-10} fill="#42362d"/>
+    <g id="weather-layer" clip-path="url(#panes)">
+      <rect width={width} height={height} fill="#24344c"/>
+      {Object.entries(skyline).map(([phase, src]) => (
+        <image data-city={phase} href={src} x="10" y="15" width="468" height="264" preserveAspectRatio="xMidYMid slice"/>
+      ))}
+      <rect id="overcast" width={width} height={height} fill="#657a8d"/>
+      <g id="rainfall"></g>
+      <rect x="20" y="18" width="445" height="260" fill="url(#window-light)"/>
+      <path d="M68 26H89L26 216V158ZM333 27H356L268 277H245ZM363 27H372L284 277H275Z" fill="#fff" opacity=".064"/>
+    </g>
+    <g class="window-frame">
+      <!-- Recessed jamb, casements and projecting sill. -->
+      <path d="M0 294V0H478V294H464V13H13V294Z" fill="url(#casing)" stroke="#392e26" stroke-width="1.4"/>
+      <path d="M0 1H477M1 2V293M465 14V285" fill="none" stroke="#fbe6cc" opacity=".65"/>
+      <path d="M13 13L25 7V277L13 284Z" fill="#51463e"/>
+      <path d="M24 15V278M462 15V278M23 276H464" stroke="#332c28" fill="none" stroke-width="6"/>
+      <path d="M26 16V274H461V16" stroke="#e3d8c7" fill="none" opacity=".8"/>
+      {[123,353].map(dx => (
+        <g transform={`translate(${dx} 0)`}>
+          <path d="M-6 15H6V277H-6Z" fill="#342a24"/>
+          <rect x="-5" y="15" width="10" height="263" fill="url(#sash)"/>
+          <path d="M-1.5 16V278" stroke="#ead9c4" stroke-width="1"/>
+        </g>
+      ))}
+      <path d="M13 284L25 277H465V284Z" fill="url(#sill)"/>
+      <path d="M-5 284H484L465 295H-24Z" fill="url(#sill)" stroke="#695346"/>
+      <path d="M-24 295H465V304H-24Z" fill="url(#casing)" stroke="#473526"/>
+      <path d="M465 295L484 284V293L465 304Z" fill="#47392b"/>
+      <path d="M-23 295H465L483 285" stroke="#f7ddbd" stroke-width="1.6" fill="none"/>
+      <!-- A raised wood blind with two ladder tapes and a weighted cord. -->
+      <rect x="9" y="10" width="458" height="31" fill="#28170d" opacity=".56" filter="url(#window-shadow)"/>
+      {[0,1,2,3].map(i => <rect x="7" y={8+i*6} width="459" height="7" fill="url(#slat)" rx="1"/>)}
+      <path d="M7 33H466V37H7Z" fill="#483426" stroke="#342417"/>
+      <path d="M45 9V34M429 9V34" stroke="#3f3229" stroke-width="6" opacity=".84"/>
+      <path d="M450 33V123M454 33V111" stroke="#4b392a" stroke-width="1.8"/>
+      <path d="M451 33V123M455 33V111" stroke="#f8ddad" stroke-width=".85"/>
+      <path d="M448 122H452L453 132H447ZM452 110H456L457 120H451Z" fill="url(#sash)" stroke="#443223"/>
+    </g>
+    <g class="holiday-wire">
+      {[0,1,2].map(i => (
+        <g transform={`translate(${3+i*157} 8)`}>
+          <path d="M0 0Q78.5 74 157 0" stroke="#35271f" stroke-width="2.7" fill="none"/>
+          {[.1,.3,.5,.7,.9].map(t => (
+            <g transform={`translate(${157*t} ${148*t*(1-t)}) rotate(${(t-.5)*35})`}>
+              <rect x="-3" y="-1" width="6" height="7" rx="1" fill="#3a3127"/>
+              <circle cy="10" r="21" fill="url(#bulb-light)"/>
+              <ellipse cy="9" rx="4" ry="5" fill="#ffefb4" stroke="#ce8739"/>
+              <ellipse cy="9" rx="2.5" ry="4" fill="#fffee7"/>
+            </g>
+          ))}
+        </g>
+      ))}
+    </g>
+  </g>
+</g>
+
+<style>
+  .holiday-wire { display: none; }
+  :global(.string-lights) .holiday-wire { display: inline; }
+  :global([data-light="day"]) .holiday-wire circle { opacity: .45; }
+</style>

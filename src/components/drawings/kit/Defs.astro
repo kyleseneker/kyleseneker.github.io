@@ -1,0 +1,30 @@
+---
+import '../../../styles/drawings.css';
+// Patterns and markers for the drawing. Rendered once per page.
+// Hatches use userSpaceOnUse so they keep their spacing in drawing units.
+---
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="h-diag" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="0.6"></line>
+    </pattern>
+    <pattern id="h-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="0.55" fill="var(--ink)"></circle>
+      <circle cx="3.7" cy="3.7" r="0.55" fill="var(--ink)"></circle>
+    </pattern>
+
+    <marker id="m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 1.5 L10 5 L0 8.5 z" fill="var(--ink)"></path>
+    </marker>
+  </defs>
+</svg>
+
+<style>
+  .defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>

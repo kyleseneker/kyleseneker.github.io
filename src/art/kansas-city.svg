@@ -1,0 +1,488 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <title>Kansas City from Liberty Memorial</title>
+  <style>
+    svg {
+      --zenith: #407ede; --high: #68c9f7; --low: #b6e7fc; --haze: #fff0d9;
+      --cloud: #fffaf1; --shade: #9dc8f3; --mist: #ffeac8; --far: #91afc7;
+      --glass: #5390b4; --glass-hi: #abe3f1; --teal: #66bdc8; --glint: #ffefcc;
+      --edge: #25517b; --wall: #778ba4; --sun: #ffdea9; --lit: #c5effd;
+      --mid: #526580; --brick: #ac7471; --stone: #e9b18b; --roof: #688198;
+      --trim: #fff0cd; --recess: #975e62; --arch: #44749b; --pane: #cdeafe;
+      --shadow: #374666; --deep: #182f51; --street: #827f8a; --curb: #f4cba8;
+      --grass: #479675; --leaf: #347969; --leaf-hi: #8cc977; --pine: #1c4f4d;
+      --ink: #112c41; --water: #68cddd; --spray: #f4ffff;
+    }
+    .dusk {
+      --zenith: #3c4995; --high: #a96fc0; --low: #ff9189; --haze: #ffe092;
+      --cloud: #ffcb9c; --shade: #a566a5; --mist: #ffad67; --far: #b77595;
+      --glass: #544882; --glass-hi: #db83ae; --teal: #776caa; --glint: #ffe19a;
+      --edge: #2d326a; --wall: #916699; --sun: #ffb079; --lit: #ffcd88;
+      --mid: #483e74; --brick: #904870; --stone: #d27578; --roof: #504e82;
+      --trim: #ffc185; --recess: #863d61; --arch: #ff8346; --pane: #ffea98;
+      --shadow: #452958; --deep: #211d45; --street: #62517a; --curb: #ffaf6e;
+      --grass: #425870; --leaf: #323d61; --leaf-hi: #aa6774; --pine: #2c284d;
+      --ink: #191d39; --water: #61417f; --spray: #ffb6da;
+    }
+    .night {
+      --zenith: #080e2c; --high: #182660; --low: #3a458f; --haze: #ae6aaf;
+      --cloud: #6465b6; --shade: #292f71; --mist: #cd76c7; --far: #554484;
+      --glass: #223566; --glass-hi: #5363a5; --teal: #326198; --glint: #79e5ff;
+      --edge: #10193d; --wall: #454c87; --sun: #9f95ea; --lit: #ffd589;
+      --mid: #232650; --brick: #4e3367; --stone: #65509b; --roof: #263967;
+      --trim: #b4bffc; --recess: #352960; --arch: #f98654; --pane: #fff3af;
+      --shadow: #25204e; --deep: #100f31; --street: #263264; --curb: #f9a56d;
+      --grass: #1a2854; --leaf: #162754; --leaf-hi: #34467e; --pine: #121b3b;
+      --ink: #090f28; --water: #20488b; --spray: #79f7ff;
+    }
+    .stars { display: none }
+    .night .stars { display: inline }
+    .lamps { display: var(--lights, none) }
+    .night, .dusk { --lights: inline }
+    .night .clouds { opacity: .23 }
+    .dusk .clouds { opacity: .64 }
+    .night { --flood: #e39bff }
+    .dusk { --flood: #ffbc68 }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--zenith)"/>
+      <stop offset=".4" stop-color="var(--high)"/>
+      <stop offset=".76" stop-color="var(--low)"/>
+      <stop offset="1" stop-color="var(--haze)"/>
+    </linearGradient>
+    <radialGradient id="afterglow">
+      <stop stop-color="var(--haze)"/>
+      <stop offset=".54" stop-color="var(--mist)" stop-opacity=".46"/>
+      <stop offset="1" stop-color="var(--mist)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloud" x2=".2" y2="1">
+      <stop stop-color="var(--cloud)"/>
+      <stop offset="1" stop-color="var(--cloud)" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".32" y2="1">
+      <stop stop-color="var(--glass-hi)"/>
+      <stop offset=".33" stop-color="var(--glass)"/>
+      <stop offset="1" stop-color="var(--edge)"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="var(--sun)"/>
+      <stop offset="1" stop-color="var(--wall)"/>
+    </linearGradient>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="var(--trim)"/>
+      <stop offset=".5" stop-color="var(--glass-hi)"/>
+      <stop offset="1" stop-color="var(--wall)"/>
+    </linearGradient>
+    <linearGradient id="limestone" x2=".07" y2="1">
+      <stop stop-color="var(--recess)"/>
+      <stop offset=".23" stop-color="var(--stone)"/>
+      <stop offset="1" stop-color="var(--trim)"/>
+    </linearGradient>
+    <linearGradient id="inside" x2="0" y2="1">
+      <stop stop-color="var(--arch)"/>
+      <stop offset=".58" stop-color="var(--pane)"/>
+      <stop offset="1" stop-color="var(--arch)"/>
+    </linearGradient>
+    <linearGradient id="roof" x2="0" y2="1">
+      <stop stop-color="var(--trim)"/>
+      <stop offset=".09" stop-color="var(--wall)"/>
+      <stop offset=".83" stop-color="var(--roof)"/>
+      <stop offset="1" stop-color="var(--shadow)"/>
+    </linearGradient>
+    <linearGradient id="crown" x2="0" y2="1">
+      <stop stop-color="#fff6a8"/><stop offset=".38" stop-color="#ff7871"/>
+      <stop offset=".65" stop-color="#bb68ff"/><stop offset="1" stop-color="#59cfff"/>
+    </linearGradient>
+    <linearGradient id="rainbow">
+      <stop stop-color="#ff69ba"/><stop offset=".3" stop-color="#9e88fb"/>
+      <stop offset=".53" stop-color="#46eeea"/><stop offset=".74" stop-color="#bcf88a"/>
+      <stop offset="1" stop-color="#ff8b61"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff9b7"/><stop offset=".2" stop-color="#ffbd57" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#ff844e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- The small panes read as reflections in daylight and lit offices after dark. -->
+    <pattern id="windows" width="36" height="42" patternUnits="userSpaceOnUse">
+      <path stroke="var(--edge)" opacity=".66" d="M0 0H36M0 6H36M0 12H36M0 18H36M0 24H36M0 30H36M0 36H36M9 0V42M27 0V42"/>
+      <path stroke="var(--glass-hi)" stroke-width="2" opacity=".55" d="M0 2h8m2 0h7M18 8h17M0 14h26M10 20h7M1 26h7m11 0h7M19 32h16M0 38h8"/>
+      <path stroke="var(--lit)" stroke-width="2" d="M10 8h5M19 20h7m2 0h7M1 32h5M19 38h4"/>
+      <path stroke="var(--glint)" stroke-width="2" d="M28 2h4M10 26h7M28 38h4"/>
+    </pattern>
+    <pattern id="bays" width="24" height="28" patternUnits="userSpaceOnUse">
+      <path fill="var(--edge)" d="M2 0h4v5H2zm8 0h4v5h-4zm8 0h4v5h-4zM2 7h4v5H2zm8 0h4v5h-4zm8 0h4v5h-4zM2 14h4v5H2zm8 0h4v5h-4zm8 0h4v5h-4zM2 21h4v5H2zm8 0h4v5h-4zm8 0h4v5h-4z"/>
+      <path fill="var(--lit)" d="M10 0h4v4h-4zM18 7h4v3h-4zM2 21h4v3H2z"/>
+    </pattern>
+    <pattern id="lofts" width="52" height="48" patternUnits="userSpaceOnUse">
+      <path fill="var(--deep)" d="M2 2h7v8H2zm13 0h7v8h-7zm13 0h7v8h-7zm13 0h7v8h-7zM2 18h7v8H2zm13 0h7v8h-7zm13 0h7v8h-7zm13 0h7v8h-7zM2 34h7v8H2zm13 0h7v8h-7zm13 0h7v8h-7zm13 0h7v8h-7z"/>
+      <path stroke="var(--lit)" stroke-width="5" d="M2 5h7M28 21h7M15 37h7M41 37h7"/>
+      <path stroke="var(--sun)" opacity=".56" d="M0 12H52M0 28H52M0 44H52"/>
+    </pattern>
+    <pattern id="floors" width="92" height="40" patternUnits="userSpaceOnUse">
+      <path fill="var(--deep)" d="M0 0h92v12H0zM0 20h92v12H0z"/>
+      <path stroke="var(--wall)" stroke-width="2" d="M0 13H92M0 33H92"/>
+      <path fill="var(--lit)" d="M5 5h12v5H5zm14 0h3v5h-3zm50 0h7v5h-7zM37 25h19v5H37zm21 0h4v5h-4z"/>
+      <path stroke="var(--glass)" stroke-width="3" d="M28 7h21m29 0h13M0 27h14m59 0h7"/>
+    </pattern>
+    <pattern id="ribs" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(34)">
+      <path stroke="var(--shadow)" stroke-width="3" d="M1 0V8"/>
+      <path stroke="var(--trim)" stroke-width="1.4" d="M3 0V8"/>
+    </pattern>
+    <pattern id="fluting" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="var(--edge)" stroke-width="2" d="M1 0V6"/>
+      <path stroke="var(--sun)" d="M3 0V6"/>
+    </pattern>
+    <g id="bank">
+      <path fill="url(#cloud)" d="M0 74Q34 66 75 65Q105 40 148 49Q168 22 205 26Q235-11 280 7Q315 20 327 46Q350 39 372 54Q395 48 424 68L530 74Q312 83 0 74"/>
+      <path fill="var(--shade)" opacity=".41" d="M52 74L116 67Q148 59 167 64Q216 66 252 47Q275 25 302 34Q332 36 343 59Q389 49 411 72L459 76H52Z"/>
+      <path fill="var(--cloud)" d="M152 48Q174 18 207 25Q239-12 280 6Q232-3 213 31Q171 29 152 48M128 94L383 89 304 96ZM343 109L507 102 481 107Z"/>
+    </g>
+    <pattern id="starlight" width="317" height="227" patternUnits="userSpaceOnUse" fill="#fff4ed">
+      <circle cx="27" cy="51" r="1.5"/><circle cx="51" cy="202" r="1"/>
+      <circle cx="217" cy="159" r="1"/><circle cx="179" cy="47" r=".9"/>
+      <circle cx="203" cy="26" r=".9"/><circle cx="292" cy="197" r="1.6"/>
+      <circle cx="86" cy="16" r="1"/><circle cx="139" cy="76" r="1.4"/>
+      <circle cx="58" cy="129" r="1.7"/><circle cx="182" cy="134" r="1.1"/>
+      <circle cx="237" cy="100" r="1.1"/><circle cx="126" cy="146" r=".9"/>
+      <circle cx="96" cy="161" r=".8"/><circle cx="279" cy="71" r=".8"/>
+    </pattern>
+    <path id="spark" fill="#fff9e8" d="M0-7L1 0L6 1L1 2L0 8L-1 2L-6 1L-1 0Z"/>
+    <g id="mast">
+      <path fill="var(--edge)" d="M-3 68V5H3V68Z"/>
+      <path stroke="var(--sun)" d="M-2 8V68"/>
+      <path fill="var(--mid)" d="M-5 4H5L3 9H-3Z"/>
+      <path fill="var(--glint)" d="M-4 3L0-1 4 3Z"/>
+      <path class="lamps" stroke="#ff678c" stroke-width="2" d="M0 9V63"/>
+    </g>
+    <g id="arch">
+      <path fill="var(--recess)" d="M-47 133V53a47 47 0 0 1 94 0v80Z"/>
+      <path stroke="var(--trim)" stroke-width="4" fill="none" d="M-42 122V54a42 42 0 0 1 84 0v68"/>
+      <path fill="var(--deep)" d="M-33 135V57a33 33 0 1 1 66 0v78Z"/>
+      <path fill="url(#inside)" d="M-29 131V57a29 29 0 1 1 58 0v74Z"/>
+      <path fill="var(--deep)" opacity=".3" d="M-28 58L24 41 13 30-22 40ZM-28 108L29 73V62L-28 92Z"/>
+      <path stroke="var(--deep)" stroke-width="2.5" fill="none" d="M-30 60a30 30 0 0 1 60 0M-30 59H30M-30 76H30M-30 94H30M-30 110H30M0 27V135M-20 34V135M-10 28V135M10 28V135M20 34V135"/>
+      <path fill="var(--trim)" d="M-5 7H5L3 20H-3ZM-46 55H-32V60H-46ZM32 55H46V60H32Z"/>
+      <path fill="var(--shadow)" d="M-32 101H32V112H-32Z"/>
+      <path fill="var(--glint)" d="M-29 104H-23V109H-29ZM-18 104H-12V109H-18ZM-7 104H-1V109H-7ZM5 104H11V109H5ZM17 104H23V109H17Z"/>
+    </g>
+    <g id="pillar">
+      <path fill="var(--recess)" d="M-17 0H17V143H-17Z"/>
+      <path fill="url(#limestone)" d="M-14 3H12V123H-14Z"/>
+      <path fill="var(--flood,var(--trim))" d="M-14 7H-9V123H-14ZM-19 0H19V4H-19ZM-17 122H17V131H-17Z"/>
+      <path fill="var(--stone)" d="M-19 131H19V142H-19Z"/>
+      <path stroke="var(--recess)" stroke-width="2" opacity=".6" d="M-15 6H14M-15 11H14M-15 87H14M-15 96H14M-15 105H14M-15 114H14"/>
+      <path fill="var(--shadow)" d="M-20 142H20V147H-20Z"/>
+    </g>
+    <g id="marquee">
+      <path fill="var(--deep)" d="M-41 0H38L48 7V11H-34L-41 6Z"/>
+      <path stroke="var(--deep)" stroke-width="3" d="M-29 9V32M-18 9V32M33 9V32M44 9V32"/>
+      <path stroke="var(--glint)" stroke-width="3" d="M-34 9H48"/>
+      <path stroke="var(--pane)" stroke-width="2" stroke-dasharray="2 5" d="M-31 12H47"/>
+      <ellipse class="lamps" cy="15" rx="54" ry="22" fill="url(#light)"/>
+    </g>
+    <g id="annex">
+      <path fill="url(#limestone)" d="M0 0H177V79H0Z"/>
+      <path fill="var(--recess)" d="M0 0H177V8H0ZM0 26H177V30H0ZM0 46H177V48H0ZM0 74H177V79H0Z"/>
+      <path fill="var(--shadow)" d="M0 0H177V3H0ZM0 13H177V25H0ZM0 34H177V45H0ZM0 53H177V72H0Z"/>
+      <path stroke="var(--stone)" stroke-dasharray="14 14" stroke-width="66" d="M0 40H177"/>
+      <path stroke="var(--trim)" stroke-dasharray="3 25" stroke-width="65" d="M1 40H177"/>
+      <path stroke="var(--pane)" stroke-dasharray="4 24" stroke-width="12" d="M16 19H177M22 19H177M16 40H177M22 40H177M16 64H177M22 64H177"/>
+    </g>
+    <g id="tree">
+      <path fill="var(--ink)" d="M-4 0L-6-51-23-69-6-57-4-86 4-55 22-67 5-47 7 0Z"/>
+      <path fill="var(--pine)" d="M-54-67L-48-77Q-55-99-32-102Q-25-122-8-119Q12-138 27-112Q49-116 47-91L56-85Q71-59 45-53Q33-34 9-46L-17-39Q-42-35-54-67Z"/>
+      <path fill="var(--leaf)" d="M-54-67L-48-77Q-55-99-32-102Q-25-122-8-119Q12-138 27-112L13-111 18-100Q38-108 44-90Q27-97 24-87Q6-85 8-69L-3-77Q-20-77-18-60L-29-67-34-56Z"/>
+      <path fill="var(--leaf-hi)" d="M-49-79Q-56-97-33-104Q-26-124-9-119Q6-134 19-119Q-4-119-7-106Q-20-109-22-96Q-39-98-49-79M-37-78Q-29-96-13-87Q-26-88-37-78"/>
+    </g>
+    <g id="lamp">
+      <path fill="var(--deep)" d="M-2 0V-47H2V0ZM-4-42L-6-51 0-56 6-51 4-42Z"/>
+      <path fill="var(--pane)" d="M-4-51H4L3-45H-3Z"/>
+      <circle cy="-48" r="23" class="lamps" fill="url(#light)"/>
+    </g>
+    <g id="car">
+      <path fill="var(--shadow)" d="M0 11V5L7 4 11 0H24L30 5 34 7V11Z"/>
+      <path fill="var(--glass-hi)" d="M9 5L12 1H18V5ZM20 1H23L28 5H20Z"/>
+      <path stroke="var(--glint)" stroke-width="2" d="M1 7H5"/>
+      <path stroke="#ff6755" stroke-width="2" d="M28 8H33"/>
+      <path stroke="var(--ink)" stroke-width="4" d="M5 11H10M25 11H30"/>
+    </g>
+  </defs>
+
+  <!-- Missouri sky -->
+  <path fill="url(#sky)" d="M0 0H1672V490H0Z"/>
+  <ellipse cx="318" cy="441" rx="734" ry="343" fill="url(#afterglow)"/>
+  <g class="stars">
+    <path fill="url(#starlight)" d="M0 0H1672V411H0Z"/>
+    <use href="#spark" x="238" y="114"/><use href="#spark" x="529" y="261"/>
+    <use href="#spark" x="728" y="84"/><use href="#spark" x="1165" y="175"/>
+    <use href="#spark" x="1469" y="217"/><use href="#spark" x="967" y="103"/>
+    <circle cx="1366" cy="203" r="110" fill="url(#light)" opacity=".37"/>
+    <path fill="#fff8d8" d="M1361 161a42 42 0 1 0 46 55 49 49 0 0 1-46-55"/>
+  </g>
+  <g class="clouds">
+    <use href="#bank" transform="translate(-177 58) scale(1.47 1.06)"/>
+    <use href="#bank" transform="translate(212 147) scale(.87 .51)"/>
+    <use href="#bank" transform="translate(1833 110) scale(-1.28 1.1)"/>
+    <use href="#bank" transform="translate(1330 181) scale(-.86 .47)"/>
+    <use href="#bank" transform="translate(-138 215) scale(1.24 .79)"/>
+    <use href="#bank" transform="translate(1151 251) scale(1.46 .72)"/>
+    <use href="#bank" transform="translate(264 303) scale(.8 .5)"/>
+    <path fill="var(--cloud)" opacity=".73" d="M0 195L316 187 187 196ZM111 317L651 294 390 313ZM1672 251L1141 235 1358 251ZM786 71L1031 64 947 71ZM448 139L709 120 600 136Z"/>
+  </g>
+  <g transform="translate(52 241)">
+    <path fill="var(--street)" d="M-52 371H1620V700H-52Z"/>
+    <!-- Background blocks along the horizon -->
+    <path fill="var(--far)" d="M-52 302V159H-19V170H7V185H41V172H64V177H94V184H118V170H161V186H236V170H293V153H314V163H336V174H374V183H419V152H498V174H533V154H586V130H608V144H649V161H684V133H720V185H779V142H873V127H912V156H974V121H985V148H997V136H1040V167H1102V184H1127V178H1148V183H1165V149H1223V151H1244V173H1264V161H1336V171H1389V185H1404V149H1460V167H1579V176H1620V363Z"/>
+    <path fill="var(--wall)" d="M-52 211V180H-19V191H51V174H71V192H99V172H124V165H153V195H183V238ZM291 220V154H319V169H347V178H365V202H415V224ZM995 163V133H1006V128H1014V135H1037V172ZM1103 237V188H1135V205H1168V234Z"/>
+    <path fill="url(#bays)" d="M-52 183H-21V211H-52ZM51 178H71V217H51ZM102 176H152V205H102ZM291 157H319V220H291ZM998 137H1034V164H998Z"/>
+    <g id="west">
+      <path fill="var(--mid)" d="M420 219V134H424V137H489V132H507V137H527V134H531V219Z"/>
+      <path fill="var(--glass)" d="M424 141H527V214H424Z"/>
+      <path class="lamps" fill="url(#rainbow)" d="M424 143H527V204H424Z"/>
+      <path fill="url(#windows)" d="M424 141H527V214H424Z"/>
+      <path stroke="var(--edge)" stroke-width="3" stroke-dasharray="3 4" opacity=".76" d="M424 145H527M424 154H527M424 163H527M424 172H527M424 181H527M424 190H527"/>
+      <path fill="var(--edge)" d="M549 214V137H562V127H573V118H586V127H599V137H611V216Z"/>
+      <path fill="url(#glass)" d="M549 141H600V214H549Z"/>
+      <path fill="url(#windows)" d="M552 144H596V212H552Z"/>
+      <path fill="var(--sun)" d="M549 139H611V141H549ZM563 128H598V130H563Z"/>
+    </g>
+
+    <!-- Power &amp; Light Building -->
+    <g id="power-and-light">
+      <path fill="url(#wall)" d="M627 189V84H636V88H640V77H643V59L649 51 654 59V77H657V86H662V101H670V192Z"/>
+      <path fill="var(--wall)" d="M650 54L654 59V77H657V86H662V101H670V192H654V89H650Z"/>
+      <path fill="url(#bays)" d="M630 92H658V184H630ZM661 105H668V181H661Z"/>
+      <path fill="var(--edge)" d="M641 86V81H656V86ZM644 73V61H646V73ZM648 73V61H650V73ZM652 73V61H654V73Z"/>
+      <path fill="var(--trim)" d="M640 76H657V79H640ZM638 85H660V88H638ZM628 86H630V143H628ZM635 87H637V142H635ZM653 88H655V148H653ZM659 90H661V156H659Z"/>
+      <path class="lamps" fill="url(#crown)" d="M643 80V59L649 52 654 59V80ZM640 84V76H658V84ZM630 90H633V124H630ZM636 92H638V142H636ZM655 90H658V143H655ZM663 106H665V147H663Z"/>
+      <path fill="var(--wall)" d="M610 216V130H628V124H643V137H651V215Z"/>
+      <path fill="url(#fluting)" d="M612 135H650V214H612Z"/>
+      <path fill="var(--sun)" d="M610 130H627V214H610Z"/>
+      <path fill="var(--lit)" d="M629 141H632V210H629Z"/>
+    </g>
+    <path fill="var(--mid)" d="M687 212V100H722V213ZM790 203V120H796V115H806V89H807V116H817V202Z"/>
+    <path fill="url(#windows)" d="M687 103H722V213H687ZM791 121H817V202H791Z"/>
+
+    <!-- One Kansas City Place -->
+    <g id="one-kc-place">
+      <path fill="var(--edge)" d="M707 199V87H710V66H712V42H723V26H760V42H770V66H773V87H775V199Z"/>
+      <path fill="url(#glass)" d="M725 28H751V41H725ZM714 44H755V65H714ZM712 68H756V86H712ZM709 90H757V190H709Z"/>
+      <path fill="var(--glass-hi)" opacity=".6" d="M713 66L738 44H749L714 78ZM709 91L737 68H752L709 105ZM710 120L745 91H751L710 130Z"/>
+      <path fill="url(#windows)" d="M726 29H758V41H726ZM714 45H768V65H714ZM712 68H771V86H712ZM709 91H773V188H709Z"/>
+      <path fill="none" stroke="var(--edge)" stroke-width="2" d="M724 43V86M735 42V86M750 42V86M723 89V191M739 90V188M755 43V188M711 66H772M708 88H774M708 114H774M708 142H774M708 165H774M741 27V16"/>
+      <path fill="var(--glint)" d="M724 26H759V28H724ZM712 42H754V44H712ZM708 88H754V90H708ZM708 90H710V164H708Z"/>
+      <path class="lamps" fill="#7edfff" d="M723 26H760V29H723ZM712 42H770V44H712Z"/>
+      <circle class="lamps" cx="741" cy="17" r="2" fill="#ff6573"/>
+    </g>
+
+    <!-- Town Pavilion and the smaller towers to its east -->
+    <g id="town-pavilion">
+      <path fill="var(--edge)" d="M819 205V64H826L843 49 860 64H889V205Z"/>
+      <path fill="var(--teal)" d="M822 66H861V182H822Z"/>
+      <path fill="var(--glass)" d="M860 66H887V182H860Z"/>
+      <path fill="url(#windows)" d="M822 76H887V182H822Z"/>
+      <path fill="var(--wall)" d="M826 65L843 49V65ZM830 78H839V171H830Z"/>
+      <path fill="var(--glass-hi)" d="M843 49L859 65H843ZM822 65H826V155H822Z"/>
+      <path stroke="var(--edge)" stroke-width="2" d="M843 40V53M859 66V140M827 77V174M842 77V140"/>
+      <path fill="var(--glint)" d="M830 65H857V68H830ZM840 69H852V74H840ZM861 65H887V67H861Z"/>
+      <path fill="var(--wall)" d="M891 159V123H895V105L901 96 908 105V124H913V159Z"/>
+      <path fill="url(#bays)" d="M894 122H910V157H894Z"/>
+      <path fill="var(--edge)" d="M924 198V107H928V99H933L938 91H962L968 99H974V106H977V199Z"/>
+      <path fill="url(#glass)" d="M927 108H961V198H927Z"/>
+      <path fill="url(#windows)" d="M927 106H974V197H927Z"/>
+      <path fill="var(--glint)" d="M936 96L939 92H961L964 96ZM929 100H973V103H929ZM927 106H958V108H927Z"/>
+      <path fill="var(--mid)" d="M855 209V143H882V137H892V142H916V206ZM990 226V152H1031V143H1078V151H1103V224Z"/>
+      <path fill="url(#windows)" d="M855 145H916V206H855ZM990 154H1103V224H990Z"/>
+      <path stroke="var(--sun)" stroke-width="2" d="M854 143H916M989 152H1102M1032 145H1075"/>
+    </g>
+
+    <!-- City Hall, the courthouse and the east end of the loop -->
+    <g id="east">
+      <path fill="url(#wall)" d="M1170 215V149H1175V112H1178V100H1184V95H1191V88H1207V100H1214V112H1217V149H1220V215Z"/>
+      <path fill="var(--wall)" d="M1206 101H1214V112H1217V149H1220V215H1206Z"/>
+      <path fill="url(#bays)" d="M1179 104H1211V115H1179ZM1176 116H1216V206H1176Z"/>
+      <path stroke="var(--sun)" stroke-width="2" d="M1176 115H1216M1175 132H1216M1175 150H1217M1175 168H1217"/>
+      <path stroke="var(--edge)" d="M1196 99V79M1181 99V91M1205 100V87"/>
+      <path fill="url(#wall)" d="M1275 201V120H1278V104H1282V93H1287V84H1315V93H1319V104H1323V127H1375V132H1379V211Z"/>
+      <path fill="var(--wall)" d="M1306 85H1315V94H1319V104H1323V127H1375V132H1379V211H1306Z"/>
+      <path fill="url(#bays)" d="M1279 107H1319V195H1279ZM1326 132H1376V208H1326Z"/>
+      <path fill="url(#fluting)" d="M1332 154H1350V216H1332ZM1357 154H1369V215H1357Z"/>
+      <path stroke="var(--mid)" d="M1299 87V59M1296 84V73M1312 83V80"/>
+      <path class="lamps" fill="#ff57a1" d="M1284 94H1318V99H1284ZM1287 85H1315V88H1287ZM1279 124H1282V194H1279ZM1291 124H1294V194H1291ZM1301 124H1304V194H1301Z"/>
+      <path fill="var(--wall)" d="M1404 251V137H1425V126H1452V122H1487V131H1495V111H1511V123H1528V132H1582V137H1607V180H1620V254Z"/>
+      <path fill="url(#glass)" d="M1528 139H1607V254H1528Z"/>
+      <path fill="url(#windows)" d="M1529 141H1606V253H1529Z"/>
+      <path fill="url(#fluting)" d="M1409 141H1422V248H1409ZM1452 137H1486V232H1452ZM1491 137H1523V249H1491Z"/>
+      <circle fill="var(--glint)" cx="1439" cy="148" r="6"/>
+    </g>
+    <path fill="var(--mid)" d="M-52 410V192H-10V202H48V204H129V201H195V211H356V198H411V208H604V233H694V189H834V183H927V182H979V194H1009V222H1148V194H1237V196H1327V210H1411V225H1507V244H1620V395Z"/>
+    <path fill="url(#windows)" d="M-52 219H57V337H-52ZM92 222H203V324H92ZM361 205H411V286H361ZM548 209H653V279H548ZM1108 221H1255V296H1108ZM1270 214H1403V302H1270Z"/>
+    <path fill="url(#bays)" d="M670 167H687V216H670ZM980 184H1000V214H980Z"/>
+    <path fill="var(--roof)" d="M1132 218Q1194 182 1263 210V242H1132Z"/>
+    <path fill="var(--trim)" d="M1132 218Q1194 182 1263 210Q1198 191 1132 218"/>
+    <path fill="var(--glass)" d="M1132 219L1263 210V241H1132Z"/>
+    <path fill="url(#fluting)" d="M1132 219L1263 210V241H1132Z"/>
+    <path fill="var(--trim)" d="M-52 241H145V244H-52ZM547 211H629V217H547ZM1141 218L1264 209V213L1141 223Z"/>
+
+    <!-- Bartle Hall's four Sky Stations and the two performance halls at Kauffman -->
+    <use href="#mast" x="207" y="111"/><use href="#mast" x="244" y="109"/>
+    <use href="#mast" x="282" y="112"/><use href="#mast" x="321" y="103"/>
+    <g id="kauffman">
+      <path fill="var(--edge)" d="M170 230Q173 172 222 154Q265 149 285 191Q322 137 359 182L370 230Z"/>
+      <path fill="url(#silver)" d="M171 228Q172 195 187 181L188 172 194 171 196 164 203 164 206 159 216 159 218 155H235L237 158H245L247 162H254L256 167H263L265 174H271L274 183H281L285 193 295 191 300 180 307 179 311 174 317 172 321 166H339L342 169H347L350 174H356L358 181Q369 190 367 230Z"/>
+      <path fill="none" stroke="var(--wall)" stroke-width="1.6" opacity=".74" d="M187 181L194 210M194 171L202 212M203 164L212 213M216 159L223 213M228 155L235 213M238 158L245 212M249 164L257 211M263 174L269 208M275 184L280 206M299 184L294 210M311 174L306 213M321 166L317 215M330 167L329 212M342 169L341 212M351 175L352 212"/>
+      <path fill="var(--sun)" d="M170 230Q170 198 186 183L193 227Z"/>
+      <path fill="url(#inside)" d="M186 196Q233 213 279 201Q319 213 361 197L356 238H195Z"/>
+      <path fill="url(#fluting)" opacity=".72" d="M186 196Q233 213 279 201Q319 213 361 197L356 238H195Z"/>
+      <path stroke="var(--trim)" stroke-width="3" fill="none" d="M186 196Q233 213 279 201Q319 213 361 197M192 220L359 223M195 234H356"/>
+      <path stroke="var(--edge)" stroke-width="2" fill="none" d="M193 213H359M195 229H357M213 205L219 239M247 207L249 239M279 201V238M312 206L309 239M344 205L340 239"/>
+    </g>
+    <path fill="var(--wall)" d="M391 201Q439 179 494 200V231H391Z"/>
+    <path fill="var(--deep)" d="M400 206H480V233H400Z"/>
+    <path fill="var(--brick)" d="M-52 411V282H31V273H82V327H102V307H179V248H216V242H338V249H352V300H412V230H450V413Z"/>
+    <path fill="url(#lofts)" d="M-52 286H78V407H-52ZM108 312H192V395H108ZM183 252H349V366H183ZM355 300H440V360H355Z"/>
+    <path stroke="var(--sun)" stroke-width="4" d="M-52 282H77M105 307H179M179 248H351M355 296H411"/>
+    <path fill="var(--shadow)" d="M76 274L102 291V418H76ZM339 245L357 256V352H339ZM351 265H374V328H351Z"/>
+    <path fill="var(--wall)" d="M650 225H694V186H833V190H963V194H1014V210H1055V223H1122V390H650Z"/>
+    <path fill="var(--mid)" d="M650 227H1122V390H650Z"/>
+    <path fill="url(#floors)" d="M650 227H1122V390H650Z"/>
+    <path fill="var(--deep)" d="M741 191H772V272H741ZM791 190H818V272H791ZM844 216H1002V362H844Z"/>
+    <path fill="url(#glass)" d="M864 221H978V338H864Z"/>
+    <path fill="url(#windows)" d="M864 221H978V338H864Z"/>
+    <path fill="var(--sun)" d="M650 223H844V226H650ZM1002 221H1122V224H1002ZM698 187H740V190H698Z"/>
+    <path fill="var(--brick)" d="M1121 367V284H1159V276H1205V301H1263V330H1336V368Z"/>
+    <path fill="url(#lofts)" d="M1125 289H1203V365H1125ZM1212 305H1260V366H1212Z"/>
+    <path fill="var(--mid)" d="M1309 397V274H1355V253H1481V274H1538V304H1620V441H1309Z"/>
+    <path fill="var(--glass-hi)" d="M1356 256L1477 263V281L1356 275Z"/>
+    <path fill="url(#floors)" d="M1309 276L1409 286H1538V414H1309Z"/>
+    <path fill="var(--edge)" opacity=".6" d="M1309 277L1409 287V414H1309Z"/>
+    <path fill="var(--street)" d="M1102 351H1182L1383 422 1170 478 1087 381ZM-52 193L75 194 165 222 180 240 115 239 39 210H-52Z"/>
+    <path stroke="var(--curb)" stroke-width="3" fill="none" d="M1114 355L1309 429M1176 353L1374 421M-52 194H75L166 223M-52 211H42L121 239"/>
+    <path fill="none" stroke="var(--trim)" stroke-width="2" stroke-dasharray="7 8" d="M1150 355L1333 421M-52 202H56L146 234"/>
+    <path fill="var(--mid)" d="M-52 405H78V392H124L161 452H-52ZM1157 423V407H1211V423Z"/>
+    <path fill="url(#floors)" d="M-52 415H154V479H-52Z"/>
+    <path fill="var(--wall)" d="M-52 448H64L74 401 114 397 134 445H167V455H-52Z"/>
+    <path fill="var(--shadow)" d="M1175 424H1186V470H1175ZM1206 422H1218V465H1206ZM1283 424H1296V459H1283Z"/>
+    <path fill="var(--glass)" d="M1100 420L1461 411V437L1100 451Z"/>
+    <path fill="url(#fluting)" d="M1100 424L1461 415V432L1100 446Z"/>
+    <path stroke="var(--trim)" stroke-width="3" d="M1100 420L1461 411M1100 446L1461 434"/>
+    <path fill="var(--pine)" d="M-52 483L137 471V504L-52 516ZM1172 460L1384 437 1519 461 1279 498Z"/>
+    <path stroke="var(--curb)" stroke-width="4" d="M1151 492L1377 452M-52 487L163 471"/>
+    <use href="#tree" transform="translate(1355 475) scale(.61)"/>
+    <use href="#tree" transform="translate(1288 489) scale(.5)"/>
+    <use href="#tree" transform="translate(1241 494) scale(.36)"/>
+    <use href="#tree" transform="translate(68 263) scale(.44)"/>
+    <use href="#tree" transform="translate(123 266) scale(.36)"/>
+    <use href="#tree" transform="translate(152 261) scale(.33)"/>
+    <use href="#tree" transform="translate(396 281) scale(.48)"/>
+    <use href="#tree" transform="translate(1147 372) scale(.35)"/>
+    <use href="#tree" transform="translate(1276 380) scale(.43)"/>
+    <use href="#tree" transform="translate(1304 395) scale(.39)"/>
+    <use href="#lamp" transform="translate(1193 387) scale(.58)"/>
+    <use href="#lamp" transform="translate(1253 410) scale(.72)"/>
+    <!-- Pershing Road and the station's two wings -->
+    <path fill="var(--shadow)" opacity=".68" d="M-52 515L1190 472 1118 521 94 562H-52Z"/>
+    <path fill="var(--curb)" d="M127 524L1152 489 1134 508 199 538ZM193 550L1162 519 1136 532 121 557Z"/>
+    <g id="union-station">
+      <path fill="var(--shadow)" d="M145 424V345H245V335H288V356H334V370H420V480Z"/>
+      <path fill="var(--roof)" d="M146 348H254V337H288V359H326L408 411H189Z"/>
+      <path stroke="var(--wall)" stroke-width="4" d="M157 357H253M168 370H263M184 382H309M198 394H326"/>
+      <path fill="var(--recess)" d="M157 381L281 427V515L157 473Z"/>
+      <path fill="url(#bays)" d="M157 394L277 436V496L157 461Z"/>
+      <path fill="url(#roof)" d="M156 381L389 390 465 426H278Z"/>
+      <path fill="url(#ribs)" d="M251 396H399L451 424H280Z"/>
+      <path fill="var(--trim)" d="M154 382L281 425H463V433H280Z"/>
+      <use href="#annex" transform="translate(278 432) skewY(-1.5) scale(1.05 1)"/>
+      <path fill="url(#roof)" d="M932 378H1062L1099 413 921 420Z"/>
+      <path fill="url(#ribs)" d="M936 388H1067L1085 410 934 416Z"/>
+      <use href="#annex" transform="translate(939 418) skewY(-2) scale(1.08 .97)"/>
+      <path fill="var(--stone)" d="M1080 399H1144V489H1080Z"/>
+      <path fill="var(--shadow)" d="M1070 389H1140L1149 402H1078ZM1098 419H1127V435H1098ZM1098 443H1127V481H1098Z"/>
+      <path fill="var(--trim)" d="M1073 401H1147V407H1073ZM1085 410H1092V488H1085ZM1133 410H1139V488H1133Z"/>
+
+      <!-- The great hall, with a pitched west end and a glazed roof -->
+      <path fill="var(--recess)" d="M375 320L407 267 456 330 465 428 384 390Z"/>
+      <path fill="var(--stone)" d="M377 321L407 268 441 322Z"/>
+      <path fill="url(#limestone)" d="M380 324L456 337V428L386 395Z"/>
+      <path fill="var(--deep)" d="M409 358L431 363V410L409 402Z"/>
+      <path fill="var(--shadow)" d="M372 321L946 329 935 354 446 356 375 331Z"/>
+      <path fill="url(#roof)" d="M407 267L887 264 950 329 449 334Z"/>
+      <path fill="var(--glass-hi)" d="M469 266L847 264 894 313 502 315Z"/>
+      <path fill="url(#ribs)" d="M469 266L847 264 894 313 502 315Z"/>
+      <path stroke="var(--shadow)" stroke-width="3" d="M416 268L454 326M433 270L469 320M452 269L485 316M480 267L514 316M590 265L626 314M604 266L641 314M727 267L772 314M743 265L788 314M841 265L883 311M864 267L917 318"/>
+      <path fill="var(--roof)" d="M446 330V301H493V313H887V296H932V328Z"/>
+      <path fill="var(--trim)" d="M454 300H494V304H454ZM887 295H931V298H887ZM431 266V257H466V266ZM838 264V255H874V264Z"/>
+      <path fill="var(--mid)" d="M427 260V254H468V260ZM835 257V251H876V257Z"/>
+      <path fill="var(--deep)" d="M450 319L940 315V330L450 335Z"/>
+      <path fill="var(--glint)" d="M441 332L950 327V331L441 336Z"/>
+
+      <g transform="translate(0 19) skewY(-1.35)">
+        <path fill="url(#limestone)" d="M453 331H946V507H453Z"/>
+        <path fill="var(--shadow)" d="M448 327H951V337H448Z"/>
+        <path fill="var(--trim)" d="M445 325H954V329H445ZM451 338H946V342H451ZM457 356H943V360H457Z"/>
+        <path stroke="var(--recess)" stroke-width="8" stroke-dasharray="5 5" d="M459 348H940"/>
+        <path fill="var(--recess)" d="M454 362H943V366H454ZM455 425H939V430H455ZM455 488H943V493H455Z"/>
+        <path fill="var(--shadow)" d="M477 373H500V420H477ZM906 373H929V420H906ZM477 442H500V460H477ZM906 442H929V460H906Z"/>
+        <path fill="var(--trim)" d="M469 371H474V423H469ZM504 371H509V423H504ZM899 371H904V423H899ZM933 371H938V423H933Z"/>
+        <path fill="var(--stone)" d="M476 409L500 381V399L476 419ZM906 409L929 381V399L906 419Z"/>
+        <path stroke="var(--recess)" stroke-width="3" fill="none" d="M471 434H506V492H471ZM900 434H935V492H900Z"/>
+        <circle cx="488" cy="476" r="10" fill="var(--recess)"/>
+        <circle cx="917" cy="476" r="10" fill="var(--recess)"/>
+        <use href="#arch" x="571" y="364"/><use href="#arch" x="702" y="364"/><use href="#arch" x="833" y="364"/>
+        <use href="#pillar" x="521" y="361"/><use href="#pillar" x="633" y="361"/>
+        <use href="#pillar" x="771" y="361"/><use href="#pillar" x="883" y="361"/>
+        <use href="#marquee" x="571" y="478"/><use href="#marquee" x="833" y="478"/>
+        <g class="lamps" fill="url(#light)" opacity=".4">
+          <ellipse cx="571" cy="439" rx="58" ry="66"/>
+          <ellipse cx="702" cy="439" rx="58" ry="66"/>
+          <ellipse cx="833" cy="439" rx="58" ry="66"/>
+        </g>
+        <path fill="var(--deep)" d="M660 507H744V512H660ZM668 499H736V506H668Z"/>
+        <path stroke="var(--trim)" stroke-width="2" d="M669 501H736M660 508H744"/>
+      </g>
+    </g>
+
+    <!-- Foreground garden and the Henry Wollman Bloch Fountain -->
+    <g transform="rotate(-1.6 700 529)">
+      <use href="#car" x="523" y="516"/><use href="#car" x="603" y="518"/>
+      <use href="#car" x="649" y="515"/><use href="#car" x="837" y="512"/>
+      <use href="#car" x="872" y="510"/><use href="#car" x="1024" y="508"/>
+      <path stroke="var(--trim)" stroke-width="2" stroke-dasharray="21 19" d="M210 543L1199 526"/>
+    </g>
+    <path fill="var(--grass)" d="M-52 558L1110 530 1620 556V700H-52Z"/>
+    <path fill="var(--curb)" d="M407 593Q728 571 821 545Q1152 521 1350 579L1315 596Q1174 550 1068 548L684 595Z"/>
+    <g transform="translate(982 576) rotate(-2)">
+      <ellipse rx="183" ry="26" fill="var(--curb)"/>
+      <ellipse rx="171" ry="22" fill="var(--shadow)"/>
+      <ellipse rx="168" ry="18" fill="var(--water)"/>
+      <ellipse rx="79" ry="10" fill="var(--glass-hi)"/>
+      <path fill="var(--spray)" opacity=".48" d="M-127 8H-58L-4 17H-46ZM139-3H56L22 13H61Z"/>
+      <path fill="none" stroke="var(--spray)" stroke-width="2" d="M-69 2Q-37-37-26 1M-50 0Q-20-59-12 2M26 0Q37-37 69 2M12 2Q20-59 50 0M-5 0Q-13-69-22 0M5 0Q13-69 22 0"/>
+      <path stroke="var(--spray)" stroke-width="4" stroke-linecap="round" d="M-44-2V-13M-36 0V-17M-28 2V-23M-19 2V-29M-9 2V-32M0 2V-40M9 2V-32M19 2V-29M28 2V-23M36 0V-17M44-2V-13"/>
+      <ellipse rx="48" ry="4" fill="var(--spray)"/>
+      <ellipse class="lamps" fill="url(#rainbow)" opacity=".56" cy="6" rx="71" ry="5"/>
+      <path class="lamps" stroke="#ff74de" stroke-width="4" stroke-linecap="round" d="M-36 0V-17M-19 2V-29M0 2V-40M19 2V-29M36 0V-17"/>
+    </g>
+    <use href="#lamp" x="444" y="542"/><use href="#lamp" x="571" y="550"/>
+    <use href="#lamp" x="718" y="577"/><use href="#lamp" x="845" y="562"/>
+    <use href="#lamp" x="1051" y="545"/><use href="#lamp" x="1197" y="557"/>
+    <path fill="var(--pine)" d="M-52 621L1620 584V700H-52Z"/>
+    <path fill="var(--grass)" d="M105 620L1400 598 1610 700H-52Z"/>
+    <path fill="var(--pine)" opacity=".6" d="M460 619L636 615 413 700H133ZM773 614L836 611 878 700H717ZM1020 611L1147 606 1422 700H1190Z"/>
+    <use href="#tree" transform="translate(364 558) scale(.81)"/>
+    <use href="#tree" transform="translate(266 587) scale(1.24)"/>
+    <use href="#tree" transform="translate(150 604) scale(1.45)"/>
+    <use href="#tree" transform="translate(66 604) scale(1.16)"/>
+    <use href="#tree" transform="translate(-6 646) scale(2.15)"/>
+    <use href="#tree" transform="translate(480 601) scale(1.05)"/>
+    <use href="#tree" transform="translate(571 608) scale(.61)"/>
+    <use href="#tree" transform="translate(400 596) scale(.74)"/>
+    <use href="#tree" transform="translate(1163 539) scale(.62)"/>
+    <use href="#tree" transform="translate(1341 584) scale(1.23)"/>
+    <use href="#tree" transform="translate(1437 575) scale(1.38)"/>
+    <use href="#tree" transform="translate(1276 603) scale(.98)"/>
+    <use href="#tree" transform="translate(1573 651) scale(2.73)"/>
+    <path fill="var(--ink)" d="M-52 592Q35 561 137 586L304 601 232 623 561 621 281 646 128 645 61 673-52 687ZM1276 606L1371 586 1472 562 1620 550V700H1475L1434 648 1156 629 1422 618Z"/>
+  </g>
+</svg>

@@ -1,0 +1,134 @@
+---
+import { p1s } from '../../data/prints';
+import { rise, vertical } from '../../data/room';
+import PrintChamber from './PrintChamber.astro';
+
+const tilt = 2 * rise / vertical;
+const side = `matrix(1 ${tilt} 0 1 0 0)`;
+const top = `matrix(1 0 -1 ${-tilt} 0 0)`;
+---
+<defs>
+  <linearGradient id="p1-graphite" x2=".28" y2="1">
+    <stop stop-color="#977352"/><stop offset=".12" stop-color="#51463d"/>
+    <stop offset=".44" stop-color="#363332"/><stop offset=".9" stop-color="#222123"/><stop offset="1" stop-color="#2c2926"/>
+  </linearGradient>
+  <linearGradient id="p1-fascia" x2=".95" y2=".58">
+    <stop stop-color="#827567"/><stop offset=".18" stop-color="#534f4a"/>
+    <stop offset=".68" stop-color="#3e3d3d"/><stop offset="1" stop-color="#2a2727"/>
+  </linearGradient>
+  <linearGradient id="p1-corner">
+    <stop stop-color="#282728" stop-opacity="0"/><stop offset=".31" stop-color="#17171a"/>
+    <stop offset=".6" stop-color="#393735"/><stop offset=".74" stop-color="#746e67"/>
+    <stop offset="1" stop-color="#6d645b" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="p1-glass" x1="0" y1="0" x2=".84" y2=".54">
+    <stop stop-color="#fadbaa" stop-opacity=".25"/><stop offset=".38" stop-color="#dec6a3" stop-opacity=".04"/>
+    <stop offset=".47" stop-color="#fff6dd" stop-opacity=".14"/><stop offset=".48" stop-color="#8a9399" stop-opacity=".05"/>
+    <stop offset=".86" stop-color="#161824" stop-opacity=".12"/><stop offset="1" stop-color="#a4b1b9" stop-opacity=".13"/>
+  </linearGradient>
+  <linearGradient id="p1-silver">
+    <stop stop-color="#726351"/><stop offset=".13" stop-color="#cfbb9f"/><stop offset=".39" stop-color="#eee1cb"/>
+    <stop offset=".88" stop-color="#a09b92"/><stop offset="1" stop-color="#686256"/>
+  </linearGradient>
+  <radialGradient id="p1-reflection" cx=".22" cy="1" r=".88">
+    <stop stop-color="#ffcb84" stop-opacity=".55"/><stop offset="1" stop-color="#ffcb84" stop-opacity="0"/>
+  </radialGradient>
+  <path id="p1-mark" d="M0 0H35V34L0 69ZM0 81L35 46V100H0ZM43 0H78V45L43 11ZM43 23L78 57V100H43Z"/>
+  <g id="p1-display">
+    <rect width="139" height="40" rx="6" fill="url(#p1-fascia)" stroke="#1f1d1c" stroke-width="2"/>
+    <path d="M5 0H85V40H5Q0 40 0 35V5Q0 0 5 0" fill="#101113"/>
+    <rect x="6" y="6" width="72" height="27" rx="1" fill="#213235" stroke="#615f58"/>
+    <path d="M8 7H15V32H8ZM19 10H23V14H19ZM25 10H43V13H25ZM48 10H66V13H48ZM19 17H35V19H19ZM38 17H48V19H38ZM19 24H42V26H19ZM19 29H61V30H19Z" fill="#b7ece9"/>
+    <path d="M9 10h5m-5 6h5m-5 6h5m-5 6h5" stroke="#354446" stroke-width="3"/>
+    <circle cx="105" cy="20" r="16" fill="#201e1e"/>
+    <circle cx="105" cy="19" r="15" fill="url(#p1-graphite)" stroke="#71685c"/>
+    <circle cx="105" cy="19" r="6" fill="#575550" stroke="#262422"/>
+    {[0,90,180,270].map(a => <path transform={`rotate(${a} 105 19)`} d="M103 9H107L105 6Z" fill="#efe4cf"/>)}
+    <circle cx="130" cy="10" r="6" fill="#242220" stroke="#82766a"/>
+    <circle cx="130" cy="30" r="6" fill="#242220" stroke="#82766a"/>
+    <path d="M129 8v4m2-4v4m-3 18h4" stroke="#f2ebdc"/>
+    <path d="M1 31V6Q1 1 7 1H134" fill="none" stroke="#ffe8c6" stroke-opacity=".64" stroke-width="1.4"/>
+  </g>
+  <g id="p1-frame">
+    <path d="M13 448H49V458H13ZM339 448H375V458H339Z" fill="#12100f"/>
+    <rect x="3" y="435" width="383" height="18" rx="5" fill="#151415"/>
+    <rect width={p1s.width} height="447" rx="6" fill="url(#p1-fascia)" stroke="#1c1a19" stroke-width="2"/>
+    <path d="M3 441V7Q3 2 9 2H382" fill="none" stroke="#fbd9ae" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M23 2V446M366 2V446" stroke="#181616" stroke-width="2"/>
+    <path d="M26 3V64M26 421V445M388 5V442" stroke="#c7bcae" stroke-opacity=".34" stroke-width="2"/>
+    <rect x="23" y="63" width="343" height="357" fill="#0b0b0c" stroke="#151414" stroke-width="3"/>
+    <path d="M25 422H365" stroke="#928375" stroke-width="1.6"/>
+    <g fill="#f3ead9" font-family="Arial,sans-serif" font-weight="700">
+      <use href="#p1-mark" transform="translate(277 12) scale(.21)"/>
+      <text x="296" y="22" font-size="13" textLength="58" lengthAdjust="spacingAndGlyphs">Bambu Lab</text>
+      <text x="296" y="33" font-size="11">P1S</text>
+    </g>
+  </g>
+  <g id="p1-door">
+    <rect x="25" y="65" width="339" height="353" fill="url(#p1-glass)" stroke="#060607" stroke-width="3"/>
+    <path d="M26 416V66H363M363 68V416" fill="none" stroke="#d7c8ad" stroke-opacity=".32" stroke-width="1.6"/>
+    {[69,392].map(y => (
+      <g transform={`translate(24 ${y})`}>
+        <rect width="43" height="20" rx="3" fill="#181818" stroke="#0a0908"/>
+        {[10,32].map(cx => <circle cx={cx} cy="10" r="5" fill="#131212" stroke="#48413a" stroke-width="2"/>)}
+      </g>
+    ))}
+    <rect x="324" y="230" width="52" height="18" rx="9" fill="#090809"/>
+    <rect x="324" y="226" width="52" height="16" rx="8" fill="url(#p1-metal)"/>
+    <rect x="328" y="225" width="49" height="15" rx="7" fill="url(#p1-silver)" stroke="#dfd0b7"/>
+    <text x="352" y="235" font-family="Arial,sans-serif" font-size="7" font-weight="bold" fill="#322c29" text-anchor="middle">Bambu Lab</text>
+  </g>
+  <PrintChamber />
+  <!-- The print dialog looks straight through the same door. -->
+  <g id="p1-front">
+    <use href="#p1-frame"/>
+    <use href="#p1-straight"/>
+    <use href="#p1-door"/>
+    <rect x="30" y="0" width="139" height="41" rx="6" fill="#161516"/>
+    <use href="#p1-display" x="30" y="-6"/>
+  </g>
+</defs>
+<g class="lab-machine" stroke-linejoin="round">
+  <g transform={`translate(0 ${p1s.height}) ${top}`}>
+    {[24,20,16,12,8,4,0].map((pad, i) => (
+      <rect x={-pad} y={-pad} width={p1s.width+pad*2} height={p1s.depth+pad*2} rx="20" fill="#110a06" opacity={.06 + i*.055}/>
+    ))}
+  </g>
+  <g transform={side}>
+    <rect x="-372" y="445" width="31" height="13" rx="3" fill="#100e0c"/>
+    <rect x="-386" y="438" width="386" height="15" rx="4" fill="#171516"/>
+    <rect x={-p1s.depth} width={p1s.depth} height="447" rx="6" fill="url(#p1-graphite)" stroke="#1f1b19" stroke-width="2"/>
+    <path d="M-386 435V6H-3" fill="none" stroke="#d7b493" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M-386 446H-1" stroke="#635243" stroke-width="2"/>
+    <g fill="#111112" opacity=".93">
+      <use href="#p1-mark" transform="translate(-233 151)"/>
+      <text x="-194" y="283" text-anchor="middle" font-size="32" textLength="162" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-weight="700">Bambu Lab</text>
+    </g>
+  </g>
+  <use href="#p1-frame"/>
+  <path d={`M-24 ${-24*tilt}L0 1H19V447H0L-24 ${447-24*tilt}Z`} fill="url(#p1-corner)"/>
+  <g transform={top}>
+    <rect width={p1s.width} height={p1s.depth} rx="7" fill="url(#p1-fascia)" stroke="#ac9377" stroke-width="3"/>
+    <rect x="18" y="18" width="353" height="353" rx="7" fill="#0e0e10" stroke="#151313" stroke-width="9"/>
+    <path d="M40 61V335H349V61M65 338V80H324V337" fill="none" stroke="#413c36" stroke-width="9"/>
+    <path d="M43 71H346M43 93H346" stroke="#676056" stroke-width="7"/>
+    <path d="M269 85C269 233 76 212 99 291Q107 322 197 328" fill="none" stroke="#373531" stroke-width="29"/>
+    <path d="M269 85C269 233 76 212 99 291Q107 322 197 328" fill="none" stroke="#19191a" stroke-width="25" stroke-dasharray="12 4"/>
+    <path d="M272 90C273 262 94 250 209 352" fill="none" stroke="#c9bda6" stroke-width="7" opacity=".72"/>
+    <rect x="232" y="54" width="77" height="65" fill="#34312e" rx="8"/>
+    <circle cx="270" cy="86" r="18" fill="#141414" stroke="#594d40" stroke-width="4"/>
+    <rect x="22" y="20" width="345" height="349" rx="6" fill="url(#p1-reflection)"/>
+    <rect x="18" y="18" width="353" height="353" rx="6" fill="url(#p1-glass)" stroke="#9e907e" stroke-width="3"/>
+    <path d="M19 335H370M19 350H370" stroke="#ffe2ad" stroke-width="6" opacity=".24"/>
+    <circle cx="186" cy="39" r="23" fill="#090907" opacity=".76"/>
+  </g>
+  <path transform={`translate(158 ${-36*tilt})`} d="M-23 -14V-5Q0 5 23 5V-4Z" fill="url(#p1-silver)" stroke="#241d19" stroke-width="2"/>
+  <g transform={`translate(0 -9) ${top}`}>
+    <circle cx="194" cy="36" r="17" fill="url(#p1-silver)" stroke="#d6bc98" stroke-width="2"/>
+  </g>
+  <use href="#p1-angled"/>
+  <use href="#p1-door"/>
+  <ellipse cx="120" cy="36" rx="106" ry="32" fill="url(#rack-cast)"/>
+  <path d="M30 0L41-4L58 40H192L179 49H46Z" fill="#111012"/>
+  <use href="#p1-display" transform="matrix(1 0 .4 1.13 40 -5)"/>
+</g>

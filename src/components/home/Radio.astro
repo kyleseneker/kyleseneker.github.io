@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import { dialNumber, stations } from '../../data/stations';
+---
+<dialog id="radio" aria-labelledby="radio-title">
+  <div class="radio-body">
+    <div>
+      <p class="eyebrow">Kansas City · Eight originals</p>
+      <h2 id="radio-title">Room radio</h2>
+      <div class="receiver">
+        <div class="dial" aria-hidden="true"></div>
+        <div id="station" aria-live="polite"></div>
+        <div id="track">
+          <div><span id="song-title"></span><span id="song-time"></span></div>
+          <input id="seek" aria-label="Seek in song" type="range" min="0" step="1" value="0" />
+        </div>
+      </div>
+      <div class="transport">
+        <button id="tune-down" data-tune="-1" aria-label="Previous station"><Icon name="prev"/></button>
+        <button class="round" data-play aria-label="Play room radio"><Icon name="play"/><Icon name="pause"/></button>
+        <button id="tune-up" data-tune="1" aria-label="Next station"><Icon name="next"/></button>
+        <Icon name="sound"/>
+        <input aria-label="Volume" type="range" min="0" max="100" value="45" id="volume" data-volume />
+      </div>
+      <p id="station-info"></p>
+      <div class="radio-options">
+        <label><input type="checkbox" data-repeat/> Repeat track</label>
+        <label id="mix-rain" hidden><input type="checkbox" checked/> Mix in the rain outside</label>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Kansas City presets</p>
+      <div class="presets" role="group" aria-label="Play a station">
+        {stations.map(({ name, style }, i) => (
+          <button data-preset={i}>
+            <span aria-hidden="true">{dialNumber(i)}</span>
+            <Icon name="play" size={14}/><Icon name="pause" size={14}/>
+            <strong>{name}</strong>
+            <small>{style}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="links">
+    <button data-open="lab" id="repair-radio" hidden></button>
+    <button data-open="bench" id="open-radio">Take it apart →</button>
+    <button data-open="records">Make a loop →</button>
+    <button data-open="window">Window seat →</button>
+  </div>
+</dialog>

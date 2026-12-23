@@ -1,0 +1,79 @@
+---
+// Development preview at /drawings/ms01/, in desktop and phone sizes.
+import '@fontsource-variable/source-serif-4';
+import '@fontsource/barlow-condensed/400.css';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/kalam/400.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../../styles/global.css';
+import Defs from '../../components/drawings/kit/Defs.astro';
+
+const modules = import.meta.glob('../../components/drawings/*.astro');
+const name = (path: string) => path.split('/').pop()!.replace('.astro', '');
+
+export function getStaticPaths() {
+  if (import.meta.env.PROD) return [];
+  const all = import.meta.glob('../../components/drawings/*.astro');
+  return Object.keys(all).map((path) => ({ params: { id: path.split('/').pop()!.replace('.astro', '').toLowerCase() } }));
+}
+
+const { id } = Astro.params;
+const path = Object.keys(modules).find((p) => name(p).toLowerCase() === id);
+const Drawing = path ? ((await modules[path]()) as { default: any }).default : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Drawing preview: {id}</title>
+  </head>
+  <body class="drawing-sheet">
+    <Defs />
+    <main>
+      <p class="label">{id}</p>
+      <div class="frames">
+        <div class="frame desk" data-frame>{Drawing && <Drawing />}</div>
+        <div class="frame phone" data-frame>{Drawing && <Drawing />}</div>
+      </div>
+    </main>
+    <script>
+      import { applyFit } from '../../scripts/fit';
+      for (const frame of document.querySelectorAll<HTMLElement>('[data-frame]')) {
+        const svg = frame.querySelector<SVGSVGElement>('svg.drawing');
+        if (!svg) continue;
+        const { width, height } = svg.viewBox.baseVal;
+        applyFit(svg, Math.min(frame.clientWidth / width, frame.clientHeight / height));
+      }
+    </script>
+    <style>
+      main {
+        padding: 16px;
+      }
+      .frames {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+      }
+      .frame {
+        flex: none;
+        outline: 1px solid #999;
+      }
+      .desk {
+        width: 860px;
+        height: 860px;
+      }
+      .phone {
+        width: 390px;
+        height: 420px;
+      }
+      .frame :global(svg.drawing) {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </body>
+</html>

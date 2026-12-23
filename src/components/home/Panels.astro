@@ -1,0 +1,173 @@
+---
+import Icon from './Icon.astro';
+import Terminal from './Terminal.astro';
+import WindowSeat from './WindowSeat.astro';
+import Radio from './Radio.astro';
+import Records from './Records.astro';
+import PowerLines from './PowerLines.astro';
+import Stickers from './Stickers.astro';
+import Workbench from './Workbench.astro';
+import Goodbye from './Goodbye.astro';
+import Film from './Film.astro';
+import Notes from './Notes.astro';
+import Scope from './Scope.astro';
+import Toys from './Toys.astro';
+import { profile } from '../../data/profile';
+import { projects } from '../../data/projects';
+import { resume } from '../../data/resume';
+import { essayLink, posts } from '../../lib/writing';
+import ProjectSheet from '../ProjectSheet.astro';
+import PostList from '../PostList.astro';
+import Rack from './Rack.astro';
+import Server from './Server.astro';
+import HouseRules from './HouseRules.astro';
+import GameDay from './GameDay.astro';
+import Bookshelf from './Bookshelf.astro';
+import PrintShop from './PrintShop.astro';
+
+const palette = ['#343535','#466838','#ffbe48','#fff9eb','#ffe69b','#88bfff','#fb6747','#9f6341','#111213'];
+---
+<dialog id="work" aria-labelledby="work-title">
+  <p class="eyebrow">Infrastructure · Kansas City</p>
+  <h2 id="work-title">{profile.title}</h2>
+  <p>When I got into management I didn’t expect to spend much time thinking about <a href={essayLink('the-tyranny-of-the-open-door')}>which Slack channels I should leave</a>.</p>
+  <div class="cv">
+    <a href="/resume/">Read my résumé →</a>
+    <a href="/resume.pdf" download="Kyle-Seneker-Resume.pdf"><Icon name="download" size={17}/> PDF</a>
+  </div>
+  <ol class="career">
+    {resume.companies.map(company => (
+      <li>
+        <div><strong>{company.name}</strong><span>{company.years}</span></div>
+        <p>{company.blurb}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="links">
+    <a href={profile.links.linkedin}>LinkedIn <Icon name="external" size={16}/></a>
+    <a href={essayLink('the-accidental-product-manager-an')}>Who sets the roadmap? →</a>
+  </div>
+</dialog>
+
+<dialog id="writing" aria-labelledby="writing-title">
+  <div class="notebook-head">
+    <h2 id="writing-title">Writing</h2>
+    <a id="contents" href="#writing" hidden>← All essays</a>
+    <button class="round" data-play aria-label="Play room radio"><Icon name="play" size={15}/><Icon name="pause" size={15}/></button>
+  </div>
+  <div class="pages" role="region" tabindex="0" aria-label="Essays by Kyle Seneker">
+    <PostList posts={posts} inRoom />
+    <div id="reader" hidden></div>
+  </div>
+  <div class="links">
+    <a href="/writing/" id="archive">Writing archive →</a>
+    <a id="publication" href={profile.links.substack} target="_blank" rel="noopener"><span>Substack</span> <Icon name="external" size={16}/></a>
+  </div>
+</dialog>
+
+<dialog id="computer" aria-labelledby="computer-title">
+  <div class="menubar"><strong id="computer-title">kyle@home</strong><time data-kc-time></time></div>
+  <div class="desktop">
+    <canvas width="208" height="120" id="background" aria-hidden="true"></canvas>
+    <button data-open="projects"><Icon name="folder" size={36}/>Projects</button>
+    <button data-open="writing"><Icon name="book" size={36}/>Notebook</button>
+    <button data-open="pixels">
+      <svg viewBox="0 0 16 16" width="36" height="36" aria-hidden="true"><path fill="#ffc665" d="M1 1h14v14H1z"/><path fill="#39556b" d="M3 3h4v4H3zM9 9h4v4H9z"/><path fill="#d55634" d="M9 3h4v4H9zM3 9h4v4H3z"/></svg>
+      Pixel pad
+    </button>
+    <button data-open="radio"><Icon name="music" size={36}/>Radio</button>
+    <button data-open="log">
+      <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="#f6eacb" d="M4 1h11l5 5v17H4z"/><path stroke="#59462e" stroke-width="1.5" fill="none" d="M15 1v5h5M7 10h10M7 14h10M7 18h7"/></svg>
+      core-12.txt
+    </button>
+    <button id="nap"><img src="/favicon.svg" width="42" height="36" alt=""/>Nap</button>
+    <button id="saver" aria-label="Wake up the computer" hidden><img src="/favicon.svg" alt="" width="80" height="72"/></button>
+  </div>
+</dialog>
+<dialog id="projects" aria-labelledby="projects-title">
+  <div id="folder">
+    <p class="eyebrow">~/should-be-quick</p>
+    <h2 id="projects-title">Side projects</h2>
+    <div class="files">
+      {projects.map(project => (
+        <a href={`#projects/${project.repo}`}>
+          <Icon name="folder" size={29}/>
+          <span><strong>{project.name}</strong>{project.folderNote}</span>
+          <Icon name="next" size={18}/>
+        </a>
+      ))}
+      <a href="/projects/#this-site">
+        <Icon name="monitor" size={29}/>
+        <span><strong>This site</strong>The office floor used to curl up.</span>
+        <Icon name="next" size={18}/>
+      </a>
+    </div>
+    <div class="links"><a href="/projects/">All projects and demos →</a><a href={profile.links.github}>GitHub <Icon name="external" size={16}/></a></div>
+  </div>
+  <a href="#projects" id="back-folder" hidden>← All projects</a>
+  {projects.map(project => <ProjectSheet project={project} inRoom />)}
+</dialog>
+
+<Notes />
+<Notes bench />
+<Terminal />
+<WindowSeat />
+
+<Rack />
+<Server />
+<HouseRules />
+<GameDay />
+<Bookshelf />
+<PrintShop />
+
+<PowerLines />
+<Stickers />
+<Workbench />
+<Scope />
+<Toys />
+<Film />
+<Goodbye />
+
+<Radio />
+
+<Records />
+
+<dialog id="pixels" aria-labelledby="pixels-title">
+  <p class="eyebrow">32 × 18 · Nine colors</p>
+  <h2 id="pixels-title">Pixel pad</h2>
+  <canvas width="32" height="18" id="pad" tabindex="0" aria-label="Draw a wallpaper. Use arrow keys to move and space to paint."></canvas>
+  <div class="palette" role="group" aria-label="Paint color">
+    {palette.map((color,i) => <button data-color={color} style={`--paint:${color}`} aria-label={['Graphite','Olive','Amber','Ivory','Yellow','Sky','Red','Copper','Black'][i]} aria-pressed={i===5 ? 'true' : 'false'}></button>)}
+  </div>
+  <div class="choices">
+    <button class="primary" id="apply">Set wallpaper</button>
+    <button id="undo">Undo</button><button id="clear">Clear</button><button id="reset">Original wallpaper</button>
+  </div>
+</dialog>
+
+<dialog id="camera" aria-labelledby="camera-title">
+  <h2 id="camera-title">Postcards</h2>
+  <div class="postcard-photo">
+    <canvas width="1080" height="810" id="print" role="img" aria-label="Kansas City postcard"></canvas>
+    <div class="transport">
+      <button id="shot-prev" aria-label="Previous postcard"><Icon name="prev"/></button>
+      <span id="shot-name" aria-live="polite"></span>
+      <button id="shot-next" aria-label="Next postcard"><Icon name="next"/></button>
+      <button id="save-shot" class="primary"><Icon name="download" size={17}/>Save PNG</button>
+    </div>
+    <p id="shot-error" role="status" hidden></p>
+  </div>
+  <details id="capsule">
+    <summary>Send yourself a postcard</summary>
+    <form id="seal">
+      <p><label for="message">What do you want to remember about today?</label></p>
+      <input id="message" name="message" placeholder="Remember when…" maxlength="36" pattern=".*\S.*" aria-describedby="delivery-time" required />
+      <p id="delivery-time">Come back in this browser after midnight, Kansas City time.</p>
+      <div class="choices"><button class="primary">Seal this postcard</button></div>
+    </form>
+    <p role="status" id="delivery"></p>
+    <div class="choices"><button id="collect" hidden>Open postcard</button><button id="discard" hidden>Discard postcard</button></div>
+  </details>
+  <div class="links"><button data-open="window" data-peer>Window seat</button><a href="#projects/sunroof">My camera app →</a></div>
+</dialog>
+<template id="dismiss"><button class="close round" aria-label="Close"><Icon name="close" /></button></template>

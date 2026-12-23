@@ -1,0 +1,74 @@
+---
+import ProjectStory from './ProjectStory.astro';
+import ProjectArt from './ProjectArt.astro';
+import type { Project } from '../data/projects';
+import ProjectDemo from './ProjectDemo.astro';
+
+interface Props {
+  project: Project;
+  inRoom?: boolean;
+}
+const { project, inRoom } = Astro.props;
+const { repo, name, story, preview, stack, reveal, related, url } = project;
+---
+
+<article class="project-sheet" id={inRoom ? undefined : repo} data-project={repo} hidden={inRoom}>
+  <ProjectStory name={name} stack={stack} headingId={inRoom ? `name-${repo}` : undefined}>
+    <p>{inRoom ? preview : story}</p>
+    <Fragment slot="sources">
+      {inRoom && <a href={`/projects/#${repo}`}>Why I built it →</a>}
+      <a href={url} target={inRoom ? '_blank' : undefined} rel="noopener">GitHub ↗</a>
+      {related && <a href={related.href}>{related.label} →</a>}
+      {!inRoom && repo === 'homelab' && <a href="/#ms01">Inside the MS-01 →</a>}
+    </Fragment>
+  </ProjectStory>
+  <details>
+    <summary>
+      <ProjectArt repo={repo}/>
+      <span class="open-it">{reveal} <b>+</b></span>
+      <span class="shut-it">Close<span class="visually-hidden"> {name} preview</span> <b>−</b></span>
+    </summary>
+    <ProjectDemo repo={repo} />
+  </details>
+</article>
+
+<style>
+  .project-sheet {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0,1fr) 15rem;
+    gap: clamp(2rem, 5vw, 4rem);
+    scroll-margin-top: 2rem;
+  }
+  .project-sheet[hidden] { display: none; }
+  .project-sheet details { position: relative; border: 1px solid var(--rule); color: var(--ink); border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at center,#3c3227,#1d1d20); }
+  .project-sheet summary, :global(#office) .project-sheet summary {
+    width: 100%;
+    display: grid;
+    grid-template-rows: 9.6rem auto;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 0;
+    list-style: none;
+    outline-offset: -3px;
+    font: 500 13px/1.4 var(--mono);
+    color: #ffd081;
+  }
+  :global(#office) .project-sheet summary:focus-visible { outline-offset: -3px; }
+  summary::-webkit-details-marker { display: none; }
+  summary > span { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #ffffff22; padding: 10px 14px; }
+  summary b { font-size: 17px; line-height: 1.4; }
+  details:not([open]) .shut-it, details[open] .open-it { display: none; }
+  details[open] summary :global(svg) { visibility: hidden; }
+  details[open] .shut-it { grid-row: 2; }
+  summary:hover span { background: #ffffff10; color: #fff; }
+  :global(#office) .project-sheet { gap: 1.5rem; grid-template-columns: minmax(0,1fr) 14rem; }
+  @media (max-width: 700px) {
+    .project-sheet, :global(#office) .project-sheet { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+    .project-sheet details { width: min(100%, 17.1rem); justify-self: center; }
+  }
+  @media (min-width: 540px) and (max-height: 480px) {
+    :global(#office) .project-sheet { grid-template-columns: minmax(0,1fr) 13rem; gap: 1rem; }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import { slope } from '../../data/room';
+
+// Horizontal distance between adjacent stud centers in scene pixels.
+const step = 7;
+const palette = {
+  bark: ['#c58247','#724324','#4e2b1c'],
+  pine: ['#709340','#405d26','#1d3f20'],
+  leaf: ['#9ecb48','#699134','#43691f'],
+  blossom: ['#ffd7bb','#f89e82','#bd5f4e'],
+  amber: ['#ffe071','#e59813','#b35308'],
+  copper: ['#ff9844','#c84919','#982410'],
+  snow: ['#fff6df','#e0d3b5','#a79780'],
+};
+const crowns = {
+  winter: [[6,'pine'],[5,'snow'],[4,'pine'],[3,'snow'],[2,'pine'],[1,'snow']],
+  spring: [[4,'pine'],[5,'leaf'],[6,'blossom'],[5,'blossom'],[3,'blossom']],
+  summer: [[4,'pine'],[6,'pine'],[6,'leaf'],[5,'leaf'],[3,'leaf']],
+  fall: [[4,'copper'],[6,'copper'],[6,'amber'],[5,'copper'],[3,'amber']],
+} as const;
+---
+<defs>
+  <radialGradient id="brick-shadow">
+    <stop stop-color="#180902" stop-opacity=".75"/><stop offset="1" stop-color="#150800" stop-opacity="0"/>
+  </radialGradient>
+  <g id="stud">
+    <path d="M-3 0v-2h6v2q-3 2-6 0" fill="#211409" opacity=".42"/>
+    <ellipse cy="-2" rx="3" ry="1.3" fill="currentColor" stroke="#fff7c6" stroke-opacity=".38" stroke-width=".6"/>
+  </g>
+
+  {Array.from({length:6},(_,i) => {
+    const size = i+1;
+    const x = size * step, y = x * slope;
+    return <g id={`brick-${size}`} stroke-linejoin="round" stroke="#23140d" stroke-opacity=".54" stroke-width=".85">
+      <path d={`M0 ${y}l${-x} ${-y}v10l${x} ${y}Z`} fill="var(--left)"/>
+      <path d={`M0 ${y}l${x} ${-y}v10l${-x} ${y}Z`} fill="var(--right)"/>
+      <path d={`M0 ${y}L${-x} 0 0 ${-y} ${x} 0Z`} fill="currentColor"/>
+      <path d={`M${-x} 0L0 ${y} ${x} 0`} fill="none" stroke="#fff1b4" stroke-opacity=".53"/>
+      {Array.from({length:size*2-1}, (_,j) =>
+        <use href="#stud" x={(j-i)*step} y={(i-Math.abs(j-i))*step*slope}/>)}
+    </g>;
+  })}
+</defs>
+<g class="brick-tree" transform="translate(799 841)">
+  <ellipse cx="5" cy="0" rx="49" ry="13" fill="url(#brick-shadow)"/>
+  <ellipse cy="1" rx="24" ry="7" fill="url(#brick-shadow)"/>
+  {Object.entries(crowns).map(([season,crown]) => {
+    const layers = [[2,'bark'],[2,'bark'],...crown] as const;
+    return <g class={season} display="none">
+      {layers.map(([size,color],level) => {
+        const [top,left,right] = palette[color];
+        return <use href={`#brick-${size}`} y={-10*(level+1)} style={`color:${top};--left:${left};--right:${right}`}/>;
+      })}
+    </g>;
+  })}
+</g>
+
+<style is:global>
+  [data-season="winter"] .brick-tree .winter, [data-season="spring"] .brick-tree .spring,
+  [data-season="summer"] .brick-tree .summer, [data-season="fall"] .brick-tree .fall { display: inline; }
+  #office:not([data-season]) .brick-tree { display: none; }
+  [data-light="night"] .brick-tree { filter: brightness(.72); }
+</style>

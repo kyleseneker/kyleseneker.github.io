@@ -1,0 +1,104 @@
+---
+interface Props { desk: 'writing' | 'projects' | 'about' }
+const { desk } = Astro.props;
+---
+<div class="companion">
+  <button type="button" data-cat aria-label="Pet the black cat">
+    <svg viewBox="0 0 104 76" shape-rendering="crispEdges" aria-hidden="true">
+      <ellipse fill="#0d0d0e" opacity=".65" cx="51" cy="67" rx="46" ry="4"/>
+      <path fill="#553429" d="M7 63h90v3H7z"/>
+      <path fill="#ae7543" d="M7 62h90v2H7z"/>
+      <g transform="translate(79 35)">
+        <path fill="#557843" d="M6 12V9H3V7H0V1h5v2h3v4h2V1h2v-4h5v7h-2v4h-2v3h2V9h5V7h3v5h-3v2h-5v2H8v-4z"/>
+        <path fill="#a7bb59" d="M1 1h4v2H1zm11-4h5v2h-5zM5 5h2v3H5zm13 5h3v2h-3z"/>
+        <path fill="#a94d2e" d="M4 15h15v4h-2v8H6v-8H4z"/>
+        <path fill="#f38348" d="M4 15h15v2H4zm2 4h8v7H6z"/>
+        <path fill="#ffd485" d="M5 15h6v2H5zm2 4h2v5H7z"/>
+      </g>
+      <g class="cat">
+        <path fill="#0d0e11" d="M31 43V30h2V10h5v2h3v3h3v2h15v-2h3v-3h3v-2h5v19h2v14z"/>
+        <path fill="#39393f" d="M33 10h5v2h3v3h3v2h15v-2h3v-3h3v-2h5v18h-2V13h-3v3h-2v3h-4v1H43v-1h-3v-3h-2v-3h-3v15h-2z"/>
+        <path fill="#ea8655" d="M36 15h2v2h1v2h-3zM67 15h-2v2h-1v2h3zM49 31h5v1h-1v1h-3v-1h-1z"/>
+        <g class="eyes">
+          <path fill="#ffbe4c" d="M39 24h7v5h-7zM57 24h7v5h-7z"/>
+          <path fill="#19191c" d="M41 24h2v5h-2zM59 24h2v5h-2z"/>
+          <path fill="#fff9cd" d="M40 24h2v2h-2zM58 24h2v2h-2z"/>
+        </g>
+        <path fill="#9b948f" d="M24 29h11v1H24zm2 4h9v1h-9zM68 29h11v1H68zm0 4h9v1h-9z"/>
+      </g>
+      {desk === 'about' ? (
+        <g>
+          <path fill="#8a472e" d="M17 34h69v30H17z"/>
+          <path fill="#f0b065" d="M18 33h67v29H18z"/>
+          <path fill="#f7e9cb" d="M21 36h61v23H21z"/>
+          {[0,1,2,3,4].map(i => (
+            <path fill={i < 2 ? '#c64524' : '#ed7538'} transform={`translate(${23+i*12} ${i<2?41:45})`}
+              d="M0 2h2V0h3v2h1V0h3v2h2v4H9v2H7v2H4V8H2V6H0z"/>
+          ))}
+        </g>
+      ) : desk === 'writing' ? (
+        <g>
+          <path fill="#b84723" d="M16 36h28v2h15v-2h28v27H56v2h-9v-2H16z"/>
+          <path fill="#d69553" d="M18 34h25v1h5v2h7v-2h5v-1h25v26H60v1h-5v2h-7v-2h-5v-1H18z"/>
+          <path fill="#ffe5ac" d="M20 34h23v1h5v2h7v-2h5v-1h23v23H60v1h-5v2h-7v-2h-5v-1H20z"/>
+          <path fill="#fff0ce" d="M20 34h22v21H20zM60 34h22v21H60z"/>
+          <path fill="#b49878" d="M51 37h2v22h-2z"/>
+          {[0,1,2,3].map((i) => <path fill="#af9375" d={`M26 ${41+i*4}h${[17,14,18,9][i]}v1H26zM60 ${41+i*4}h${[14,18,12,6][i]}v1H60z`}/>)}
+          <path fill="#eb6538" d="M65 53h5v11h-2v-2h-1v2h-2z"/>
+        </g>
+      ) : (
+        <g>
+          <path fill="#8d7259" d="M21 34h60v26H21z"/>
+          <path fill="#d1ae7c" d="M22 33h58v26H22z"/>
+          <path fill="#252631" d="M24 36h54v23H24z"/>
+          <path fill="#f28a4d" d="M29 41h3v2h2v2h2v2h-2v2h-2v2h-3v-2h2v-2h2v-2h-2v-2h-2z"/>
+          <path fill="#ffe897" class="cursor" d="M39 49h9v2h-9z"/>
+          <path fill="#987962" d="M15 59h72v4h-4v1H19v-1h-4z"/>
+          <path fill="#edd8b4" d="M15 59h72v2H15z"/>
+          <path fill="#6d5b53" d="M44 59h14v2H44z"/>
+        </g>
+      )}
+      {[27,66].map(x => (
+        <g transform={`translate(${x} 32)`}>
+          <path fill="#111216" d="M0 2h2V0h6v2h2v6H8v1H2V8H0z"/>
+          <path fill="#45464b" d="M3 5h1v3H3zM6 5h1v3H6z"/>
+        </g>
+      ))}
+      <path class="heart" fill="#ff784b" d="M76 13h2v-2h4v2h2v-2h4v2h2v5h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2z" />
+    </svg>
+  </button>
+  <a href="/#stickers" hidden data-prize>Sticker book →</a>
+  <span role="status" class="visually-hidden"></span>
+</div>
+
+<style>
+  .companion {
+    position: relative;
+    float: right;
+    width: 24%;
+    margin: .4rem 0 0 1.5rem;
+    background: radial-gradient(ellipse 50% 44% at 50% 58%, #ffa3431c, transparent 100%);
+  }
+  button { display: block; width: 100%; padding: 0; background: transparent; border: 0; cursor: pointer; border-radius: 18px; }
+  svg { display: block; width: 100%; }
+  .cat { transform: translateY(2px); transition: transform .18s; }
+  button:is(:hover,:focus-visible) .cat { transform: translateY(-1px); }
+  .eyes { transform-origin: 50px 27px; animation: blink 6s steps(1) infinite; }
+  .cursor { animation: cursor 1.25s steps(1) infinite; }
+  .heart { opacity: 0; }
+  .happy .heart { opacity: 1; animation: pet 1.05s ease-out both; }
+  .happy .eyes { animation: none; transform: scaleY(.3); }
+  a { position: absolute; inset: auto 0 -.9rem; text-align: center; color: var(--rust); font: 500 .78rem var(--mono); text-decoration: none; }
+  @keyframes pet { from { transform: translateY(8px); } to { transform: translateY(-6px); } }
+  @keyframes blink { 92%, 98% { transform: scaleY(.2); } 95%, 100% { transform: scaleY(1); } }
+  @keyframes cursor { 53% { opacity: 0; } }
+  @media (max-width: 760px) {
+    .companion { width: 19%; margin: 0 0 0 .5rem; }
+    a { font-size: .69rem; inset: auto 0 -.45rem auto; width: max-content; background: var(--paper); border-radius: 6px; padding: .22rem .4rem; }
+  }
+  @media (max-width: 600px) {
+    .companion { margin-top: -.35rem; width: clamp(64px,21vw,92px); }
+    a { bottom: auto; top: -1rem; }
+  }
+  @media print { .companion { display: none; } }
+</style>

@@ -1,0 +1,48 @@
+---
+import DeskCat from '../components/DeskCat.astro';
+import Base from '../layouts/Base.astro';
+import RoomDrafts from '../components/RoomDrafts.astro';
+import ProjectSheet from '../components/ProjectSheet.astro';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+---
+
+<Base title="Side projects" description="Kyle Seneker’s open source projects, including Kubernetes automation for a homelab, an eBPF toolchain for Go and a terminal editor.">
+  <div class="wrap page collection">
+    <DeskCat desk="projects" />
+    <h1 class="page-title">Side <em>projects</em></h1>
+    <p class="lede">
+      I already had a perfectly good text editor when I <a href="#goedit">wrote my own</a>.
+      I wanted to know who was holding on to my keystrokes until I hit Enter.
+      You can try these projects here or read the code on <a href={profile.links.github}>GitHub</a>.
+    </p>
+    <nav aria-label="Jump to project">
+      {projects.map(p => <a href={`#${p.repo}`}>{p.name}</a>)}
+      <a href="#this-site">This site</a>
+    </nav>
+    {projects.map(project => <ProjectSheet project={project} />)}
+    <RoomDrafts />
+  </div>
+</Base>
+
+<style>
+  @media (max-width: 460px) { .page-title { font-size: min(10.6vw, 2.75rem); } }
+  nav { clear: both; display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.6rem 0 2.2rem; }
+  nav a {
+    padding: .55rem .9rem;
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    background: var(--paper);
+    font: 550 .95rem/1.4 var(--display);
+    text-decoration: none;
+  }
+  nav a:hover { border-color: var(--rust); }
+  .collection :global(.project-sheet) { margin: 0; border-top: 1px solid var(--rule); padding-block: clamp(1.8rem,4vw,2.8rem); }
+  @media (max-width: 520px) {
+    nav { margin: 1.2rem 0 1.6rem; }
+    nav a { padding-inline: .5rem; font-size: .85rem; text-align: center; flex: auto; }
+  }
+  @media (max-width: 430px) {
+    nav a { flex-basis: 28%; }
+  }
+</style>

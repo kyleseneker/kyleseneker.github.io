@@ -1,0 +1,43 @@
+---
+// A linear dimension between two points, offset to one side.
+//   x1,y1 x2,y2  the two measured points
+//   off          distance of the dimension line from the points (sign picks the side)
+//   text         the dimension text
+interface Props {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  off?: number;
+  text: string;
+}
+
+const { x1, y1, x2, y2, off = 20, text } = Astro.props;
+const dx = x2 - x1;
+const dy = y2 - y1;
+const len = Math.hypot(dx, dy) || 1;
+const nx = -dy / len;
+const ny = dx / len;
+const a = { x: x1 + nx * off, y: y1 + ny * off };
+const b = { x: x2 + nx * off, y: y2 + ny * off };
+const ext = Math.sign(off) * 4;
+const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+let angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+if (angle > 90 || angle < -90) angle += 180;
+const textOff = Math.sign(off || 1) * 5;
+---
+
+<g class="dim">
+  <line class="x" x1={x1 + nx * 3 * Math.sign(off)} y1={y1 + ny * 3 * Math.sign(off)} x2={a.x + nx * ext} y2={a.y + ny * ext}></line>
+  <line class="x" x1={x2 + nx * 3 * Math.sign(off)} y1={y2 + ny * 3 * Math.sign(off)} x2={b.x + nx * ext} y2={b.y + ny * ext}></line>
+  <line class="t" x1={a.x} y1={a.y} x2={b.x} y2={b.y} marker-start="url(#m-arrow)" marker-end="url(#m-arrow)"></line>
+  <text
+    class="s"
+    x={mid.x + nx * textOff}
+    y={mid.y + ny * textOff}
+    text-anchor="middle"
+    dominant-baseline="middle"
+    transform={`rotate(${angle} ${mid.x + nx * textOff} ${mid.y + ny * textOff})`}
+    style="paint-order: stroke; stroke: var(--paper); stroke-width: 4px;">{text}</text
+  >
+</g>

@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+import { familyLoop } from '../../scripts/share';
+import '../../styles/bench.css';
+
+const switches = [
+  ['bass','Bass','#ffc36a'],
+  ['echo','Echo','#cbe573'],
+  ['filter','Lo-fi','#fe805e'],
+];
+---
+<dialog id="bench" aria-labelledby="bench-title">
+  <p class="eyebrow">Room radio · KS-01</p>
+  <h2 id="bench-title">Under the hood</h2>
+  <div class="chassis">
+    <div id="board" hidden>
+      <svg class="traces" viewBox="0 0 480 254" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="pads" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4.5" cy="4.5" r="1.8" stroke="#e9be71" stroke-width="1.6" fill="#122928"/>
+          </pattern>
+          <g id="resistor">
+            <path d="M0 0h48" stroke="#d1dbc7" stroke-width="4"/>
+            <rect x="9" y="-5" width="30" height="10" rx="3" fill="#dac49c"/>
+            <path d="M15-5V5M21-5V5" stroke="#782f18" stroke-width="3"/>
+            <path d="M26-5V5" stroke="#305174" stroke-width="3"/>
+            <path d="M33-5V5" stroke="#c69141" stroke-width="2"/>
+          </g>
+          <g id="cap">
+            <circle cx="2" cy="4" r="13" fill="#111d29"/>
+            <circle r="12" fill="#324a5d"/>
+            <circle r="9" fill="#b5c6c2"/>
+            <path d="m-6-6 12 12m-12 0L6-6" stroke="#707979" stroke-width="2"/>
+          </g>
+          <g id="mount">
+            <circle r="8" fill="#a9814b"/><circle r="5" fill="#0d181d"/>
+          </g>
+        </defs>
+        <path stroke="#60824b" stroke-width="3" d="M23 44v132l14 14h26l24 24h74l22-22h102l32 32h66l23-23h27l23-23V43M33 65v97l19 19h16l24 24h48l21-21h152l28 28h25l20-20h37l24-24V74M34 28h139l36 36h51l35-35h138M55 36h107l36 36h74l35-35h77M126 10h69l12 12h69l12-12h66"/>
+        {switches.map((_,i) => (
+          <g transform={`translate(${96+i*144} 0)`}>
+            {Array.from({length:4},(_,j) => (
+              <path stroke="#74945a" stroke-width="2" d={`M${-51+j*6} 34v${25-j*3}l27 27v40l-36 36v24M${51-j*6} 38v${19-j*3}l-29 29v45l32 32v20`}/>
+            ))}
+            <use href="#resistor" x="-24" y="48"/>
+            <use href="#resistor" x="-24" y="63"/>
+            <circle cx="-54" cy="186" r="3" fill="#ebb873"/>
+            <circle cx="54" cy="183" r="3" fill="#ebb873"/>
+          </g>
+        ))}
+        <use href="#mount" x="22" y="22"/><use href="#mount" x="458" y="22"/>
+        <use href="#mount" x="22" y="232"/><use href="#mount" x="458" y="232"/>
+        <use href="#cap" x="170" y="56"/><use href="#cap" x="309" y="59"/>
+        <use href="#cap" x="178" y="216"/><use href="#cap" x="210" y="216"/>
+        <path fill="url(#pads)" d="M72 218h78v21H72zm201-10h53v27h-53z"/>
+        <g fill="#e7e6bc" font-family="monospace" font-size="10">
+          <text x="214" y="16">REV. 01</text><text x="332" y="231">KCMO</text>
+        </g>
+      </svg>
+      {switches.map(([id,label,color]) => (
+        <button class="chip" data-fx={id} aria-pressed="false" style={`--lamp:${color}`}>
+          <i></i>{label}
+        </button>
+      ))}
+      <a class="heart-trace" aria-label="Five of us, a melody for my family" title="Five of us" href={`#records/${familyLoop}`}>
+        <svg viewBox="0 0 43 6" aria-hidden="true" fill="currentColor">
+          {Array.from({length:5},(_,i) => (
+            <path transform={`translate(${9*i} 0)`} d="M0 1h1V0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0Z"/>
+          ))}
+        </svg>
+      </a>
+    </div>
+    <div id="backplate">
+      <div class="vent" aria-hidden="true"></div>
+      <div class="seal" aria-hidden="true">
+        <img src="/favicon.svg" width="31" height="28" alt=""/>
+        <span>KS–01 &nbsp; / &nbsp; STEREO<br/><b>WARRANTY VOID IF OPENED</b></span>
+      </div>
+      <span class="tape" aria-hidden="true">keep the screws!</span>
+      {['top left','top right','bottom left','bottom right'].map(position => (
+        <button data-screw aria-label={`Remove ${position} screw`}><i></i></button>
+      ))}
+      <button id="foot" aria-label="Peel off the rubber foot"></button>
+    </div>
+  </div>
+  <div class="bench-player">
+    <button data-play class="round" aria-label="Play room radio"><Icon name="play" size={16}/><Icon name="pause" size={16}/></button>
+    <strong id="bench-station"></strong>
+    <button data-tune="-1" aria-label="Previous station"><Icon name="prev" size={18}/></button>
+    <button data-tune="1" aria-label="Next station"><Icon name="next" size={18}/></button>
+  </div>
+  <p id="bench-hint" role="status">Four screws hold the back on. I can only see three.</p>
+  <div class="links">
+    <button data-open="radio" data-peer>Room radio</button>
+    <button id="reassemble" hidden>Put it back together</button>
+  </div>
+</dialog>

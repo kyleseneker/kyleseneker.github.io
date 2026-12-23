@@ -1,0 +1,32 @@
+---
+// A leader: a dot on the part, a line out to the text, and a short shoulder under the text.
+//   x, y     point on the part
+//   tx, ty   where the text baseline starts (or ends, for anchor="end")
+//   size     's' | 'xs'
+interface Props {
+  x: number;
+  y: number;
+  tx: number;
+  ty: number;
+  text: string;
+  sub?: string;
+  anchor?: 'start' | 'end';
+  size?: 's' | 'xs';
+  dot?: boolean;
+  class?: string;
+  [key: `data-${string}`]: string | number | undefined;
+}
+
+const { x, y, tx, ty, text, sub, anchor = 'start', size = 's', dot = true, class: cls = '', ...rest } = Astro.props;
+const shoulder = 10;
+const end = anchor === 'start' ? tx - shoulder : tx + shoulder;
+const textX = anchor === 'start' ? tx - shoulder + 3 : tx + shoulder - 3;
+const lineY = ty + 4;
+---
+
+<g class={`callout ${cls}`} {...rest}>
+  <polyline class="t" points={`${x},${y} ${end},${lineY} ${anchor === 'start' ? tx + 4 : tx - 4},${lineY}`}></polyline>
+  {dot && <circle cx={x} cy={y} r="1.8" class="fi" />}
+  <text x={textX} y={ty} text-anchor={anchor} class={size}>{text}</text>
+  {sub && <text x={textX} y={ty + 13} text-anchor={anchor} class="xs mute">{sub}</text>}
+</g>

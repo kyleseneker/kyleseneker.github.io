@@ -1,0 +1,150 @@
+---
+import Defs from '../drawings/kit/Defs.astro';
+import Ms01 from '../drawings/Ms01.astro';
+
+const parts = [
+  ['cpu', 'CPU', 'Intel Core i9-13900H', 'I isolated the two threads on core 12, CPUs 6 and 7 in Linux. That leaves 18 for Proxmox and the VMs.'],
+  ['ram', 'RAM', '64 GB of DDR5', 'I checked the in-band ECC logs when the crashes started. No memory errors.'],
+  ['nvme', 'SSD', '2 TB WD Black SN850X', 'Proxmox and all three Kubernetes nodes live on this one drive. Two more M.2 slots are empty.'],
+  ['fan', 'Cooling', 'Fans and heat pipes', 'I checked the thermal counters after the crashes. One core had hit 100 °C 7.1 million times in two weeks.'],
+  ['rj45', 'Ethernet', 'Two 2.5 GbE ports', 'One for Proxmox, one for Intel AMT. I can still get a console when I’ve broken the operating system.'],
+  ['sfp', 'SFP+', 'Two 10 GbE ports', 'I’ve got two 10 gig ports and nothing plugged into either one.'],
+  ['pcie', 'PCIe', 'One half-height slot', 'I haven’t found a use for this slot yet.'],
+];
+const flags = 0x1101;
+---
+<dialog id="ms01" aria-labelledby="server-name">
+  <p class="eyebrow">Homelab · Minisforum MS-01</p>
+  <h2 id="server-name">Under the lid</h2>
+  <div class="server-plan">
+    <div class="drawing-sheet">
+      <Defs />
+      <Ms01 />
+    </div>
+    <div>
+      <div class="parts" role="group" aria-label="Highlight a component">
+        {parts.map(([id, name], i) => (
+          <button data-component={id} aria-pressed={i === 0}>{name}</button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {parts.map(([id, , title, text], i) => (
+          <div data-info={id} hidden={i !== 0}>
+            <strong>{title}</strong>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="links">
+    <button data-open="lab" data-peer>Server closet</button>
+    <button data-open="log">Dear core 12 →</button>
+  </div>
+</dialog>
+
+<dialog id="log" aria-labelledby="log-title">
+  <p class="eyebrow">~/Desktop/core-12.txt</p>
+  <h2 id="log-title">Dear core 12,</h2>
+  <p>I owe Perl an apology.</p>
+  <p>I gave you a break and all the syntax errors cleared up. I put you back on duty for two shutdowns and you took pveproxy down with you both times.</p>
+  <p>In your defense, you’d hit 100 °C 7.1 million times in two weeks. I probably should’ve checked in sooner.</p>
+  <p>Enjoy retirement.<br/>Kyle</p>
+  <div class="postscript">
+    <button id="flip11" aria-pressed="false" aria-describedby="outcome">
+      <code aria-hidden="true">{flags.toString(2).padStart(16, '0').split('').map((digit, i) =>
+        i === 4 ? <b>{digit}</b> : <span>{digit}</span>)}</code>
+      <span>Flip bit 11</span>
+    </button>
+    <p id="outcome" role="status">My best guess starts with an ordinary Perl scalar holding the integer 1.</p>
+  </div>
+  <div class="links">
+    <a href="#writing/cpu-6">How I tracked it down →</a>
+    <button data-open="ms01">Inside the MS-01 →</button>
+  </div>
+</dialog>
+
+<script>
+  import { applyFit } from '../../scripts/fit';
+
+  const server = document.getElementById('ms01')!;
+  const drawing = server.querySelector<SVGSVGElement>('.drawing')!;
+  new ResizeObserver(() => {
+    if (drawing.clientWidth) applyFit(drawing, drawing.clientWidth / drawing.viewBox.baseVal.width);
+  }).observe(drawing);
+
+  const buttons = server.querySelectorAll<HTMLButtonElement>('[data-component]');
+  function select(id: string) {
+    for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset.component === id));
+    for (const group of drawing.querySelectorAll<SVGGElement>('[data-part]')) {
+      group.classList.toggle('active', group.dataset.part === id);
+    }
+    for (const info of server.querySelectorAll<HTMLElement>('[data-info]')) info.hidden = info.dataset.info !== id;
+  }
+  for (const button of buttons) button.onclick = () => select(button.dataset.component!);
+  select('cpu');
+
+  const flip = document.getElementById('flip11')!;
+  const outcome = document.getElementById('outcome')!;
+  const before = outcome.textContent;
+  flip.onclick = () => {
+    const changed = flip.getAttribute('aria-pressed') !== 'true';
+    flip.setAttribute('aria-pressed', String(changed));
+    flip.querySelector('b')!.textContent = changed ? '1' : '0';
+    outcome.textContent = changed
+      ? 'Now Perl treats 1 as an address. That would explain the reference to 0x1 in the crash dump.'
+      : before;
+  };
+</script>
+
+<style is:global>
+  #office #ms01 { width: min(94vw, 850px); padding: clamp(18px, 3vw, 32px); }
+  #ms01 .server-plan { display: grid; grid-template-columns: 56% 1fr; gap: 5%; align-items: center; }
+  #ms01 .drawing-sheet { border-radius: 10px; overflow: hidden; }
+  #ms01 .defs { position: absolute; }
+  #ms01 .drawing { display: block; width: 100%; height: auto; }
+  #ms01 .parts { display: flex; flex-wrap: wrap; gap: 6px; }
+  #office #ms01 .parts button {
+    padding: 7px 10px; border: 1px solid var(--rule); border-radius: 7px;
+    font: 550 14px var(--display); min-height: 36px;
+  }
+  #office #ms01 .parts [aria-pressed="true"] { color: var(--canvas); background: var(--rust); }
+  #ms01 strong { display: block; margin: 18px 0 6px; font: 600 1.2rem var(--display); }
+  #office #ms01 [data-info] p { font-size: 1rem; line-height: 1.45; min-height: 6em; }
+  #office #ms01 .links { justify-content: space-between; }
+  #log .postscript { padding: 10px 16px 14px; border-radius: 10px; background: var(--well); }
+  #office #flip11 {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px;
+    width: 100%; min-height: 42px; justify-content: space-between; color: var(--rust); font: 600 15px var(--display);
+  }
+  #flip11 code { display: flex; align-items: center; gap: 1px; color: var(--ink-3); font: 500 clamp(13px, 3.6vw, 17px) var(--mono); }
+  #flip11 code :nth-child(4n+1):not(:first-child) { margin-left: .35em; }
+  #flip11 b { border-radius: 4px; padding: 2px 4px; background: var(--rust); color: var(--canvas); }
+  #flip11[aria-pressed="true"] b { background: var(--orange); }
+  #office #log #outcome { margin-top: 4px; font-size: .94rem; line-height: 1.4; }
+  @media (max-width: 700px) {
+    #ms01 .server-plan { display: block; }
+    #ms01 .drawing-sheet { width: min(100%, 43dvh); margin: 0 auto 14px; }
+    #office #ms01 .parts button { font-size: 13px; padding: 6px 9px; }
+    #ms01 strong { margin-top: 12px; }
+    #office #ms01 [data-info] p { font-size: .94rem; min-height: 4.5em; }
+  }
+  @media (min-width: 550px) and (max-height: 470px) {
+    #office #ms01[open] {
+      display: grid;
+      grid-template-columns: 39% 1fr;
+      column-gap: 18px;
+      align-items: center;
+      padding: 12px 16px;
+    }
+    #ms01 .server-plan { display: contents; }
+    #ms01 .server-plan > :last-child { grid-area: 1 / 2 / 4; padding-right: 32px; }
+    #office #ms01 .eyebrow { font-size: 12px; margin: 0; }
+    #office #ms01 .panel-return, #office #ms01 h2 { margin: 0 0 4px; }
+    #ms01 .drawing-sheet { margin: auto; width: min(100%, 61dvh); }
+    #office #ms01 .parts button { padding: 4px 7px; min-height: 30px; }
+    #office #ms01 [data-info] p { font-size: 14px; line-height: 1.4; min-height: 0; }
+    #ms01 strong { margin-top: 10px; font-size: 17px; }
+    #office #ms01 .links { grid-column: 1/-1; margin-top: 10px; padding-top: 8px; }
+  }
+</style>

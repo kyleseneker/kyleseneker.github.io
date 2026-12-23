@@ -1,6 +1,8 @@
 name: deploy
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   schedule:
@@ -9,30 +11,68 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      release: ${{ steps.build.outputs.release }}
+      host: ${{ steps.pages.outputs.host }}
+    env:
+      SITE_RELEASE: ${{ github.sha }}.${{ github.run_id }}.${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm test
+      - id: pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: ${{ runner.temp }}/writing.json
+          key: writing-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: writing-v1-
+      - run: npm run sync:writing
+        if: github.ref == 'refs/heads/main'
+        env:
+          WRITING_CACHE: ${{ runner.temp }}/writing.json
+      - id: build
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+        run: |
+          npm run build
+          echo "release=$SITE_RELEASE" >> "$GITHUB_OUTPUT"
+          du -sh --apparent-size dist dist/radio >> "$GITHUB_STEP_SUMMARY"
+      - run: npm run test:browser
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        if: github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -40,3 +80,21 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check:live
+        env:
+          PAGES_HOST: ${{ needs.build.outputs.host }}
+          SITE_RELEASE: ${{ needs.build.outputs.release }}

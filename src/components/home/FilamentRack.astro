@@ -1,0 +1,90 @@
+---
+import { rise, vertical } from '../../data/room';
+import { spools } from '../../data/prints';
+
+// In the cart's front plane, each mm of setback shifts left 1 mm and up by tilt.
+const tilt = 2 * rise / vertical;
+const side = `matrix(1 ${tilt} 0 1 0 0)`;
+const floor = `matrix(1 0 -1 ${-tilt} 0 486)`;
+const stretch = Math.hypot(1, tilt);
+const radius = 90;
+const winding = `a${radius/stretch} ${radius} 0 0 1 0 ${2*radius}`;
+const inset = 112;
+// Two 24 mm rails touch the reels and the shelf at the same time.
+const railOffset = 2 * Math.sqrt(100 * 12);
+const railPosition = (depth: number) => `translate(${21-depth} ${474-depth*tilt})`;
+const rolls = spools.map(({color}, i) => ({ color, x: 88 + i*100 })).reverse();
+---
+<defs>
+  <linearGradient id="p1-shelf" x2="0" y2="1">
+    <stop stop-color="#705340"/><stop offset=".27" stop-color="#45352a"/><stop offset="1" stop-color="#100d0d"/>
+  </linearGradient>
+  <linearGradient id="p1-rim" x2=".25" y2="1">
+    <stop stop-color="#282321"/><stop offset=".23" stop-color="#998873"/>
+    <stop offset=".45" stop-color="#514a43"/><stop offset=".84" stop-color="#211d1b"/><stop offset="1" stop-color="#0f0e0d"/>
+  </linearGradient>
+  <linearGradient id="p1-flange" x2=".48" y2=".95">
+    <stop stop-color="#62594c"/><stop offset=".42" stop-color="#373432"/><stop offset="1" stop-color="#151515"/>
+  </linearGradient>
+  <linearGradient id="p1-coil" x2="0" y2="1">
+    <stop stop-color="#180e09" stop-opacity=".88"/><stop offset=".17" stop-color="#352317" stop-opacity=".2"/>
+    <stop offset=".34" stop-color="#fff8df" stop-opacity=".39"/><stop offset=".55" stop-color="#fff3cc" stop-opacity="0"/>
+    <stop offset=".82" stop-color="#1a0f0a" stop-opacity=".4"/><stop offset="1" stop-color="#0c0909" stop-opacity=".95"/>
+  </linearGradient>
+  <linearGradient id="p1-overhang" x2="0" y2="1">
+    <stop stop-color="#0b0807"/><stop offset="1" stop-color="#120c07" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="p1-end-shade" x2=".8" y2="1">
+    <stop stop-color="#1b0e06" stop-opacity=".65"/><stop offset=".57" stop-color="#281306" stop-opacity=".14"/>
+    <stop offset="1" stop-color="#1c1009" stop-opacity=".56"/>
+  </linearGradient>
+  <g id="p1-rail">
+    <rect width="447" y="-13" height="26" fill="url(#p1-metal)" stroke="#151110" stroke-width="3"/>
+    <circle transform={side} r="12" fill="#413931" stroke="#191411" stroke-width="3"/>
+  </g>
+  <clipPath id="p1-bay">
+    <rect x="20" y="205" width="455" height="281"/>
+  </clipPath>
+  <path id="p1-coil-surface" d={`M0 -90H62${winding}H0Z`}/>
+  <!-- Project the circular ends so their tangent lines run along the spool axis. -->
+  <g id="p1-reel" transform={`matrix(1 0 ${tilt/stretch} ${stretch} 0 0)`}>
+    <ellipse cx="69" rx={100/stretch} ry="100" fill="url(#p1-rim)" stroke="#0c0b0a" stroke-width="3"/>
+    <ellipse cx="62" rx={100/stretch} ry="100" fill="#1f1a17" stroke="#9e907d" stroke-width="2"/>
+    <use href="#p1-coil-surface" fill="currentColor"/>
+    {Array.from({length: 11}, (_,i) => (
+      <path d={`M${10+i*5} -90${winding}`} fill="none" stroke="#402312" stroke-width="1.7" opacity=".35"/>
+    ))}
+    <use href="#p1-coil-surface" fill="url(#p1-coil)"/>
+    <ellipse cx="8" rx={100/stretch} ry="100" fill="url(#p1-rim)" stroke="#1c1713" stroke-width="3"/>
+    <g transform={`scale(${1/stretch} 1)`}>
+      <circle r="100" fill="url(#p1-flange)" stroke="#15110f" stroke-width="3"/>
+      <circle r="96" fill="none" stroke="#f7dbb0" stroke-opacity=".54" stroke-width="3"/>
+      <g transform="rotate(-24)" fill="none" stroke-dasharray="82 18">
+        <circle r="65" pathLength="400" stroke="#100e0c" stroke-width="51"/>
+        <circle r="65" pathLength="400" stroke="currentColor" stroke-width="42"/>
+        {[51,59,67,75,83].map(r => <circle r={r} pathLength="400" stroke="#28140a" stroke-width="2" opacity=".38"/>)}
+      </g>
+      <circle r="36" fill="#252220" stroke="#171411" stroke-width="4"/>
+      <circle r="28" fill="#0c0b0a" stroke="url(#p1-rim)" stroke-width="6"/>
+      <path d="M10-23a26 26 0 0 0 0 46" stroke="#574739" stroke-width="5" fill="none"/>
+      <circle r="97" fill="url(#p1-end-shade)"/>
+    </g>
+  </g>
+</defs>
+<g clip-path="url(#p1-bay)">
+  <rect x="20" y="205" width="455" height="281" fill="#100e0d"/>
+  <path transform={`translate(475 0) ${side}`} d="M0 205H-420V486H0Z" fill="url(#p1-side)"/>
+  <g transform={floor}>
+    <rect width="480" height="420" fill="url(#p1-shelf)"/>
+    {rolls.map(({x}) => <ellipse cx={x+35} cy={inset} rx="107" ry="124" fill="url(#rack-cast)"/>)}
+    <path d={`M22 ${inset-railOffset}h446`} stroke="#0d0906" stroke-width="29" opacity=".65"/>
+  </g>
+  <use href="#p1-rail" transform={railPosition(inset+railOffset)}/>
+  {rolls.map(({color,x}) => (
+    <use href="#p1-reel" x={x-inset} y={386-inset*tilt} style={`color:${color}`}/>
+  ))}
+  <use href="#p1-rail" transform={railPosition(inset-railOffset)}/>
+  <rect y="205" width="480" height="97" fill="url(#p1-overhang)"/>
+</g>
+<path d="M18 488V203H477" fill="none" stroke="#171413" stroke-width="5"/>
+<path d="M20 487H477V205" fill="none" stroke="#bb9268" stroke-width="4"/>

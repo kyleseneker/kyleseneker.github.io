@@ -1,0 +1,142 @@
+---
+import { shelf } from '../../data/shelf';
+---
+<dialog id="shelf" aria-labelledby="shelf-title">
+  <p class="eyebrow">Off the clock</p>
+  <h2 id="shelf-title">The top shelf</h2>
+  <div class="library">
+    <div class="bindings" role="group" aria-label="Choose a book">
+      {shelf.map(({ id, title, spine }, i) => (
+        <button data-book={id} aria-pressed={String(i === 0)} style={`--binding:${spine}`}>
+          <span aria-hidden="true">{['I','II','III','IV'][i]}</span>
+          {title}
+        </button>
+      ))}
+    </div>
+    <div class="leaf" aria-live="polite" aria-atomic="true">
+      <canvas id="bookmark-art" width="32" height="18" role="img"></canvas>
+      <p id="book-note"></p>
+    </div>
+  </div>
+  <div class="choices">
+    <button id="remix-art" class="primary">Edit in Pixel pad</button>
+    <button data-open="goodbye">Welp, I should go…</button>
+  </div>
+</dialog>
+
+<style is:global>
+  #office #shelf { width: min(94vw, 776px); padding: clamp(16px, 3.5vw, 34px); }
+  #shelf .library {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: clamp(20px,4vw,42px);
+    align-items: start;
+  }
+  #shelf .bindings {
+    position: relative;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+    padding-block: 8px 14px;
+    margin-inline: 10px;
+  }
+  #shelf .bindings::after {
+    content: '';
+    height: 12px;
+    position: absolute;
+    inset: auto -12px 0;
+    border-radius: 2px;
+    background: linear-gradient(#ce8749 5%,#9c6534 25%,#633e2b 30%,#513321 90%,#2f1d11);
+    box-shadow: 0 10px 13px -5px #090807c9;
+  }
+  #office #shelf .bindings button {
+    position: relative;
+    padding: 0 10% 0 21%;
+    height: clamp(48px, 7.8vh, 67px);
+    border-radius: 8px 4px 4px 8px;
+    box-shadow: inset 2px 1px 2px #fff2b41c, inset -2px -3px 6px #0006, 1px 3px 3px #090806a1;
+    background:
+      linear-gradient(#11111169, #ffffff21 16%,transparent 44%, #0704014a 94%,#0006),
+      linear-gradient(to right, transparent 6%,#ebbb6a 6% 7%,transparent 7% 91%,#efcb80 91% 92%,transparent 92% 94%,#efcb80 94% 95%,transparent 95%),
+      var(--binding);
+    font: 580 clamp(15px, 2.35vw, 21px)/1.08 var(--serif);
+    text-shadow: 0 1px 1px #170000;
+    color: #f6da9e;
+    transition: transform .2s, filter .2s;
+  }
+  #shelf .bindings span { position: absolute; left: 10%; width: 13%; font-size: .7em; line-height: 1.5; }
+  #office #shelf .bindings button:nth-child(2) { margin-left: 4%; }
+  #office #shelf .bindings button:nth-child(3) { margin-right: 4%; }
+  #office #shelf .bindings button:is([aria-pressed="true"],:hover) {
+    transform: translateX(9px);
+    filter: brightness(1.18);
+    color: #fff1c9;
+  }
+  #shelf .bindings [aria-pressed="true"]::after {
+    content: '';
+    width: 11px;
+    height: 20px;
+    background: var(--rust);
+    position: absolute;
+    right: -11px;
+    top: calc(50% - 10px);
+    clip-path: polygon(0 0,100% 0,65% 50%,100% 100%,0 100%);
+  }
+  #bookmark-art {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  #office #book-note { font-size: 16px; margin-top: 16px; min-height: 5.9em; line-height: 1.45; }
+  #shelf .choices { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 18px; justify-content: space-between; }
+  @media (max-width: 620px) and (orientation: portrait), (max-width: 549px) {
+    #office #shelf { max-width: 450px; }
+    #shelf .library { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    #shelf .bindings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; padding-top: 0; margin-inline: 3px; }
+    #shelf .bindings::after { inset-inline: -4px; }
+    #office #shelf .bindings button { height: 44px; font-size: clamp(14px,4vw,18px); padding-inline: 6% 9%; }
+    #office #shelf .bindings button[aria-pressed="true"], #office #shelf .bindings button:hover { transform: none; }
+    #shelf .bindings [aria-pressed="true"]::after { width: 7px; right: -7px; }
+    #shelf .bindings span { display: none; }
+    #office #shelf .choices button { font-size: 13px; padding-inline: 9px; }
+  }
+  @media (max-width: 640px), (max-height: 690px) {
+    #office #shelf-title { margin-bottom: 12px; }
+    #office #book-note { font-size: 14px; min-height: 5.6em; line-height: 1.38; margin-top: 12px; }
+    #shelf .choices { margin-top: 10px; padding-top: 10px; }
+    #office #shelf { padding-block: 16px; }
+  }
+  @media (max-width: 366px) {
+    #office #shelf { padding-inline: 12px; }
+    #office #shelf .choices button { font-size: 12px; padding-inline: 6px; }
+  }
+  @media (max-height: 610px) and (max-width: 549px) {
+    #shelf .eyebrow { display: none; }
+    #bookmark-art { width: min(100%, 47dvh); margin-inline: auto; }
+  }
+  @media (orientation: landscape) and (min-width: 550px) and (max-height: 550px) {
+    #office #shelf[open] { display: grid; width: min(94vw, 740px); column-gap: 22px; grid-template-columns: 38% minmax(0, 1fr); align-items: center; }
+    #shelf .library { display: contents; }
+    #shelf .leaf { grid-column: 2; grid-row: 1 / span 3; padding-right: 32px; }
+    #shelf:has(.panel-return) .leaf { grid-row-end: span 4; }
+    #shelf .choices { justify-content: center; padding: 0; border: 0; gap: 6px; }
+    #office #shelf .choices button { font-size: 13px; padding: 6px 9px; min-height: 34px; }
+    #office #shelf .bindings button { height: 41px; font-size: 14px; }
+    #shelf .bindings { padding-top: 0; }
+    #office #shelf-title { font-size: 26px; }
+    #shelf .eyebrow { display: none; }
+    #bookmark-art { width: min(100%,76dvh); margin-inline: auto; }
+  }
+  @media (min-width: 550px) and (max-height: 400px) {
+    #office #shelf { padding-block: 10px; }
+    #office #shelf-title { margin-bottom: 6px; }
+    #office #shelf .bindings button { height: 34px; }
+    #office #shelf .choices button { min-height: 32px; }
+    #shelf .choices { margin-top: 6px; gap: 4px; }
+    #office #shelf:has(.panel-return) .bindings button { height: clamp(30px, 9.3dvh, 36px); }
+    #office #shelf:has(.panel-return) .choices button { min-height: clamp(28px, 8.7dvh, 34px); padding-block: 3px; }
+    #office #shelf .panel-return { margin-bottom: 0; }
+  }
+</style>

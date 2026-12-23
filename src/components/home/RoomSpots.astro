@@ -1,0 +1,25 @@
+---
+interface Props {
+  objects: readonly (readonly [id: string, label: string, x: number, y: number, width: number, height: number])[];
+  start: string;
+}
+const { objects, start } = Astro.props;
+---
+{objects.map(([id,label,x,y,w,h]) => (
+  <button type="button" class="spot" data-object={id} aria-label={label}
+    style={`left:${x/15.36}%;top:${y/10.24}%;width:${w/15.36}%;height:${h/10.24}%`}>
+    <span class="point"></span>
+    <span class="tooltip">{label}</span>
+    {(id === start || id === 'camera') && (
+      <span class="explore-cue" aria-hidden="true">
+        {id === 'camera' ? <span>Mail from you</span> :
+          id === 'notes' ? <><span>Come look at this</span><span>Start here</span></> :
+          <><span>Click around</span><span>Tap around</span></>}
+        <svg viewBox={id === 'camera' ? '0 0 60 65' : id === 'notes' ? '0 0 100 100' : '0 0 100 44'} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d={id === 'camera' ? 'M56 8Q16 7 8 60M4 44L8 60L20 49' :
+            id === 'notes' ? 'M4 92Q82 97 94 5M78 21L94 4L98 25' : 'M3 28Q48 59 95 4M74 9Q86 7 96 3L94 22'} stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </span>
+    )}
+  </button>
+))}

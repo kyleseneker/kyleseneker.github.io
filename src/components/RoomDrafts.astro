@@ -1,0 +1,102 @@
+---
+import ProjectStory from './ProjectStory.astro';
+import early from '../art/study-v2.webp';
+import guide from '../art/office-guide.svg';
+import { slope } from '../data/room';
+import { profile } from '../data/profile';
+
+const stages = [
+  {
+    label: 'Early draft', src: early.src,
+    alt: 'An early office illustration. The front edge of the carpet bows below the straight line between its corners.',
+    caption: 'The straight line is where the edge of the carpet should be.',
+  },
+  {
+    label: 'Guide', src: guide.src,
+    alt: 'The room laid out in simple shapes. The top of the wall and the opposite edge of the floor are parallel.',
+    caption: `Both edges now drop ${Math.round(100 * slope)} pixels for every 100 across.`,
+  },
+  {
+    label: 'Base art', src: '/office/office-ortho.webp',
+    alt: 'The base illustration with straight floor edges, two desks, and a blank blue window.',
+    caption: 'I left the window blank so the browser can draw the skyline and weather over it.',
+  },
+];
+---
+<article id="this-site" aria-labelledby="site-story">
+  <ProjectStory name="The crooked floor" stack="This site · Astro · SVG" headingId="site-story">
+    <p>I expected to spend some time getting the Kansas City skyline right. What I kept looking at was the carpet. The closer it got to me, the more it seemed to curl up.</p>
+    <p>I drew a line between two corners to see if I was imagining it. I ended up laying out the room in millimeters so I could give the image generator a drawing with the angles worked out. Even the stool has a specified seat height now.</p>
+    <Fragment slot="sources">
+      <a href="/">Visit the office →</a>
+      <a href={`${profile.links.github}/kyleseneker.github.io`}>GitHub ↗</a>
+    </Fragment>
+  </ProjectStory>
+  <fieldset>
+    <legend class="visually-hidden">Compare the office illustrations</legend>
+    <div class="drafts">
+      {stages.map(({ label, src, alt, caption }, i) => (
+        <div class="stage">
+          <input type="radio" id={`draft-${i}`} name="office-draft" checked={i===0} aria-describedby={`stage-${i}`}/>
+          <label for={`draft-${i}`}>{label}</label>
+          <figure>
+            <div class="picture">
+              <img src={src} alt={alt} width="1536" height="1024" loading="lazy" decoding="async"/>
+              {i < 2 && (
+                <svg viewBox="0 0 1536 1024" aria-hidden="true">
+                  <path d={i === 0 ? 'M12 742L746 1012' : 'M768 22L1516 231M20 783L768 993'} />
+                </svg>
+              )}
+            </div>
+            <figcaption id={`stage-${i}`}>{caption}</figcaption>
+          </figure>
+        </div>
+      ))}
+    </div>
+  </fieldset>
+</article>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: 42fr 58fr;
+    gap: clamp(2rem, 4vw, 3rem);
+    align-items: center;
+    padding-block: clamp(1.8rem,4vw,2.8rem);
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 2rem;
+  }
+  fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+  .drafts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px 4px;
+    padding: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+  .stage { display: contents; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label {
+    grid-row: 1;
+    border-radius: 7px;
+    cursor: pointer;
+    padding: .65rem 0;
+    font: 600 clamp(.8rem, 2vw, .94rem)/1.35 var(--display);
+    text-align: center;
+  }
+  input + label:hover { color: var(--rust); background: var(--tray); }
+  input:checked + label { color: var(--canvas); background: var(--rust); }
+  input:focus-visible + label { outline: 2px solid var(--rust); outline-offset: 2px; }
+  figure { grid-area: 2/1/3/-1; margin: 0; visibility: hidden; cursor: default; }
+  input:checked ~ figure { visibility: visible; }
+  .picture { position: relative; background: #101010; border-radius: 8px; }
+  img { display: block; width: 100%; height: auto; border-radius: inherit; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  path { stroke: var(--rust); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 6 5; filter: drop-shadow(0 1px 2px #160d05); }
+  figcaption { padding: .85rem .65rem .55rem; font-size: .94rem; line-height: 1.45; color: var(--ink-2); }
+  @media (max-width: 760px) {
+    article { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
+  }
+</style>

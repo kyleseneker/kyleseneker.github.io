@@ -1,0 +1,126 @@
+---
+import { pitch, models } from '../../data/prints';
+import { posts } from '../../lib/writing';
+import Sketch from './Sketch.astro';
+import Icon from './Icon.astro';
+
+interface Props { bench?: boolean }
+const { bench } = Astro.props;
+const id = bench ? 'bench-notes' : 'notes';
+const cat = models.find(model => model.id === 'cat')!;
+const promotion = posts.find(post => post.slug === 'your-best-engineers-dont-ship-features');
+const notes = bench ? [
+  {
+    sketch: 'stack', title: 'The last five minutes',
+    body: 'Next time I catch myself writing “Log in to Prowlarr and…” in the rebuild instructions, I’m going to stop there. Whatever comes after “and” belongs in Git.',
+    href: '#projects/arrchitect', action: 'Try Arrchitect',
+  },
+  {
+    sketch: 'cat', title: 'A text file with ears',
+    body: `The source for this cat is ${cat.rows.length} lines of text. Each # prints as a ${pitch} mm square. A quick edit in Vim and the cat winks.`,
+    href: '#printer/cat', action: 'Preview the print',
+  },
+  {
+    sketch: 'ports', title: 'A way back in',
+    body: 'One cable is for Proxmox. The other is for me about ten seconds after I break Proxmox. Intel AMT lets me get a console even if the OS won’t boot.',
+    href: '#ms01/rj45', action: 'Look inside the MS-01',
+  },
+] as const : [
+  {
+    sketch: 'core', title: 'The wrong suspect',
+    body: 'I had three Perl modules with syntax errors and perfectly good checksums. The clue was over in the CPU column of my notes.',
+    href: '#log', action: 'Read the letter',
+  },
+  {
+    sketch: 'trail', title: 'The first turn',
+    body: 'In cross country you can start a race shoulder to shoulder with a whole field of runners. See where the trail goes single file? I’m already thinking about who I need to pass before we get there.',
+    href: '#shelf/camp', action: 'Take the trail to the lake',
+  },
+  {
+    sketch: 'pager', title: 'A very boring graph',
+    body: 'Six months from now somebody’s going to ask if that fix was really worth a whole sprint. I’d keep the left half of this graph handy.',
+    href: promotion?.body ? `#writing/${promotion.slug}` : '/writing/', action: 'Read the essay',
+  },
+  {
+    sketch: 'rocket', title: 'Permission to launch',
+    body: 'One of the things I love about Firefly is that the ship looks like somebody’s had to fix it. The one in my movie could use another strip of packing tape.',
+    href: '#film', action: 'Watch One Small Box',
+  },
+  {
+    sketch: 'probe', title: 'Four bytes from the kernel',
+    body: 'It took a fair amount of Go to print one number. In the first tinybpf example, all I send through the ring buffer is the PID of the process that called execve.',
+    href: '#projects/tinybpf', action: 'Try the tinybpf demo',
+  },
+  {
+    sketch: 'photo', title: 'No peeking',
+    body: 'In Sunroof you decide when to open the time capsule. I took that decision out of your hands for the camera on my desk. Your postcard opens at midnight in Kansas City.',
+    href: '#camera', action: 'Seal a postcard until tomorrow',
+  },
+] as const;
+---
+<dialog id={id} class="jottings" aria-labelledby={id + '-title'}>
+  <div id={id + '-title'} class="byline">{bench ? 'Workbench notes' : 'Notes from my desk'}</div>
+  <div aria-live="polite" aria-atomic="true" class="sheets">
+    {notes.map(({sketch,title,body,href,action}, i) => (
+      <article data-note={sketch} aria-hidden={i !== 0}>
+        <Sketch drawing={sketch} />
+        <h2>{title}</h2>
+        <p>{body}</p>
+        <a href={href}>{action} →</a>
+      </article>
+    ))}
+  </div>
+  <div class="turn-page">
+    <button data-turn="-1"><Icon name="prev" size={16}/> Previous</button>
+    <span data-count>1 / {notes.length}</span>
+    <button data-turn="1">Next note <Icon name="next" size={16}/></button>
+  </div>
+</dialog>
+
+<style is:global>
+  #office .jottings {
+    --rust: #923917;
+    --rule: #4c332226;
+    width: min(91vw, 464px);
+    border: none;
+    border-radius: 4px 8px 9px 4px;
+    padding: 25px clamp(20px, 5vw, 38px) 12px;
+    color: #232e37;
+    background-color: #fff2d5;
+    background-image: linear-gradient(#57799c15 1px,transparent 1px),
+      linear-gradient(90deg,#57799c15 1px,transparent 1px), linear-gradient(153deg,#fff8e7,transparent);
+    background-size: 17px 17px,17px 17px,auto;
+    box-shadow: 1px 3px #b8a383, 3px 5px #f3e0bc, 3px 6px #8a785b, 0 16px 45px #0b080779;
+  }
+  .jottings::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 40%;
+    width: 20%;
+    height: 26px;
+    transform: rotate(-4deg);
+    background: #cfb38894;
+    border-bottom: 1px solid #99753838;
+  }
+  .jottings .byline { font: 500 13px/1.7 var(--mono); color: #6c5137; }
+  .jottings .sheets { display: grid; }
+  .jottings article { grid-area: 1/1; display: flex; flex-direction: column; align-items: start; }
+  .jottings article[aria-hidden="true"] { visibility: hidden; }
+  .jottings .sketch { align-self: center; width: 100%; height: clamp(84px, 18dvh, 150px); margin-block: 6px; }
+  #office .jottings h2 { font: 400 clamp(24px,6.5vw,32px)/1.16 var(--hand); letter-spacing: -.035em; margin: 0 0 8px; }
+  #office .jottings p { color: #30363b; font-size: clamp(15px,3.8vw,17px); line-height: 1.54; margin-bottom: 12px; }
+  #office .jottings a { margin-top: auto; padding-block: 8px; color: var(--rust); font: 650 17px/1.4 var(--display); }
+  #office .jottings a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .turn-page { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 6px; }
+  #office .turn-page button { display: flex; align-items: center; min-height: 44px; gap: 3px; font: 550 15px var(--display); }
+  .turn-page span { font: 13px var(--mono); color: #6c5137; }
+  @media (max-height: 460px) and (orientation: landscape) {
+    #office .jottings { width: min(91vw,650px); padding: 18px 24px 6px; }
+    #office .jottings article { display: block; margin-top: 8px; }
+    .jottings .sketch { float: right; width: 29%; height: auto; margin: 14px 0 0 8px; }
+    #office .jottings p { margin-bottom: 6px; font-size: 15px; }
+    #office .jottings h2 { font-size: 25px; }
+    .turn-page { margin-top: 6px; padding-top: 0; }
+  }
+</style>

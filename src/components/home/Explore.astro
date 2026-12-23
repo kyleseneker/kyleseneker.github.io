@@ -1,0 +1,142 @@
+---
+import Icon from './Icon.astro';
+import { familyLoop } from '../../scripts/share';
+import { songs } from '../../data/stations';
+import { shelf } from '../../data/shelf';
+import { profile } from '../../data/profile';
+import { projects } from '../../data/projects';
+import { posts } from '../../lib/writing';
+
+const topics: Record<string, string> = {
+  arrchitect: 'Prowlarr Sonarr Radarr Jellyfin Plex',
+  tinybpf: 'linux kernel ring buffer execve pid',
+  goedit: 'vim keystrokes raw mode',
+  sunroof: 'camera time capsule',
+  homelab: 'server closet VMs MS-01',
+  'cpu-6': 'debugging core 12 crash perl proxmox homelab pveproxy ms-01 segfault stress test syntax error',
+  'the-information-void': 'reorg reorganization leadership change',
+  'the-tyranny-of-the-open-door': 'psychological safety slack privacy',
+  'the-kindness-paradox': 'leadership feedback performance review',
+  'evolving-the-weekly-production-review': 'sre reliability operations incident review postmortem outages',
+  'the-disconnect-point-architecting': 'silos guilds cross team collaboration',
+  'the-ems-playbook-for-changing-ships': 'new manager transition career',
+  'your-best-engineers-dont-ship-features': 'promotion recognition career growth invisible work retention',
+  'your-team-is-your-companys-immune': 'sre reliability prevention on call on-call pager incidents',
+  'the-accidental-product-manager-an': 'platform engineering roadmap priorities infrastructure strategy',
+};
+const items = [
+  ['/about/', 'About Kyle', 'Bio', 'who family dad kc bio links reach contact'],
+  ['/about/#privacy', 'Privacy on this site', 'About', 'data storage analytics tracking cookies'],
+  ['/resume/', 'Résumé', 'Career', 'resume cv work experience skills'],
+  ['/writing/', 'Writing', 'Essays', 'notebook blog substack engineering leadership management'],
+  ['/projects/', 'Side projects', 'Code', 'github work laptop macbook go'],
+  ['/projects/#this-site', 'This site', 'Project', 'office drafts floor guide isometric design behind the scenes making of'],
+  ['work', 'Work history', 'Career', `nvidia hashicorp cerner ${profile.title} infrastructure sre gpu clusters linkedin`],
+  ['studio', 'Office', 'Room', 'home upstairs desk pets'],
+  ['homelab', 'Homelab', 'Room', 'electronics workshop server tinkering playground'],
+  ['notes', 'Notes from my desk', 'Office', 'kyle running cross country trail stories sketches sunroof'],
+  ['bench-notes', 'Workbench notes', 'Homelab', 'stories experiments sketches'],
+  ['rules', 'House rules', 'Play', 'office automation wire connect patch cat dog lights weather radio'],
+  ['gameday', 'Game day', 'Office', 'pennants college sports ku kansas jayhawks chiefs royals current sporting kc mavericks monarchs comets baseball football hockey soccer'],
+  ['shelf', 'The top shelf', 'Office', 'bookshelf interests pixel art hobbies'],
+  ...shelf.map(book => [`shelf/${book.id}`, book.title, 'Top shelf', book.search]),
+  ['film', 'One Small Box', 'Film', 'movie night cats rocket space moon animation short'],
+  ['scope', 'Match the signal', 'Play', 'oscilloscope wave game lab frequency'],
+  ['bench', 'Take apart the radio', 'Tinker', 'workbench electronics screws bass echo filter music lo-fi'],
+  ['keys', 'Race the cat', 'Play', 'typing speed keyboard office'],
+  ['lights', 'Last one up', 'Play', 'circuit board switches led homelab lights out puzzle'],
+  ['pairs', 'The junk drawer', 'Play', 'parts match memory pairs homelab'],
+  ['solder', 'Solder a badge', 'Tinker', 'iron pin soldering electronics homelab'],
+  ['goodbye', 'A Midwestern goodbye', 'Play', 'game story leave car welp'],
+  ['window', 'Window seat', 'KC', 'skyline lights time weather rain snow city sunset stars'],
+  ['wires', 'Power lines', 'Play', 'daily puzzle game controller week archive kansas city'],
+  ['stickers', 'Sticker book', 'Play', 'clues hunt fireworks collection'],
+  [`records/${familyLoop}`, 'Five of us', 'Music', 'family portrait notes melody bells'],
+  ['records', 'Make a loop', 'Music', 'beats keyboard sequencer radio'],
+  ['radio', 'Room radio', 'Music', 'stations tune volume listen sound rain songs jazz KC ' + songs.map(s => s.name + ' ' + s.style).join(' ')],
+  ['pixels', 'Pixel pad', 'Draw', 'art picture wallpaper desktop'],
+  ['camera', 'Postcards', 'Mail', 'letter camera tomorrow time capsule photo'],
+  ['printer', 'Print a souvenir', 'Homelab', '3d printer bambu lab p1s filament pla cat heart rocket stl model'],
+  ['lab', 'Server rack', 'Homelab', 'closet kubernetes media network plug power battery ups ms-01 unas storage switch'],
+  ['ms01', 'Inside the MS-01', 'Homelab', 'minisforum mini pc server cpu ram nvme network homelab'],
+  ['log', 'A letter to core 12', 'Homelab', 'debugging cpu server log retirement chip perl desktop flip bit 11 crash register'],
+  ['terminal', 'Terminal', 'Code', 'console prompt shell command cat'],
+  ['computer', 'Desktop', 'Apps', 'monitor computer nap'],
+  [profile.links.linkedin, 'Say hi on LinkedIn', 'Contact', 'message kyle chat'],
+  [profile.links.github, 'GitHub', 'Code', 'repos source'],
+  ...projects.map(p => [`/projects/#${p.repo}`, p.name, 'Project', [p.description, p.stack, p.story, topics[p.repo]].join(' ')]),
+  ...posts.map(p => [p.href, p.shortTitle, 'Essay', [p.title, p.subtitle, p.summary, topics[p.slug], 'writing'].join(' ')]),
+  ['notes/pager', 'A very boring graph', 'Desk note', 'pager on call on-call promotion'],
+  ['notes/probe', 'Four bytes from the kernel', 'Desk note', 'ebpf tinybpf go pid ring buffer'],
+  ['notes/core', 'The wrong suspect', 'Desk note', 'debugging crash perl cpu core 12'],
+  ['/resume.pdf', 'Résumé PDF', 'PDF', 'resume cv download print'],
+];
+---
+<dialog id="explore" transition:persist="search" aria-label="Search the site">
+  <form method="dialog"><button class="close" aria-label="Close"><Icon name="close" /></button></form>
+  <label class="search-bar">
+    <Icon name="search" size={22}/>
+    <input id="lookup" type="search" aria-label="Search the site" autofocus autocomplete="off" placeholder="Find something…" />
+  </label>
+  <div class="kinds" role="group" aria-label="Show results">
+    {['All', 'Games', 'Music', 'Writing', 'Projects'].map((kind, i) => (
+      <button data-kind={kind} aria-pressed={i === 0}>{kind}</button>
+    ))}
+  </div>
+  <div class="matches">
+    {items.map(([id, name, category, terms]) => {
+      const page = id.startsWith('/') || id.startsWith('https:');
+      const detail = !page && id.includes('/');
+      const href = page ? id : id === 'studio' ? '/' : `/#${id}`;
+      const kind = category === 'Play' ? 'Games' : category === 'Essay' ? 'Writing' :
+        category === 'Project' ? 'Projects' : category === 'Music' || id === 'bench' ? 'Music' : '';
+      return <a href={href} data-open={page ? undefined : id} data-group={kind} data-search={terms}
+        download={id === '/resume.pdf' ? 'Kyle-Seneker-Resume.pdf' : undefined}
+        data-detail={detail ? '' : undefined}
+        data-surprise={!page && !detail && !['studio','homelab','work'].includes(id) ? '' : undefined}>
+        <span>{name}</span><small>{category}</small><Icon name={id.startsWith('https:') ? 'external' : id === '/resume.pdf' ? 'download' : 'next'} size={16}/>
+      </a>;
+    })}
+    <p hidden id="no-results">No matches. Try a shorter search or choose All.</p>
+  </div>
+  <div class="find-foot">
+    <button id="shuffle-room">Surprise me</button>
+    <span>↑ ↓ &nbsp; move &nbsp; ↵ &nbsp; open</span>
+  </div>
+</dialog>
+
+<style is:global>
+  #explore[open] { display: flex; flex-direction: column; width: min(92vw, 536px); padding: 0; }
+  #explore .search-bar, #explore .find-foot { flex: none; }
+  #explore a { text-decoration: none; }
+  #explore .kinds { display: flex; flex: none; gap: .25rem; padding: .7rem .8rem .2rem; }
+  #explore .kinds button { padding: .42rem .65rem; border-radius: 7px; font: 550 .9rem var(--display); }
+  #explore .kinds button[aria-pressed="false"]:hover { background: var(--hover); }
+  #explore .kinds [aria-pressed="true"] { color: var(--canvas); background: var(--rust); }
+  @media (max-width: 430px) {
+    #explore .kinds { gap: 1px; padding: 8px 5px 0; justify-content: space-between; }
+    #explore .kinds button { font-size: clamp(11px,3.45vw,14px); padding: 9px 1.45vw; }
+  }
+  @media (max-height: 400px) { #explore .kinds { padding-top: 4px; } }
+  #explore button { font: inherit; background: transparent; padding: 0; border: none; cursor: pointer; color: inherit; }
+  #explore button.close { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; }
+  #explore .close:hover { color: var(--rust); background: var(--rule); }
+  #explore [hidden] { display: none; }
+  .search-bar { display: flex; align-items: center; gap: 12px; padding: 17px 60px 17px 20px; border-bottom: 1px solid var(--rule); color: var(--rust); }
+  #explore #lookup { flex: 1; min-width: 0; border: none; background: none; font: 500 19px var(--display); color: var(--ink); caret-color: var(--rust); outline: none; }
+  #lookup::placeholder { color: var(--ink-3); }
+  #explore .matches [data-search] svg { flex: none; }
+  #explore .matches { overflow-y: auto; overscroll-behavior: contain; max-height: min(54dvh, 448px); padding: 7px; scrollbar-width: thin; }
+  #explore [data-search]:where(:not([hidden])) { display: flex; width: 100%; align-items: center; text-align: left; padding: 12px; gap: 10px; border-radius: 8px; font: 500 16px var(--display); }
+  #explore [data-search]:is(:hover,:focus-visible) { background: var(--hover); color: var(--rust); outline-offset: -2px; }
+  [data-search] small { margin-left: auto; color: var(--ink-3); font: 12px var(--mono); }
+  #explore #no-results { padding: 24px; text-align: center; }
+  .find-foot { display: flex; justify-content: space-between; align-items: center; padding: 6px 20px; color: var(--ink-3); border-top: 1px solid var(--rule); font: 12px var(--mono); }
+  #explore #shuffle-room { font: 600 15px var(--display); padding-block: 10px; color: var(--rust); }
+  #explore #shuffle-room:hover { text-decoration: underline; }
+  @media (max-width: 480px), (pointer: coarse) {
+    .find-foot span { display: none; }
+    #explore [data-search] { gap: 6px; font-size: 15px; padding: 12px 9px; }
+    #explore [data-search] small { font-size: 11px; }
+  }
+</style>

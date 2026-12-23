@@ -1,16 +1,27 @@
 ---
+import DeskCat from '../../components/DeskCat.astro';
 import Base from '../../layouts/Base.astro';
+import Passages from '../../components/Passages.astro';
 import PostList from '../../components/PostList.astro';
 import { profile } from '../../data/profile';
-import { getPosts } from '../../lib/substack';
-
-const posts = await getPosts();
+import { essayLink, posts } from '../../lib/writing';
 ---
 
-<Base title="Writing" description="Essays on the often unspoken work of leading infrastructure teams">
-  <h1>Writing</h1>
-  <p class="page-intro">
-    Essays on the often unspoken work of leading infrastructure teams. New posts go out on <a href={profile.links.substack}>Substack</a>, where you can subscribe.
-  </p>
-  <PostList posts={posts} />
+<Base title="Writing" description="Kyle Seneker on managing infrastructure teams, incident reviews and a very particular CPU core in his homelab.">
+  <section class="wrap page">
+    <DeskCat desk="writing" />
+    <h1 class="page-title"><em>Writing</em></h1>
+    <p class="lede">
+      I want the engineers on my team to feel comfortable telling me a deadline is
+      ridiculous. I also want them to have <a href={essayLink('the-tyranny-of-the-open-door')}>somewhere
+      to say it</a> where I can’t hear them.
+    </p>
+    <Passages posts={posts} />
+    <PostList posts={posts} />
+    <p class="subscribe">You can get my management essays by email through <a href={profile.links.substack}>Substack ↗</a>.</p>
+  </section>
 </Base>
+
+<style>
+  .subscribe { margin: 1.6rem 0 0; color: var(--ink-2); }
+</style>

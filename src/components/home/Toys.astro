@@ -1,0 +1,114 @@
+---
+import '../../styles/toys.css';
+---
+<dialog class="toy" id="keys" aria-labelledby="keys-title">
+  <p class="eyebrow">Office championship</p>
+  <h2 id="keys-title">Race the cat</h2>
+  <div class="race" aria-hidden="true">
+    <div><span>You</span><div><b id="typist">K</b></div></div>
+    <div><span>Cat</span><div><img id="opponent" src="/favicon.svg" width="32" height="29" alt=""/></div></div>
+  </div>
+  <label id="copy-line" for="typing"></label>
+  <input id="typing" type="text" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" placeholder="Start typing…" />
+  <div class="toy-foot">
+    <span role="status" id="race-report">Start typing to race. The cat does 30 wpm.</span>
+    <button id="next-line">New line</button>
+  </div>
+</dialog>
+
+<dialog class="toy" id="lights" aria-labelledby="lights-title">
+  <p class="eyebrow">4 × 4 · Lights out</p>
+  <h2 id="lights-title">Last one up</h2>
+  <p>Turn off all the lights. Each switch also flips the lights directly above, below and beside it.</p>
+  <div class="led-grid">
+    {Array.from({length:16}, (_,i) => (
+      <button aria-label={`Switch ${String.fromCharCode(65 + Math.floor(i/4))}${1+i%4}`}><i></i></button>
+    ))}
+  </div>
+  <div class="toy-foot">
+    <span role="status" id="lights-report"></span>
+    <button id="suggest-switch">Hint</button>
+    <button id="reset-lights">Reset</button>
+    <button id="next-board" hidden>Another night</button>
+  </div>
+</dialog>
+
+<dialog class="toy" id="pairs" aria-labelledby="pairs-title">
+  <p class="eyebrow">I know I have two of these</p>
+  <h2 id="pairs-title">The junk drawer</h2>
+  <p>Open two drawers at a time to find all six pairs.</p>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="part-0">
+        <path d="M21 29V56M33 29V50" stroke="#ddd5bb" stroke-width="3"/>
+        <path d="M12 33V20a15 15 0 0 1 30 0V33H46V38H8V33Z" fill="#ff6338"/>
+        <path d="M18 23V18q0-5 6-7" stroke="#ffd6a9" stroke-width="4" fill="none"/>
+      </g>
+      <g id="part-1" transform="rotate(-35 30 30)">
+        <path d="M0 30H60" stroke="#d8d7c7" stroke-width="4"/>
+        <rect x="9" y="20" width="42" height="20" rx="7" fill="#f0dbac"/>
+        <path d="M17 20V40M25 20V40" stroke="#ae3d22" stroke-width="5"/>
+        <path d="M32 20V40" stroke="#282526" stroke-width="4"/><path d="M44 20V40" stroke="#e7a439" stroke-width="4"/>
+      </g>
+      <g id="part-2">
+        <rect x="5" y="5" width="50" height="50" rx="6" fill="#5d656d"/>
+        <circle cx="30" cy="30" r="22" fill="#181b1e"/>
+        {Array.from({length:6},(_,n) => <path d="M30 30Q16 23 27 10Q42 11 30 30" fill="#bbd6e5" transform={`rotate(${n*60} 30 30)`}/>)}
+        <circle cx="30" cy="30" r="6" fill="#6b8590"/>
+      </g>
+      <g id="part-3" transform="rotate(23 30 30)">
+        <path fill="#c2c7cf" d="M25 3H35V12H25Z"/>
+        <rect x="17" y="8" width="26" height="48" rx="3" fill="#28282e"/>
+        <path fill="#ebac44" d="M17 9H43V26H17Z"/>
+        <path d="M25 17H35M30 12V22M25 48H35" stroke="#fff4cf" stroke-width="3"/>
+      </g>
+      <g id="part-4">
+        <path d="M23 35V57M36 35V53" stroke="#d3c4af" stroke-width="3"/>
+        <rect x="13" y="11" width="34" height="34" rx="6" fill="#5475cc"/>
+        <path d="M19 15V43" stroke="#acc6f8" stroke-width="6"/>
+        <ellipse cx="30" cy="13" rx="17" ry="7" fill="#d7dbde"/>
+        <path d="M22 10L38 16M22 16L38 10" stroke="#707780" stroke-width="1.6"/>
+      </g>
+      <g id="part-5">
+        {Array.from({length:5},(_,n) => <path d="M6 0H54" transform={`translate(0 ${12+n*9})`} stroke="#e8ce87" stroke-width="5"/>)}
+        <rect x="14" y="5" width="32" height="50" rx="3" fill="#242423" stroke="#a69c91" stroke-width="2"/>
+        <circle cx="21" cy="12" r="3" fill="#8c8b7d"/>
+        <path d="M21 25H39M21 31H35" stroke="#e6e0cd" stroke-width="2"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="drawer-grid">
+    {Array.from({length:12},(_,i) => (
+      <button data-drawer={i}>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><use/></svg>
+        <span>{String(i+1).padStart(2,'0')}</span>
+      </button>
+    ))}
+  </div>
+  <div class="toy-foot"><span id="pairs-report" role="status"></span><button id="shuffle-parts">Shuffle</button></div>
+</dialog>
+
+<dialog class="toy" id="solder" aria-labelledby="solder-title">
+  <p class="eyebrow">Cat badge · Rev. 01</p>
+  <h2 id="solder-title">Night vision</h2>
+  <p id="iron-instructions">Lift the iron when the gauge hits gold. Solder all five joints to light up the eyes.</p>
+  <div class="solder-mat">
+    <svg viewBox="0 0 340 160" aria-hidden="true">
+      <path d="M52 12L125 37H215L288 12V101L244 144H96L52 101Z" stroke="#b39356" stroke-width="3" fill="#1c2326"/>
+      <g stroke="#977744" stroke-width="2" fill="none">
+        <path d="M112 125V110L74 72V43L105 54M141 125V86L122 67M170 125V95M199 125V86L218 67M228 125V110L266 72V43L235 54"/>
+        <path d="M130 125V110L90 70M210 125V110L250 70"/>
+      </g>
+      <path class="badge-eyes" fill="#85877b" d="M105 58H133V75H105ZM207 58H235V75H207Z"/>
+      <path d="M160 85H180V96H160Z" fill="#ff875e"/>
+      {Array.from({length:5},(_,i) => <circle data-joint cx={112+i*29} cy="125" r="8" stroke-width="3"/>)}
+    </svg>
+    <div class="heat-track"><i></i><b></b></div>
+  </div>
+  <div class="toy-foot">
+    <span id="iron-report" role="status"></span>
+    <button id="step-heat" hidden>+ Heat</button>
+    <button id="heat">Start iron</button>
+  </div>
+  <label class="manual-heat"><input type="checkbox" id="manual-heat"/> Heat in steps</label>
+</dialog>

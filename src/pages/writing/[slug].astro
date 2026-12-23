@@ -1,0 +1,52 @@
+---
+import type { Post } from '../../lib/writing';
+import { posts } from '../../lib/writing';
+import { nextEssay } from '../../lib/essay';
+import { profile } from '../../data/profile';
+import Base from '../../layouts/Base.astro';
+import '../../styles/essay.css';
+
+export async function getStaticPaths() {
+  const essays = posts.filter(post => post.body);
+  return essays.map(post => ({
+    params: { slug: post.slug },
+    props: { post, next: nextEssay(essays, post.slug) },
+  }));
+}
+
+interface Props {
+  post: Post;
+  next?: Post;
+}
+const { post, next } = Astro.props;
+const date = post.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'America/Chicago' });
+---
+
+<Base title={post.title} description={post.subtitle} canonical={post.original}>
+  <div class="wrap page reading">
+    <a href="/writing/">← All essays</a>
+    <article class="essay" data-slug={post.slug}>
+      <div class="byline"><span>{profile.name}</span> <time datetime={post.date.toISOString()}>{date}</time> · {post.minutes}&nbsp;min</div>
+      <h1>{post.title}</h1>
+      {post.subtitle && <p class="subtitle">{post.subtitle}</p>}
+      <div class="prose" set:html={post.body} />
+      {post.original && <div class="original"><a href={post.original}>Original on Substack ↗</a></div>}
+    </article>
+    <nav class="afterword" aria-label="Keep reading">
+      {next && (
+        <a href={next.href} data-essay={next.slug}>
+          <span>Keep reading · {next.minutes} min</span>
+          <strong>{next.shortTitle} →</strong>
+          {next.summary && <span>{next.summary}</span>}
+        </a>
+      )}
+      <a href="/writing/">← All essays</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .page.reading { max-width: 42rem; }
+  .reading > a { display: inline-block; margin-bottom: 2rem; color: var(--rust); text-decoration: none; font: 600 1rem/1.5 var(--display); }
+  .reading > a:hover { text-decoration: underline; }
+</style>

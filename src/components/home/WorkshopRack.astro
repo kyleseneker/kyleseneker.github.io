@@ -1,0 +1,216 @@
+---
+import { bays, mounts, ports, rackHeight, rackUnit, sockets } from '../../data/home-rack';
+import { horizontal, rackTop, rise, vertical } from '../../data/room';
+
+// Face coordinates are mm across and down. Project depth back towards the left wall.
+const [x0, y0] = rackTop;
+const back = (mm: number) => -2 * rise * mm / vertical;
+const frameDepth = 380;
+const top = (u: number) => (rackHeight - u) * rackUnit;
+const units = Object.entries(mounts).map(([name, [low, high]]) => ({
+  name, y: top(high), height: (high - low + 1) * rackUnit,
+}));
+const panel = (name: keyof typeof mounts) => `translate(-221 ${top(mounts[name][1])})`;
+const height = rackHeight * rackUnit;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const holes = range(rackHeight).flatMap(i => [6.35,22.225,38.1].map(y => i*rackUnit + y));
+const bolts = units.flatMap(({y, height}) => [y+6.35, y+height-6.35]);
+const lead = (port: number) => {
+  const {x, y} = ports[port - 1];
+  return `M${x - 221 + 6} ${top(mounts.switch[1]) + y + 5}`;
+};
+const nasJack = top(mounts.nas[1]) + 25;
+const pduJack = top(mounts.pdu[1]) + 67;
+const shelf = top(mounts.shelf[1]);
+const leads = [
+  lead(2) + `C44 112 -27 85 -46 126 S-39 226 -83 ${shelf+26}`,
+  lead(4) + `C60 117 -9 96 -27 134 S-14 234 -64 ${shelf+26}`,
+  lead(5) + `C76 20 251 39 251 98 V${pduJack-27} Q251 ${pduJack} 166 ${pduJack}`,
+  lead(7) + `C92 35 236 48 236 108 V${nasJack-80} Q236 ${nasJack} 168 ${nasJack}`,
+];
+const behindCart = `Q${x0-134} ${y0+268} ${x0-94} ${y0+178}`;
+const supply = 'M142 692 C146 746 214 719 280 693' + behindCart;
+---
+<defs>
+  <linearGradient id="rack-alu" x2=".16" y2="1">
+    <stop stop-color="#fff1d8"/><stop offset=".1" stop-color="#d4c5b2"/><stop offset=".64" stop-color="#aca094"/><stop offset="1" stop-color="#71655e"/>
+  </linearGradient>
+  <linearGradient id="rack-shadow-side" x2=".65" y2=".8">
+    <stop stop-color="#967456"/><stop offset=".45" stop-color="#554439"/><stop offset="1" stop-color="#211b19"/>
+  </linearGradient>
+  <linearGradient id="rack-black" x2=".24" y2="1">
+    <stop stop-color="#675447"/><stop offset=".09" stop-color="#312924"/><stop offset=".75" stop-color="#151313"/><stop offset="1" stop-color="#070707"/>
+  </linearGradient>
+  <linearGradient id="rack-post">
+    <stop stop-color="#181411"/><stop offset=".14" stop-color="#685449"/><stop offset=".22" stop-color="#352b26"/><stop offset=".85" stop-color="#130f0c"/><stop offset="1" stop-color="#48392d"/>
+  </linearGradient>
+  <radialGradient id="rack-screw" cx=".4" cy=".3" r=".7">
+    <stop stop-color="#fffbe6"/><stop offset=".4" stop-color="#c4a685"/><stop offset="1" stop-color="#201c19"/>
+  </radialGradient>
+  <radialGradient id="rack-cast">
+    <stop stop-color="#100906" stop-opacity=".87"/><stop offset=".6" stop-color="#100906" stop-opacity=".52"/><stop offset="1" stop-color="#100906" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="rack-grill" width="9" height="9" patternUnits="userSpaceOnUse">
+    <path fill="#060504" d="M0 0h7v6H0z"/>
+  </pattern>
+  <g id="rack-bolt">
+    <circle r="6.8" fill="url(#rack-screw)" stroke="#090806" stroke-width="1.4"/>
+    <path stroke="#17120d" stroke-width="2" d="M-3 0H3M0 -3V3"/>
+  </g>
+  <g id="wall-plug">
+    <path d="M-3 1h-12m12 7h-12" visibility="var(--pins, visible)" stroke="#d0ac6b" stroke-width="2.5"/>
+    <path d="M0 -6q14 1 13 12L9 21H1L-7 6Q-9 -5 0 -6Z" fill="url(#rack-black)" stroke="#110f0e"/>
+    <path d="M0 13h10M1 16h8" stroke="#554c42"/>
+  </g>
+</defs>
+<g class="hardware">
+  <g fill="url(#rack-cast)" transform={`translate(${x0} ${y0})`}>
+    <ellipse cx="-94" cy="102" rx="148" ry="184" />
+    <ellipse cx="-88" cy="189" rx="125" ry="82" />
+  </g>
+  <g class="mains">
+    <path d={supply} stroke="#080707" stroke-width="7" fill="none"/>
+    <path d={supply} stroke="#564539" stroke-width="1.4" fill="none" transform="translate(-1 -2)"/>
+    <use href="#wall-plug" transform="translate(138 676) rotate(2)"/>
+  </g>
+  <g class="loose">
+    <ellipse cx="154" cy="769" rx="32" ry="10" fill="url(#rack-cast)"/>
+    <path d={'M161 772C193 785 146 707 280 693' + behindCart} stroke="#0d0c0b" stroke-width="7" fill="none"/>
+    <use href="#wall-plug" transform="translate(151 756) rotate(-30)"/>
+  </g>
+  <g transform={`matrix(${horizontal} ${-rise} 0 ${vertical} ${x0} ${y0})`} stroke-linejoin="round">
+    <!-- Wall brackets, return arms and cables behind the two front posts. -->
+    {[-265, 225].map(x => (
+      <g transform={`translate(${x} 0)`}>
+        {[-34, height-4].map(y => (
+          <g transform={`translate(0 ${y})`}>
+            <g transform={`translate(${-frameDepth} ${back(frameDepth)})`}>
+              <rect x="-4" y="-32" width="50" height="72" fill="url(#rack-post)" stroke="#120e0b" stroke-width="3"/>
+              <use href="#rack-bolt" x="18" y="-16"/>
+            </g>
+            <path d={`M0 0l${-frameDepth} ${back(frameDepth)}h40L40 0Z`} fill="#9d7955" stroke="#cda37b" stroke-width="2"/>
+            <path d={`M0 0l${-frameDepth} ${back(frameDepth)}v38L0 38Z`} fill="url(#rack-black)" stroke="#100d0b" stroke-width="3"/>
+            <g transform={`matrix(1 ${-back(1)} 0 1 0 18)`}>
+              <path d="M-350 0H-215M-165 0H-25" stroke="#0b0908" stroke-width="9" stroke-linecap="round"/>
+              <use href="#rack-bolt" x="-190"/>
+            </g>
+          </g>
+        ))}
+      </g>
+    ))}
+    <g fill="none" stroke="#120e0d" stroke-width="9">
+      <path d="M-172 12C-264 151 -129 234 -266 359S-253 553 -235 561"/>
+      <path d="M-138 32C-231 137 -123 213 -231 353S-203 538 -177 554"/>
+      <path d="M85 -16C166 91 15 164 67 255S142 368 63 485"/>
+      <path d="M-176 12C-110 60 -299 125 -294 293S-469 414 -503 455"/>
+    </g>
+    <path d="M-176 17C-247 143 -154 206 -252 335S-263 498 -214 537" stroke="#a76826" stroke-width="5" fill="none"/>
+    {[
+      { y: top(mounts.ups[1]), h: 88, d: 265, dark: true },
+      { y: top(mounts.pdu[1]), h: 87, d: 106 },
+      { y: top(mounts.nas[1]), h: 87, d: 325 },
+      { y: top(mounts.shelf[0]) + 34, h: 10, d: 300, dark: true },
+      { y: shelf + 27, h: 48, d: 189, dark: true, pc: true },
+      { y: top(mounts.switch[1]), h: 44, d: 200 },
+    ].map(({y,h,d,dark,pc}) => (
+      <g transform={`translate(${pc ? -98 : -221} ${y})`} stroke-width="2">
+        <path d={`M0 0l${-d} ${back(d)}h${pc ? 196 : 442}l${d} ${-back(d)}Z`} fill={dark ? '#473b33' : '#b29273'} stroke="#3d3026"/>
+        <path d={`M0 0l${-d} ${back(d)}v${h}L0 ${h}Z`} fill={dark ? 'url(#rack-black)' : 'url(#rack-shadow-side)'} stroke="#231711"/>
+        {d > 150 && h > 30 && <path d={`M-18 3l${36-d} ${back(d-36)}v${h-18}l${d-36} ${-back(d-36)}Z`} fill="url(#rack-grill)" opacity=".7"/>}
+      </g>
+    ))}
+    <g id="rack-face" stroke-linejoin="round">
+      {[-34, height].map(y => (
+        <g transform={`translate(-265 ${y})`}>
+          <rect width="530" height="34" fill="url(#rack-black)" stroke="#0b0806" stroke-width="3"/>
+          <path d="M0 1H530" stroke="#b8916a" stroke-width="3"/>
+          {range(6).map(i => <rect x={61+i*70} y="10" width="54" height="12" fill="#0a0705" rx="4"/>)}
+        </g>
+      ))}
+      {[-265,225].map(x => (
+        <g transform={`translate(${x} 0)`}>
+          <rect y="-34" width="40" height={height+68} fill="url(#rack-post)" stroke="#080706" stroke-width="3"/>
+          <path d={`M3 -32v${height+64}`} stroke="#ac886b" stroke-width="2"/>
+          {holes.map(y => <rect x={x<0 ? 27 : 3} y={y-5} width="10" height="10" fill="#070604" stroke="#776354" stroke-width="1.5" />)}
+          <use href="#rack-bolt" x="20" y="-17"/><use href="#rack-bolt" x="20" y={height+17}/>
+        </g>
+      ))}
+      {units.filter(unit => unit.name !== 'shelf').map(({name,y,height}) => (
+        <rect x="-241.3" y={y+1} width="482.6" height={height-2} fill={name === 'ups' ? 'url(#rack-black)' : 'url(#rack-alu)'} stroke="#0e0a08" stroke-width="3"/>
+      ))}
+      <g transform={panel('patch')}>
+        {range(24).map(i => <rect x={9+i*17.8} y="12" width="14.3" height="20" rx="1" fill="#50453c" stroke="#281f19" stroke-width="2"/>)}
+      </g>
+      <g transform={panel('switch')}>
+        <rect x="5" y="10" width="23" height="23" rx="4" fill="#11100f"/>
+        <path d="M38 5H410" stroke="#635546" stroke-width="2"/>
+        {ports.map(p => <rect x={p.x} y={p.y} width="13.5" height="11" fill="#100e0c" />)}
+        <path d="M405 8h16v13h-16zm0 16h16v13h-16z" fill="#0b0909"/>
+        <g class="leds">
+          {[1,2,4,5,7].map(i => <circle data-port={i} cx={ports[i-1].x+7} cy={i%2 ? 7 : 38} r="2.7" style={`animation-delay:-${i*.4}s`} />)}
+        </g>
+        <circle class="status-light" cx="16" cy="21" r="5"/>
+      </g>
+      <g class="host-face" transform={panel('shelf')}>
+        <path fill="#231f1c" d="M-20 0H0V75H442V0H462V87H-20Z"/>
+        {range(14).map(i => <rect x={14+i*30} y="78" width="23" height="5" rx="2" fill="#0c0908"/>)}
+        <rect x="123" y="27" width="196" height="48" rx="6" fill="url(#rack-black)" stroke="#7b6c60" stroke-width="2"/>
+        <rect x="130" y="34" width="92" height="33" fill="url(#rack-grill)"/>
+        <circle cx="237" cy="51" r="7" stroke="#746457" stroke-width="2"/>
+        <circle class="status-light" cx="237" cy="51" r="3.3"/>
+        <circle cx="254" cy="51" r="4"/>
+        {[264,281,298].map(x => <rect x={x} y="48" width="13" height="6" stroke="#786c61" stroke-width="1.4"/>)}
+      </g>
+      <g class="nas-face" transform={panel('nas')}>
+        <rect x="5" y="14" width="23" height="23" rx="4" fill="#0b0a09"/>
+        <circle class="status-light" cx="16" cy="25" r="5"/>
+        {bays.map(b => <rect x={b.x} y={b.y} width="105" height="31" fill="url(#rack-alu)" stroke="#392e28" stroke-width="2"/>)}
+        <circle class="status-light" cx="132" cy="26" r="3.6"/>
+        <path d="M381 19h16v13h-16zm21 0h16v13h-16z" fill="#12100e"/>
+      </g>
+      <g transform={panel('brush')}>
+        <rect x="11" y="9" width="420" height="26" fill="#110d0a" rx="4"/>
+        <path d="M13 20H430" stroke="#3a3026" stroke-width="21" stroke-dasharray="3 4"/>
+      </g>
+      <g transform={panel('pdu')}>
+        <rect x="7" y="51" width="23" height="23" rx="4" fill="#171310"/>
+        <circle class="status-light" cx="18" cy="62" r="5"/>
+        <path d="M10 8v10m12-10v10M10 23v10m12-10v10" stroke="#201915" stroke-width="4"/>
+        <path d="M380 61h16v13h-16zm22 0h16v13h-16zm0-16h16v13h-16z" fill="#181310"/>
+        {sockets.map(o => (
+          <g transform={`translate(${o.x} ${o.y}) rotate(${o.horizontal ? -90 : 0} 13 13)`}>
+            <rect width="26" height="26" rx="2" fill="#221f1c" stroke="#64564a" stroke-width="1"/>
+            <path stroke="#050404" stroke-width="3" d="M8 6v8m10-8v8m-5 3v5"/>
+          </g>
+        ))}
+        {sockets.slice(0,3).map(o => <path d={`M${o.x+13} 19q-14 -20 10 -43`} stroke="#181314" stroke-width="10" fill="none" stroke-linecap="round"/>)}
+      </g>
+      <g transform={panel('ups')}>
+        <path fill="url(#rack-grill)" d="M22 12h129v63H22zM296 12h122v63H296Z"/>
+        <rect x="165" y="13" width="108" height="61" rx="6" fill="#090707" stroke="#665347" stroke-width="3"/>
+        <rect class="status-light" x="185" y="25" width="64" height="36" rx="2"/>
+        <path d="M191 34h20m6 0h27m-53 8h53" stroke="#312719" stroke-width="5"/>
+        <g transform="translate(191 49)">
+          <rect width="53" height="7" fill="#312719"/>
+          <rect class="ups-charge" width="53" height="7" fill="#ffeabc"/>
+        </g>
+        <circle class="status-light" cx="285" cy="28" r="6"/>
+      </g>
+      {[-232.55,232.55].map(x => bolts.map(y => <use href="#rack-bolt" x={x} y={y}/>))}
+      <g fill="none" stroke-linecap="round">
+        {leads.map(d => (
+          <g>
+            <path d={d} stroke="#140e07" stroke-width="9"/>
+            <path d={d} stroke="#c07d20" stroke-width="6.5"/>
+            <path d={d} stroke="#ffda71" stroke-width="2.5" transform="translate(-1 -1)"/>
+          </g>
+        ))}
+        <ellipse cx="-85" cy="-87" rx="20" ry="23" fill="url(#rack-black)" stroke="#866647" stroke-width="3"/>
+        <path class="uplink" d={lead(1) + 'C47 38 17 -29 -85 -87'} stroke="#eeb355" stroke-width="6"/>
+        <path class="unpatched" d="M-85 -87Q-25 -80 25 15T80 177" stroke="#eeb355" stroke-width="6"/>
+        <rect class="unpatched" x="74" y="170" width="13" height="25" fill="#e5c9a3" stroke="#ac8042" stroke-width="2"/>
+        <path d="M240 635Q275 635 275 608V354Q275 320 222 320H83" stroke="#16130f" stroke-width="6"/>
+      </g>
+    </g>
+  </g>
+</g>

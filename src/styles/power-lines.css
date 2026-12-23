@@ -1,0 +1,95 @@
+#office #wires { padding: 0; width: min(92vw, 500px, max(340px, 88dvh - 272px)); }
+#office #wires .close { z-index: 1; background: #0b101d94; color: white; }
+.city {
+  position: relative;
+  isolation: isolate;
+  background: #111c31 var(--night-skyline) 50% 47% / 135% auto;
+  padding: 18px 24px;
+  color: #ffefd0;
+}
+.city::before, .city::after, .city-lit { position: absolute; inset: 0; content: ''; z-index: -1; }
+.city::before { background: #121e32c2; }
+.city-lit { background: inherit; transition: opacity .45s; opacity: var(--lit,0); }
+.city::after { background: linear-gradient(90deg,#0c1228ea 0, transparent 95%); }
+#office .city h2 { margin: 4px 0 0; font-size: clamp(29px,4.7vh,44px); }
+#circuit-date { font: 500 12px var(--mono); color: #ffd493; }
+.board-wrap { padding: 14px clamp(15px,3vw,24px) 16px; }
+.puzzle-week { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-bottom: 12px; }
+#office .puzzle-week button {
+  border-radius: 6px;
+  padding: 5px 0;
+  display: grid;
+  gap: 2px;
+  font: 500 11px/1.25 var(--mono);
+  color: var(--ink-3);
+  border: 1px solid var(--rule);
+}
+.puzzle-week b { font-size: 13px; color: var(--ink); }
+#office .puzzle-week button.complete b { color: var(--rust); }
+#office .puzzle-week [aria-pressed=true] { color: var(--rust); border-color: currentColor; background: #ffbd5414; }
+#office .puzzle-week button:hover { border-color: currentColor; }
+#week-count { font: 500 12px var(--mono); color: var(--ink-2); }
+.board-text { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 12px; }
+#lit { font: 500 13px var(--mono); color: var(--rust); white-space: nowrap; }
+.board {
+  border-radius: 11px;
+  padding: 7px;
+  background: #111211;
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 3px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 0 #0c141a;
+}
+#office .board button { display: grid; background: #323433; border-radius: 5px; color: #aaa59c; }
+#office .board button:hover { background: #58564d; }
+#office .board button.lit { color: #ffbf58; background: #5c4124; }
+#office .board button:focus-visible { outline-offset: 0; outline: 2px solid #fff; z-index: 1; }
+#office .board button.nudged { box-shadow: inset 0 0 0 2px #fff8d9; }
+.board svg { width: 100%; fill: currentColor; overflow: hidden; }
+.board .wire { stroke: currentColor; stroke-width: 6; transform-origin: 40px 40px; transition: transform .17s ease-out; }
+.board .lit svg { filter: drop-shadow(0 0 4px #ffbf58a6); }
+.board circle { stroke: #211e17; stroke-width: 2; }
+.board .bolt { fill: #272626; }
+#office #wires .links { justify-content: space-between; margin-top: 14px; padding-top: 12px; }
+#office #wires .choices button { font-size: 13px; padding-inline: 11px; min-height: 36px; }
+#another { margin-left: auto; }
+.solved .board button { animation: glow .9s ease-out; }
+@keyframes glow { 50% {filter: brightness(1.6);} }
+@media (max-height: 675px) {
+  .city { padding-block: 10px; }
+  .board-wrap { padding-block: 10px; }
+  #office #wires .links { margin-top: 8px; padding-top: 8px; }
+}
+@media (max-width: 360px) {
+  #office #wires .choices button { padding-inline: 8px; }
+  #office #wires .links { font-size: 13px; }
+  .board-text { font-size: 12px; }
+}
+@media (max-height: 675px) and (orientation: portrait) {
+  .board { width: min(100%, 94dvh - 284px); margin-inline: auto; }
+}
+@media (max-height: 560px) and (orientation: portrait) {
+  .city { padding-block: 6px; }
+  .board-text { margin-bottom: 6px; }
+  .board { margin-bottom: 8px; width: min(100%, 94dvh - 268px); }
+}
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 630px) {
+  #office #wires[open] {
+    --sidebar: clamp(196px, 38vw, 260px);
+    --compact-width: min(96vw, 740px, var(--sidebar) + 100dvh - 4px);
+    grid-template-rows: auto auto 1fr auto auto;
+  }
+  #wires .board-wrap { display: contents; }
+  .puzzle-week { gap: 3px; margin: 8px 0 0; }
+  #office .puzzle-week button { padding: 4px 0; font-size: 10px; }
+  #week-count { font-size: 11px; }
+  .board { grid-area: 1 / 1 / -1; margin: 0; }
+  .city { padding: 10px 6px; border-radius: 6px; }
+  #circuit-date { display: block; font-size: 11px; margin-right: 36px; }
+  #office .city h2 { font-size: 24px; }
+  .board-text { margin-block: 8px; flex-wrap: wrap; line-height: 1.2; gap: 4px; }
+  #office #wires .choices { gap: 5px; }
+  #office #wires .choices button { padding-inline: 5px; font-size: 12px; flex: auto; }
+  #office #wires .links { margin-top: 10px; padding-top: 8px; gap: 6px; }
+}

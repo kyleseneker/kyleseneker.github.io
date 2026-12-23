@@ -1,19 +1,31 @@
 ---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource/barlow-condensed/400.css';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/kalam/400.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import Explore from '../components/home/Explore.astro';
+import { ClientRouter } from 'astro:transitions';
+import RoomBar from '../components/RoomBar.astro';
 import { profile } from '../data/profile';
+import { build } from '../lib/build';
 
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
+  office?: boolean;
 }
 
-const {
-  title,
-  description = 'Kyle Seneker leads the Compute team for NVIDIA DGX Cloud and writes about engineering leadership',
-} = Astro.props;
-const pageTitle = title ? `${title} | ${profile.name}` : profile.name;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const nav = [{ href: '/writing/', label: 'Writing' }];
+const { title, description = 'I’m Kyle Seneker, a software engineering manager in Kansas City. I write about leading infrastructure teams and build tools for my Kubernetes homelab.', office = false } = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name} | ${profile.title}`;
+const canonical = Astro.props.canonical ?? new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -22,7 +34,13 @@ const nav = [{ href: '/writing/', label: 'Writing' }];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
+    <ClientRouter fallback="swap" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#111213" />
+    <meta name="site-release" content={build.release} />
+    {build.counter && !Astro.url.pathname.startsWith('/404') && (
+      <meta name="goatcounter" content={build.counter} data-origin={Astro.site!.origin} data-path={Astro.url.pathname} />
+    )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -31,27 +49,47 @@ const nav = [{ href: '/writing/', label: 'Writing' }];
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.name,
+        jobTitle: profile.title,
+        worksFor: { '@type': 'Organization', name: 'NVIDIA' },
+        url: Astro.site?.href,
+        sameAs: [profile.links.github, profile.links.linkedin, profile.links.substack],
+      })}
+    />
   </head>
-  <body>
-    <header class="site-header">
-      <a class="site-name" href="/">{profile.name}</a>
-      <nav>
-        {
-          nav.map((item) => (
-            <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-    </header>
-    <main>
+  <body class:list={{ 'site-page': !office }}>
+    {!office && <SiteHeader />}
+
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <a href={profile.links.github}>GitHub</a>
-      <a href={profile.links.linkedin}>LinkedIn</a>
-      <a href={profile.links.substack}>Substack</a>
-    </footer>
+
+    <Explore />
+    {!office && (
+      <>
+        <footer class="site-footer">
+          <a href="/">Kyle Seneker</a>
+          <nav aria-label="More">
+            <a href={profile.links.github}>GitHub ↗</a>
+            <a href={profile.links.linkedin}>LinkedIn ↗</a>
+            <a href={profile.links.substack}>Substack ↗</a>
+          </nav>
+        </footer>
+        <RoomBar />
+      </>
+    )}
+    <script>
+      import '../scripts/visit';
+    </script>
   </body>
 </html>

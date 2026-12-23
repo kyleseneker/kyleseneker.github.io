@@ -1,0 +1,152 @@
+---
+import Icon from './Icon.astro';
+import { projects } from '../../data/projects';
+import { mounts, rackHeight, rackUnit } from '../../data/home-rack';
+
+const controls = [
+  { id: 'cable', circuit: 'uplink', unit: 'switch', name: 'Uplink', label: 'Network uplink' },
+  { id: 'host', circuit: 'host', unit: 'shelf', name: 'MS-01', label: 'MS-01 mini PC power' },
+  { id: 'storage', circuit: 'storage', unit: 'nas', name: 'UNAS Pro', label: 'UNAS Pro storage power' },
+  { id: 'pull', circuit: 'mains', unit: 'ups', name: 'Wall plug', label: 'Wall plug for the UPS' },
+] as const;
+
+const margin = 122;
+const height = rackHeight * rackUnit + margin + 64;
+const devices = controls.map(control => {
+  const [low, high] = mounts[control.unit];
+  const top = (rackHeight - high) * rackUnit + margin;
+  const size = (high - low + 1) * rackUnit;
+  return { ...control, top: 100 * (top - 2) / height, size: 100 * (size + 4) / height };
+});
+---
+<dialog id="lab" aria-labelledby="lab-title">
+  <p class="eyebrow"><span>Homelab · </span>Simulation</p>
+  <h2 id="lab-title">The server closet</h2>
+  <p class="intro">All three Kubernetes nodes run on the MS-01.</p>
+
+  <div class="bench">
+    <div class="rack" aria-hidden="true">
+      <svg viewBox={`-311 -${margin} 622 ${height}`}>
+        <use href="#rack-face" />
+      </svg>
+      {devices.map(({ id, top, size }) => (
+        <span data-mirror={id} style={`top:${top}%;height:${size}%`}></span>
+      ))}
+    </div>
+    <div class="circuits">
+      {devices.map(({id, circuit, name, label}) => (
+        <button id={id} aria-label={label} aria-describedby={`read-${id}`} data-circuit={circuit} role="switch" aria-checked="true">
+          <span>{name}<small id={`read-${id}`}></small></span>
+          <span class="switch" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div role="status" class="reading">
+    <strong id="lab-status"></strong>
+    <p id="rack-note">Try a switch while the radio is playing.</p>
+  </div>
+  <div class="links">
+    <button data-open="film">Short film →</button>
+    <button data-open="radio">Room radio →</button>
+    <button data-open="ms01">Inside the MS-01 →</button>
+    <a href={projects.find(p => p.repo === 'homelab')!.url}>GitHub <Icon name="external" size={16}/></a>
+  </div>
+</dialog>
+
+<style is:global>
+  #office #lab { width: min(94vw, 675px); padding: clamp(16px, 3.8vw, 32px); }
+  #office #lab h2 { margin-bottom: 10px; }
+  #office #lab .intro { font-size: 16px; line-height: 1.4; margin-bottom: 18px; text-wrap: pretty; }
+  #lab .bench { display: grid; grid-template-columns: 47% 1fr; gap: 5%; align-items: center; }
+  #lab .rack {
+    position: relative;
+    width: min(100%, 238px, 42dvh);
+    justify-self: center;
+    background: radial-gradient(ellipse at 45% 0%, #553c26, #211e1b 50%, #121212);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  #lab .rack svg { display: block; width: 100%; filter: drop-shadow(-4px 6px 7px #000c); }
+  #lab [data-mirror] {
+    position: absolute;
+    inset-inline: 8%;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: box-shadow .2s;
+  }
+  #lab [data-mirror="host"] { inset-inline: 30%; }
+  #lab [data-mirror]::before { content: ''; position: absolute; top: 50%; transform: translateY(-50%); width: 100%; min-height: 100%; height: 24px; }
+  #lab .circuits { min-width: 0; }
+  #office #lab [data-circuit] {
+    width: 100%;
+    min-height: 48px;
+    padding: clamp(8px,1.3vh,16px) 4px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 650 18px/1.25 var(--display);
+  }
+  #office #lab [data-circuit] + button { border-top: 1px solid var(--rule); }
+  #lab [data-circuit] small { display: block; font: 500 13px/1.4 var(--mono); margin-top: 2px; color: var(--ink-2); }
+  #lab [aria-checked="false"] small { color: #ffa077; }
+  #lab .switch { flex-shrink: 0; }
+  #lab [data-mirror]:hover,
+  #lab:has(#cable:is(:hover,:focus-visible)) [data-mirror="cable"],
+  #lab:has(#host:is(:hover,:focus-visible)) [data-mirror="host"],
+  #lab:has(#storage:is(:hover,:focus-visible)) [data-mirror="storage"],
+  #lab:has(#pull:is(:hover,:focus-visible)) [data-mirror="pull"] { box-shadow: 0 0 0 2px var(--pine),0 0 13px #ffa436; }
+  #lab .reading { margin-top: 16px; padding: 13px 16px; background: var(--well); border-radius: 8px; }
+  #office #lab .reading p { font-size: 15px; line-height: 1.35; margin: 4px 0 0; }
+  #lab-status { display: block; font: 500 14px/1.35 var(--mono); color: var(--pine); }
+  #lab-status::before { content: ''; display: inline-block; vertical-align: 1px; width: 8px; height: 8px; background: #badd7d; border-radius: 50%; margin-right: 9px; }
+  #office:is(.no-network,.host-down,.nas-down) #lab-status::before { background: #ff835e; }
+  #office.unplugged:not(.host-down,.nas-down,.no-network) #lab-status::before { background: var(--rust); }
+  #office #lab .links { justify-content: space-between; gap: 6px 12px; margin-top: 16px; padding-top: 12px; }
+  #lab .links > * { min-height: 27px; }
+  @media (max-width: 575px), (max-height: 735px) {
+    #office #lab { padding: 16px 18px; }
+    #office #lab h2 { font-size: 30px; }
+    #office #lab .intro { font-size: 15px; margin-bottom: 12px; }
+    #office #lab [data-circuit] { padding: 7px 0; font-size: 16px; }
+    #lab [data-circuit] small { font-size: 12px; }
+    #lab .rack { width: min(100%, 185px, 28dvh); }
+    #lab .reading { margin-top: 12px; padding: 10px 12px; }
+    #lab-status { font-size: 13px; }
+    #office #lab .links { font-size: 13px; margin-top: 10px; padding-top: 9px; }
+  }
+  @media (max-width: 495px) {
+    #office #lab .reading p { min-height: 2lh; }
+  }
+  @media (max-width: 390px) {
+    #lab .bench { grid-template-columns: 45% 1fr; gap: 4%; }
+    #office #lab { padding-inline: 14px; }
+    #office #lab [data-circuit] { font-size: 15px; }
+    #lab [data-circuit] small { font-size: 11px; }
+    #office #lab .links { display: grid; grid-template-columns: auto 1fr; }
+  }
+  @media (max-width: 479px) and (max-height: 600px) {
+    #office #lab h2 { font-size: 26px; margin-bottom: 6px; }
+    #office #lab .intro { margin-bottom: 6px; }
+    #office #lab [data-circuit] { padding-block: 4px; }
+    #office #lab .links { gap: 2px 12px; padding-top: 4px; }
+  }
+  @media (orientation: landscape) and (min-width: 480px) and (max-height: 585px) {
+    #office #lab[open] { display: grid; grid-template-columns: minmax(0,1fr) 44%; align-items: center; column-gap: 16px; padding: 14px; }
+    #office #lab .bench { grid-area: 1 / 1 / 5; gap: 8px; }
+    #office #lab .rack { width: min(100%, (100dvh - 58px) * .72); }
+    #office #lab .eyebrow { font-size: 12px; margin-bottom: 0; min-height: 42px; }
+    #office #lab h2 { font-size: clamp(21px, 4vw, 24px); margin: 0 0 6px; }
+    #office #lab .intro, #office #lab .reading p { font-size: 14px; margin-bottom: 0; }
+    #office #lab .reading { margin-top: 8px; padding: 8px; }
+    #office #lab .reading p { min-height: 2lh; }
+    #office #lab .links { grid-column: 1 / -1; gap: 6px; }
+    #office #lab [data-circuit] { font-size: 14px; }
+    #office #lab [data-circuit] small { font-size: 11px; }
+  }
+  @media (orientation: landscape) and (min-width: 480px) and (max-width: 649px) and (max-height: 585px) {
+    #office #lab .eyebrow span { display: none; }
+    #lab-status { font-size: 12px; }
+  }
+</style>

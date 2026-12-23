@@ -3,6 +3,57 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Not found">
-  <h1>Not found</h1>
-  <p class="page-intro">There's nothing at this address. Try the <a href="/">home page</a>.</p>
+  <section class="wrap lost">
+    <div>
+      <h1 class="page-title question">Who had it <em>last?</em></h1>
+      <p class="lede">404. I could’ve sworn I left that page right here.</p>
+      <a class="btn primary" href="/">Back to the office</a>
+    </div>
+    <svg viewBox="0 0 88 70" shape-rendering="crispEdges" aria-hidden="true">
+      <ellipse cx="44" cy="63" rx="37" ry="4" fill="#0b0b0c" />
+      <path fill="#bc6334" d="M13 61V23h2v-2h17v2h3v2h36v2h2v34z" />
+      <path fill="#fcdfae" d="M17 28h44v-2h7v32H17z" />
+      <g class="suspect">
+        <path fill="#141619" d="M29 34V6h4v2h3v3h3v2h10v-2h3V8h3V6h4v28z" />
+        <path fill="#414248" d="M29 30V6h4v2h3v3h3v2h10v-2h3V8h3V6h4v20h-2V10h-2v2h-2v2h-3v2H38v-2h-3v-2h-2v-2h-2v20z" />
+        <path fill="#ee9167" d="M32 12h1v2h2v2h-3zM56 12h-1v2h-2v2h3zM42 26h4v1h-1v1h-2v-1h-1z" />
+        <g class="eyes" fill="#ffbd54">
+          <path d="M34 20h6v4h-6zM48 20h6v4h-6z"/>
+          <path fill="#141619" d="M35 20h2v4h-2zM49 20h2v4h-2z"/>
+        </g>
+        <path fill="#a6a39d" d="M23 24h8v1h-8zM25 28h6v1h-6zM57 24h8v1h-8zM57 28h6v1h-6z" />
+      </g>
+      <path fill="#ed823d" d="M10 32h68v11h-2v10h-2v9h-2v1H15v-1h-2v-9h-2V43h-1z" />
+      <path fill="#ffbd54" d="M10 32h68v8h-2v10h-2v10H13V50h-2V40h-1z" />
+      <path fill="#ffe396" d="M10 31h68v3H10z" />
+      {[23,55].map(x => (
+        <g transform={`translate(${x} 29)`}>
+          <path fill="#141619" d="M0 2h2V0h7v2h2v6H9v2H2V8H0z" />
+          <path fill="#45464b" d="M3 6h1v3H3zM7 6h1v3H7z"/>
+        </g>
+      ))}
+      <path fill="#793819" fill-rule="evenodd" d="M27 41h3v6h3v-6h3v12h-3v-3h-6zM39 41h10v12H39zM42 44v6h4v-6zM52 41h3v6h3v-6h3v12h-3v-3h-6z" />
+    </svg>
+  </section>
 </Base>
+
+<style>
+  .lost {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    max-width: 64rem;
+    min-height: 70svh;
+    padding-block: 3rem;
+  }
+  p { max-width: 26rem; margin-bottom: 1.5rem; }
+  svg { width: 100%; }
+  .eyes { transform-origin: 44px 22px; animation: blink 5s steps(1) infinite; }
+  @keyframes blink { 94%, 99% { transform: scaleY(.25); } 96%, 100% { transform: scaleY(1); } }
+  @media (max-width: 760px) {
+    .lost { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; align-content: center; }
+    p { margin-inline: auto; }
+    svg { grid-row: 1; width: min(64vw, 16rem); margin: auto; }
+  }
+</style>

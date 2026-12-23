@@ -4,12 +4,26 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/resume-pdf.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "test:browser": "node --test scripts/browser.mjs",
+    "check:live": "node scripts/smoke.mjs",
+    "sync:writing": "node scripts/sync-writing.mjs",
+    "build": "astro build && node scripts/resume-pdf.mjs && node scripts/og-image.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/kalam": "5.3.0",
+    "@types/sanitize-html": "2.16.2",
     "astro": "7.4.13",
-    "fast-xml-parser": "5.12.1"
+    "fast-xml-parser": "5.12.1",
+    "sanitize-html": "2.19.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
   }
 }

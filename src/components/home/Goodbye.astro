@@ -1,0 +1,118 @@
+---
+import { essayLink } from '../../lib/writing';
+---
+<dialog id="goodbye" aria-labelledby="bye-title">
+  <p class="eyebrow">Kansas City, MO · A short game</p>
+  <h2 id="bye-title">A Midwestern goodbye</h2>
+  <svg class="street" viewBox="0 0 208 70" shape-rendering="crispEdges" aria-hidden="true">
+    <defs>
+      <linearGradient id="evening" x2="0" y2="1">
+        <stop stop-color="#243044"/><stop offset=".65" stop-color="#cc784a"/><stop offset="1" stop-color="#ffdb8a"/>
+      </linearGradient>
+      <pattern id="boards" width="2" height="4" patternUnits="userSpaceOnUse">
+        <path fill="#867060" d="M0 0h2v4H0z"/><path fill="#69574b" d="M0 3h2v1H0z"/>
+      </pattern>
+      <g id="tree">
+        <path fill="#171d40" d="M-2 0v-18h-7v-4h-4v-10h4v-5h5v-4h9v4h5v6h3v10H8v4H2V0Z"/>
+        <path fill="#26415c" d="M-12-29v-3h3v-5h5v-4h9v4h5v6H6v-2H2v4h-5v3h-5v-3Z"/>
+        <path fill="#41647c" d="M-8-34v-3h5v-3h6v2H0v2h-5v2Z"/>
+      </g>
+      <g id="tire"><path fill="#10172f" d="M-5-3h2v-2h6v2h2v6H3v2h-6V3h-2Z"/><path fill="#a29dc4" d="M-2-2h4v4h-4z"/></g>
+    </defs>
+    <path fill="url(#evening)" d="M0 0h208v70H0z"/>
+    <path fill="#fff2b1" d="M155 6h5v2h3v3h1v5h-2v2h-3v1h-5v-2h-2v-3h-1v-4h2V8h2Z"/>
+    <path fill="#ef9db1" opacity=".72" d="M137 16h8v-2h8v2h6v1h7v2h-29zm-61 5h6v-2h4v-1h13v2h5v2H76z"/>
+    {Array.from({length:32},(_,i) => <rect x={(i*67+31)%208} y={(i*i*13+7)%28} width="1" height="1" fill="#fff8ca"/>)}
+    <path fill="#6b5150" d="M0 39h126v-8h6v-5h12v9h6v4h11v-7h7v-3h9v6h11v-8h7v9h13v26H0Z"/>
+    <path fill="#ffbf7b" d="M130 36h3v2h-3zm7-7h2v3h-2zm5 6h1v2h-1zm23 0h3v2h-3z"/>
+    <path fill="#182143" d="M0 48h101v-8h6v-4h7v3h11v4h20v-3h14v3h7v-4h16v-2h26v30H0z"/>
+    <use href="#tree" x="115" y="52"/><use href="#tree" x="198" y="51"/>
+    <path fill="#293852" d="M0 51h208v12H0z"/>
+    <path fill="#756046" d="M0 61h208v9H0zm67-8h16l10 6h109v2H80Z"/>
+    <path fill="#3a3936" d="M0 63h208v7H0z"/>
+    <path fill="#d4948f" d="M126 43h2v11h-2zm0 1h10v4h-10z"/>
+    <path fill="url(#boards)" d="M0 19h86v35H0z"/>
+    <path fill="#382d28" d="M0 12h7V9h36v3h5v4h8v3h33v7H0Z"/>
+    <path fill="#ba7141" d="M0 10h7V7h37v3h5v4h8v3h32v2H55v-3h-8v-4h-5V9H8v3H0Z"/>
+    <path fill="#252647" d="M13 26h37v22H13zm47 2h17v26H60Z"/>
+    <path fill="#fda573" d="M15 28h33v17H15zm47 2h13v24H62Z"/>
+    <path fill="#ffda96" d="M19 28h14v14H19zm44 3h10v12H63z"/>
+    <path fill="#161d3d" d="M16 42h2v-8h10v8h2v-8h10v8h8v3H16zM7 47h48v2H7z"/>
+    <path fill="#ffcf73" d="M19 35h8v5h-8z"/><path fill="#86add9" d="M31 35h8v5h-8z"/>
+    <path fill="#37302c" d="M55 28v-4h8v-4h5v-4h3v4h5v4h7v4h6v2H53v-2Z"/>
+    <path fill="#ffcb8e" d="M79 33h4v5h-4zm-25 0h3v5h-3z"/>
+    <path fill="#ad997e" d="M52 52h38v2H52zm1 3h39v2H53zm2 3h40v2H55z"/>
+    <use href="#tree" x="1" y="57"/>
+    <path fill="#131938" d="M90 51h2v-6h1v-3h1v1h3v-1h1v5h1v4h2v-3h2v5H90z"/>
+    <path fill="#ffbd54" d="M93 45h1v1h-1zm3 0h1v1h-1z"/>
+    <g id="ride">
+      <path fill="#151934" d="M137 58h58v2h-58Z"/>
+      <path fill="#e46737" d="M137 55V45h7v-3h5v-5h23v3h5v4h4v2h11v3h3v7h-58Z"/>
+      <path fill="#ffc271" d="M148 36h24v2h-24zm33 9h11v2h-11zm-44-1h8v2h-8Z"/>
+      <path fill="#2e375b" d="M152 39h8v6h-12v-3h4zm10 0h9v3h4v3h-13z"/>
+      <path fill="#d0e9ce" d="M161 48h3v1h-3zM135 54h5v2h-5zm56 0h5v2h-5Z"/>
+      <path fill="#ff7864" d="M137 47h3v4h-3z"/>
+      <path fill="#fff4bf" d="M190 48h4v3h-4Z"/>
+      <use href="#tire" x="148" y="55"/><use href="#tire" x="181" y="55"/>
+    </g>
+    <g id="you">
+      <path fill="#10172e" d="M-6-7H6v6H4v2H2v2H0v2h-2V3h-2V1h-2Z"/>
+      <path fill="#ffbe4a" d="M-4-5h8v3H2v2H0v2h-1V0h-2v-2h-1Z"/>
+    </g>
+  </svg>
+  <div id="passage" aria-live="polite" aria-atomic="true">
+    <div class="progress"><span id="place"></span><span id="elapsed"></span></div>
+    <p id="story"></p>
+  </div>
+  <div class="replies">
+    <button><span>1</span><b></b></button>
+    <button><span>2</span><b></b></button>
+  </div>
+  <div class="links">
+    <button id="retry">Start over</button>
+    <a href={essayLink('the-kindness-paradox')}>On being “Midwest nice” →</a>
+  </div>
+</dialog>
+<style>
+  :global(#office) #goodbye { width: min(92vw, 608px); }
+  :global(#office) #bye-title { font-size: clamp(27px, 5.6vw, 40px); margin-right: 0; }
+  .street { width: 100%; display: block; border-radius: 10px; }
+  #you, #ride { transition: transform .55s steps(14); }
+  #you { transform: translate(var(--x), var(--y)); }
+  #goodbye.finished #you { visibility: hidden; }
+  #goodbye.finished #ride { transform: translateX(80px); }
+  .progress { display: flex; justify-content: space-between; margin-block: 14px; font: 500 13px var(--mono); color: var(--rust); }
+  #elapsed { color: #ffda98; }
+  #story { min-height: 5em; }
+  .replies { display: grid; gap: 9px; margin-top: 20px; }
+  :global(#office) .replies button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 11px 14px; border-radius: 9px; background: #313232; }
+  :global(#office) .replies button:hover { background: #454443; }
+  .replies span { font: 500 13px var(--mono); color: var(--rust); border: 1px solid #836742; border-radius: 4px; padding: 1px 6px; }
+  .replies b { font: 500 16px/1.25 var(--display); }
+  #goodbye .links { justify-content: space-between; }
+  @media (max-width: 500px) {
+    :global(#office) #goodbye { padding: 20px; }
+    :global(#office) #goodbye .eyebrow { font-size: 11px; min-height: 32px; }
+    :global(#office) #goodbye .links { font-size: 12px; }
+    #story { min-height: 0; }
+  }
+  @media (max-height: 640px) and (orientation: portrait) {
+    :global(#office) #goodbye { padding-block: 14px; }
+    :global(#office) #goodbye #story { font-size: 15px; line-height: 1.4; min-height: 0; }
+    #goodbye .progress, .replies { margin-block: 10px; }
+    :global(#office) .replies button { padding: 8px 10px; }
+    .replies b { font-size: 15px; }
+  }
+  @media (orientation: landscape) and (min-width: 480px) and (max-height: 630px) {
+    :global(#office) #goodbye[open] { --sidebar: 48%; grid-template-rows: auto auto 1fr auto; }
+    #goodbye .street { grid-area: 3 / 1; }
+    #goodbye #passage { grid-area: 1 / 2 / 4; }
+    #goodbye .progress { margin: 4px 38px 10px 0; font-size: 12px; }
+    :global(#office) #goodbye #bye-title { font-size: clamp(22px, 4vw, 29px); }
+    :global(#office) #goodbye #story { font-size: 14px; line-height: 1.38; min-height: 0; }
+    .replies { grid-area: 4 / 2; gap: 6px; margin-top: 8px; }
+    :global(#office) .replies button { padding: 7px 8px; gap: 8px; }
+    .replies b { font-size: 14px; }
+    #goodbye .links { grid-area: 4 / 1; }
+  }
+</style>

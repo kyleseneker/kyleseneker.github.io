@@ -1,0 +1,46 @@
+---
+import Icon from './home/Icon.astro';
+interface Props { inRoom?: boolean }
+const { inRoom } = Astro.props;
+---
+<div class="player">
+  <button data-play aria-label="Play room radio">
+    <Icon name="play" size={17}/><Icon name="pause" size={17}/>
+  </button>
+  <button class="tuner" data-open={inRoom ? 'radio' : undefined} popovertarget={inRoom ? undefined : 'mini-radio'} title="Room radio controls">
+    <span class="meter" aria-hidden="true">{[6,12,18,10,21,15,9,16,12,6,11,17,9,5].map((v,i) => <i style={`height:${v}px;animation-delay:-${i*.24}s`}></i>)}</span>
+    <span id={inRoom ? 'now-playing' : undefined} data-now-playing>Room radio</span>
+    <Icon name="up" size={14}/>
+  </button>
+</div>
+
+<style>
+  .player, .tuner { display: flex; align-items: center; gap: 12px; min-height: 42px; }
+  .player { width: max-content; }
+  .player button { font: inherit; color: inherit; border: none; padding: 0; background: none; cursor: pointer; }
+  .player [data-play] { display: grid; place-items: center; width: 35px; height: 35px; color: var(--paper); background: var(--ink); border-radius: 50%; }
+  .player [data-play]:hover { background: var(--rust); color: var(--paper); }
+  .tuner:hover { color: var(--rust); }
+  .meter { display: flex; align-items: center; gap: 2px; color: var(--rust); }
+  .meter i { width: 2px; background: currentColor; border-radius: 2px; }
+  :global(.audible) .meter i { animation: dance .73s alternate infinite; }
+  @keyframes dance { 0% {transform: scaleY(.25)} 40% {transform: scaleY(1)} 100% {transform: scaleY(.5)} }
+  .player :global([data-icon="pause"]), :global(.playing) .player :global([data-icon="play"]) { display: none; }
+  :global(.playing) .player :global([data-icon="pause"]) { display: block; }
+  @media (max-width: 1000px) {
+    .player, .tuner { gap: 7px; }
+    .meter { display: none; }
+  }
+  @media (max-width: 740px) {
+    [data-now-playing] { max-width: 23vw; text-overflow: ellipsis; overflow: hidden; }
+  }
+  @media (max-width: 520px) and (orientation: landscape) {
+    .tuner :global([data-icon="up"]) { display: none; }
+  }
+  @media (max-width: 479px) and (max-height: 560px) {
+    .player { justify-self: center; gap: 4px; }
+    .tuner { min-width: 24px; justify-content: center; }
+    .tuner :global([data-icon="up"]) { display: block; }
+    [data-now-playing] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>

@@ -1,29 +1,104 @@
 ---
-import type { Post } from '../lib/substack';
+import type { Post } from '../lib/writing';
 
 interface Props {
   posts: Post[];
+  inRoom?: boolean;
 }
 
-const { posts } = Astro.props;
-const format = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'America/Chicago',
-});
+const { posts, inRoom } = Astro.props;
+const format = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'America/Chicago' });
 ---
 
-<ul class="posts">
+<ol class="posts">
   {
-    posts.map((post) => (
+    posts.map((post, i) => (
       <li>
-        <time datetime={post.date.toISOString()}>{format.format(post.date)}</time>
-        <div>
-          <a href={post.url}>{post.title}</a>
-          {post.subtitle && <p>{post.subtitle}</p>}
-        </div>
+        <a href={inRoom && post.body ? `#writing/${post.slug}` : post.href}
+          data-essay={post.body ? post.slug : undefined} data-original={inRoom ? post.original : undefined}>
+          <span class="n" aria-hidden="true">{posts.length - i}</span>
+          <span class="preview">
+            <span class="title">{post.shortTitle}</span>
+            {post.summary && <span class="sub">{post.summary}</span>}
+          </span>
+          <span class="meta">
+            <time datetime={post.date.toISOString()}>{format.format(post.date)} · {post.minutes} min</time>
+            <span class="continue" hidden>Continue →</span>
+          </span>
+        </a>
       </li>
     ))
   }
-</ul>
+</ol>
+
+<style>
+  .posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  li { border-bottom: 1px solid var(--rule); }
+  a {
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    padding: 1rem 0 1.1rem;
+    text-decoration: none;
+    align-items: start;
+  }
+
+  .n {
+    padding-top: .28rem;
+    font: 500 .84rem var(--mono);
+    color: var(--rust);
+  }
+
+  .preview {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .title {
+    font: 620 1.35rem/1.25 var(--display);
+    letter-spacing: -.03em;
+  }
+
+  a:hover .title {
+    color: var(--red);
+  }
+
+  .sub {
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .meta {
+    display: grid;
+    justify-items: end;
+    gap: .4rem;
+    padding-top: 0.35rem;
+    color: var(--ink-3);
+    font: 400 .77rem/1.45 var(--mono);
+    white-space: nowrap;
+  }
+  .continue { font: 600 .9rem/1.45 var(--display); color: var(--pine); }
+
+  @media (max-width: 640px) {
+    a {
+      grid-template-columns: 1.15rem minmax(0, 1fr);
+    }
+
+    .title { font-size: 1.21rem; }
+    .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      grid-column: 2;
+      padding-top: 0.4rem;
+    }
+  }
+</style>

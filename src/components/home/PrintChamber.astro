@@ -1,0 +1,117 @@
+---
+import { rise, vertical } from '../../data/room';
+
+const tilt = 2 * rise / vertical;
+const side = `matrix(1 ${tilt} 0 1 0 0)`;
+const top = `matrix(1 0 -1 ${-tilt} 0 0)`;
+// Position the model near the front of the plate so it's visible through the door.
+const inset = 68;
+const offset = 42;
+const atNozzle = `translate(${offset-inset} ${-inset*tilt})`;
+const plateX = -139 - offset;
+const plateY = 46 - inset;
+---
+<linearGradient id="p1-pei" x2=".26" y2="1">
+  <stop stop-color="#dec294"/><stop offset=".23" stop-color="#b48a54"/>
+  <stop offset=".57" stop-color="#63492e"/><stop offset="1" stop-color="#34261b"/>
+</linearGradient>
+<radialGradient id="p1-interior" cx=".37" cy=".17" r=".85">
+  <stop stop-color="#706052"/><stop offset=".5" stop-color="#34312e"/><stop offset="1" stop-color="#100f0f"/>
+</radialGradient>
+<linearGradient id="p1-lamp" x2="0" y2="1">
+  <stop stop-color="#ffe5b8" stop-opacity=".65"/><stop offset=".28" stop-color="#ffe3aa" stop-opacity=".16"/>
+  <stop offset="1" stop-color="#ffdc9c" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="p1-chamber"><rect x="34" y="75" width="321" height="333" rx="3"/></clipPath>
+<clipPath id="p1-printed"><rect id="p1-layers" x="-95" y="-120" width="175" height="120"/></clipPath>
+<g id="p1-bed" transform="translate(194 335)" stroke-linejoin="round">
+  <g style="display:var(--straight,inline)">
+    <path d="M-139 4L-105-20H105L139 4Z" fill="url(#p1-pei)" stroke="#e9caa0" stroke-width="2"/>
+    <use href="#p1-plate-edge" x="-139" y="4"/>
+  </g>
+  <g style="display:var(--angled,none)">
+    <g transform={`${top} translate(${plateX} ${plateY})`}>
+      <rect width="278" height="278" rx="5" fill="url(#p1-pei)" stroke="#c19659" stroke-width="3"/>
+      <path d="M7 7H271V271" fill="none" stroke="#ffe0b6" stroke-width="2"/>
+      <path d="M123 1H155V15H123Z" fill="#29231e"/>
+      <ellipse cx={-plateX} cy={12-plateY} rx="83" ry="31" fill="url(#rack-cast)" opacity="var(--on-plate,1)"/>
+    </g>
+    <use href="#p1-plate-edge" x={plateX-plateY} y={-plateY*tilt}/>
+  </g>
+  <g opacity="var(--on-plate,1)">
+    <ellipse rx="65" ry="5" fill="url(#rack-cast)"/>
+    <g clip-path="url(#p1-printed)">
+      <use id="p1-job" href="#p1-cat" style="color:#ffb12e"/>
+    </g>
+  </g>
+</g>
+<g id="p1-plate-edge">
+  <path d="M7 20H271L257 33H20Z" fill="#0a0909"/>
+  <rect width="278" height="21" rx="3" fill="url(#p1-silver)" stroke="#161513" stroke-width="2"/>
+  <path d="M1 1H277" stroke="#f4d6a0" stroke-width="3"/>
+  <path d="M14 16L20 5L26 16Z" fill="#d8ad53" stroke="#4a3318" stroke-width="1.4"/>
+  <path d="M31 8H60M31 13H50M71 8H86M71 13H86" stroke="#473c31" stroke-width="2.5"/>
+  <text x="91" y="14" font-family="monospace" font-weight="bold" font-size="9" fill="#393531">256 × 256 × 256 mm</text>
+</g>
+<g id="p1-lead-screw">
+  <rect x="-16" width="26" height="330" fill="#100f0e"/>
+  <rect x="-4.5" width="9" height="330" fill="url(#p1-silver)"/>
+  <path d="M0 0V330" stroke="#312b27" stroke-width="10" stroke-dasharray="2 2.8"/>
+  <path d="M-13 0V330" stroke="#7d766b" stroke-width="4"/>
+  <path d="M-14 0V330" stroke="#c3b6a1" stroke-width="1"/>
+</g>
+<g id="p1-gantry">
+  <rect width="328" height="12" rx="4" fill="url(#p1-metal)"/>
+  <rect y="19" width="328" height="11" rx="4" fill="url(#p1-metal)"/>
+  <path d="M0 15H328" stroke="#0c0c0d" stroke-width="6"/>
+  <path d="M0 15H328" stroke="#554a39" stroke-width="6" stroke-dasharray="1.5 2.5"/>
+</g>
+<g id="p1-head" transform="translate(274)">
+  <g style="display:var(--angled,none)">
+    <path d="M-20 140L-64 122V60L-32 73Z" fill="#242426" stroke="#100f0f" stroke-width="2"/>
+    <path d="M-63 82L-35 94M-63 88L-35 100M-63 94L-35 106" stroke="#918875" stroke-width="2"/>
+  </g>
+  <path d="M-31 76H31V136L20 148H-20L-31 136Z" fill="url(#p1-graphite)" stroke="#161516" stroke-width="3"/>
+  <rect x="-30" y="82" width="60" height="48" rx="3" fill="url(#p1-silver)" stroke="#6e6155" stroke-width="2"/>
+  <circle cy="106" r="19" fill="#252323" stroke="#5d5955" stroke-width="3"/>
+  <circle cy="106" r="15" stroke="#09090a" stroke-width="5" stroke-dasharray="2 1" fill="#18191a"/>
+  <path d="M-6 143H6V152L0 158L-6 152Z" fill="#d5ad6a" stroke="#281c11"/>
+</g>
+<g id="p1-straight" clip-path="url(#p1-chamber)">
+  <rect x="34" y="75" width="321" height="333" fill="url(#p1-interior)"/>
+  <path d="M34 75L91 115V354L34 408ZM355 75L299 115V354L355 408Z" fill="#121213" opacity=".54"/>
+  <path d="M91 354H299L355 408H34Z" fill="#141210"/>
+  <path d="M247 117V206L273 236V268" fill="none" stroke="#191717" stroke-width="23"/>
+  <path d="M265 117V204L292 235V268" fill="none" stroke="#665c4e" stroke-width="2"/>
+  <use href="#p1-lead-screw" x="58" y="77"/>
+  <use href="#p1-lead-screw" x="340" y="77"/>
+  <use href="#p1-bed"/>
+  <rect x="34" y="76" width="321" height="115" fill="url(#p1-lamp)"/>
+  <path d="M34 79H355" stroke="#ffecc4" stroke-width="7"/>
+  <use href="#p1-gantry" x="30" y="94"/>
+  <use href="#p1-head"/>
+</g>
+<g id="p1-angled" clip-path="url(#p1-chamber)" style="--angled:inline;--straight:none">
+  <rect x="34" y="75" width="321" height="333" fill="#110f0f"/>
+  <g transform={`translate(355) ${side}`}>
+    <rect x="-326" y="65" width="326" height="355" fill="url(#p1-interior)"/>
+    <path d="M-287 95V395H-78V95ZM-273 389H-96" stroke="#968070" stroke-opacity=".3" stroke-width="3" fill="none"/>
+    <g transform="translate(-210 247)" opacity=".65">
+      <rect x="-55" y="-55" width="110" height="110" rx="9" fill="#151414" stroke="#393531" stroke-width="3"/>
+      <circle r="49" fill="#09090a" stroke="#51483d" stroke-width="3"/>
+      {[17,26,35,44].map(r => <circle r={r} fill="none" stroke="#38332f" stroke-width="3"/>)}
+      <path d="M-34-34L34 34M-34 34L34-34" stroke="#302d2a" stroke-width="5"/>
+    </g>
+  </g>
+  <path d={`M355 408H32v${-323*tilt}Z`} fill="#0a0908"/>
+  <g transform={atNozzle}>
+    <use href="#p1-bed"/>
+    <use href="#p1-gantry" x="60" y="115"/>
+  </g>
+  <use href="#p1-lead-screw" x="320" y="75"/>
+  <path d="M349 86L282 58V85L349 113Z" fill="#181616"/>
+  <rect x="34" y="75" width="321" height="131" fill="url(#p1-lamp)"/>
+  <path d="M36 79H351" stroke="#ffedca" stroke-width="7"/>
+  <use href="#p1-head" transform={atNozzle}/>
+  <path d="M36 80V406M349 84V408" stroke="#0c0b0b" stroke-width="15"/>
+</g>

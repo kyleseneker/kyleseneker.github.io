@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import DeskCat from '../components/DeskCat.astro';
+import { profile } from '../data/profile';
+import { skyline, width, height } from '../data/skyline';
+import { familyLoop } from '../scripts/share';
+import { essayLink } from '../lib/writing';
+import { build } from '../lib/build';
+---
+
+<Base title="About" description="I’m Kyle Seneker, a software engineering manager at NVIDIA in Kansas City. I write about running infrastructure teams and tinker with a Kubernetes cluster at home.">
+  <article class="wrap page">
+    <DeskCat desk="about" />
+    <h1 class="page-title">I’m <em>{profile.name}</em></h1>
+    <p class="lede">
+      I’m a software engineering manager in Kansas City. If you ever catch yourself
+      saying “I’m probably boring you” halfway through explaining how you fixed
+      something, please keep going. You’re usually just getting to the part I’m
+      interested in.
+    </p>
+
+    <a class="view" href="/#window">
+      <img src={skyline.dusk} width={width} height={height} alt="Kansas City at dusk, looking north over Union Station" />
+      <img src={skyline.night} width={width} height={height} alt="" />
+      <span>Take the window seat →</span>
+    </a>
+
+    <section>
+      <h2>One bad core</h2>
+      <div>
+        <p>
+          I spent a Saturday tracking down a series of Perl syntax errors on the
+          server in my closet. The files were fine. The errors went away when I
+          took one CPU core out of service.
+        </p>
+        <p>
+          My favorite part of debugging is when “it happened again” becomes
+          “here, watch this.” In this case I could crash the machine in under a
+          minute. I wrote up <a href={essayLink('cpu-6')}>how I tracked it down</a> and
+          left <a href="/#log">a letter for the core</a> on my desktop.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>My day job</h2>
+      <div>
+        <p>
+          My first job out of KU was writing Ruby at Cerner. If you needed a server
+          back then, you’d file a ticket and wait a few days. By the time I left,
+          you could make an API call and have one in minutes. I got to build the
+          team behind Cerner’s internal cloud.
+        </p>
+        <p>
+          It’s funny how fast you go from “I can get a server in five minutes?”
+          to “Why does it take five minutes to get a server?”
+        </p>
+        <p>
+          I think about that when I’m <a href={essayLink('your-best-engineers-dont-ship-features')}>writing a promotion case</a>.
+          The person reading it may never have had to file that ticket. It’s my job
+          to make sure they know who got us from days to minutes and what it took.
+        </p>
+        <p>
+          After Cerner I built the Infrastructure Services team at HashiCorp.
+          I’m now at NVIDIA, where my team builds, tests and ships the Kubernetes
+          runtime for GPU clusters.
+        </p>
+        <p>
+          I <a href="/writing/">write about managing infrastructure teams</a> and the habits
+          I’ve had to unlearn. I grew up in the Midwest, and it took me a while to
+          figure out whose feelings I was protecting when I <a href={essayLink('the-kindness-paradox')}>put off a difficult conversation</a>.
+        </p>
+        <p>Here’s my <a href="/resume/">résumé</a>. You can reach me on <a href={profile.links.linkedin}>LinkedIn</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>On my desk <time datetime="2026-12">December 2026</time></h2>
+      <div>
+        <p>
+          I wanted a personal website where you could put a record on and hang out
+          for a while. I used the office my wife and I share as a starting point.
+          I took a few liberties with the <a href="/#rules/02000">home automation</a> and
+          got oddly particular about <a href="/projects/#this-site">the carpet</a>.
+        </p>
+        <p>
+          The <a href="/#lab">homelab</a> is my playground. Lately I’ve been seeing
+          how much of it I can rebuild from Git before I have to open a browser and
+          click on something. There’s a Bambu P1S in there, too.
+          I made <a href="/#printer">a few models</a> you can print at home.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>After work</h2>
+      <div>
+        <p>
+          I went to the University of Kansas for computer science. I’ll watch KU play
+          just about anybody in just about anything. I ran out of wall space trying
+          to fit all the Kansas City teams in here, so <a href="/#gameday">they take turns</a>.
+        </p>
+        <p>
+          I used to race cross country and run track. I still catch
+          myself <a href="/#notes/trail">sizing up the first turn</a> when I’m out
+          hiking. These days I’m more interested in whether there’s a decent place
+          to fish along the way. I’m an Eagle Scout, and now one of my sons is a Cub Scout.
+        </p>
+        <p>
+          I keep flipping back to the map in <a href="/#shelf/road">The Lord of the Rings</a> to
+          see how far they’ve walked. I’d love a version of <a href="/#shelf/orbit">The Expanse</a> with
+          a little map in the corner of the screen.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Five of us</h2>
+      <div>
+        <p>
+          I say “Hey, come look at this” often enough that I’m glad my wife and I
+          share an office. All she has to do is turn her chair.
+        </p>
+        <p>
+          With three kids, I get to hear “Dad, come look” in three different voices.
+          I especially love when one of them gets halfway through explaining what
+          they’ve made and has to start over because there’s something else I need
+          to see first.
+        </p>
+        <p>
+          I love the life we’ve built here. The two dogs and both cats made it into
+          the drawing. For the five of us, I put <a href={`/#records/${familyLoop}`}>one note
+          apiece in the radio</a>.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>The back comes off the radio, by the way.</p>
+      <div>
+        <a class="btn primary" href="/#bench">Take the radio apart</a>
+        <a class="btn" href="/#goodbye">Welp, I should go…</a>
+      </div>
+      <details id="privacy">
+        <summary>Privacy on this site</summary>
+        <p>
+          Your postcards, saved music and drawings stay in your browser. If you
+          share a song, the notes travel in the link. I can’t read what you type
+          in the terminal or search box.
+        </p>
+        <p>
+          <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> hosts
+          this site. The office asks <a href="https://open-meteo.com/en/terms">Open-Meteo</a> for
+          the weather in Kansas City. Both services receive your IP address.
+        </p>
+        {build.counter && (
+          <p>
+            I use <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> to
+            estimate visits and see which sites send people here. I count page views and
+            whether you visit the lab, start a song, open an essay in the notebook
+            or click the résumé PDF. GoatCounter uses your IP address and browser
+            information temporarily to recognize repeat visits. It sets no tracking cookies.
+            I skip these counts if you enable Global Privacy Control or Do Not Track.
+          </p>
+        )}
+      </details>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .view {
+    clear: both;
+    display: block;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-block: 2.4rem .6rem;
+    background: var(--paper);
+  }
+  .view img { display: block; width: 100%; height: clamp(10rem, 26vw, 17rem); object-fit: cover; object-position: 50% 41%; }
+  .view img + img { position: absolute; inset: 0; opacity: 0; transition: opacity .65s; }
+  .view:is(:hover,:focus-visible) img + img { opacity: 1; }
+  .view span {
+    position: absolute;
+    bottom: .9rem;
+    right: .9rem;
+    background: #111213e8;
+    color: var(--ink);
+    padding: .5rem .8rem;
+    border-radius: 8px;
+    font: 550 .92rem var(--display);
+  }
+  .view:is(:hover,:focus-visible) span { color: var(--rust); }
+  section {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: clamp(1.4rem, 4vw, 3rem);
+    padding-block: clamp(1.65rem, 4vw, 2.5rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  h2 { font: 650 1.65rem/1.12 var(--display); letter-spacing: -.04em; margin: 0; }
+  time { display: block; color: var(--rust); font: 500 .83rem/1.4 var(--mono); letter-spacing: 0; margin-top: .55rem; }
+  section p, footer p { margin: 0; font-size: clamp(1.05rem, 1.5vw, 1.14rem); line-height: 1.68; color: var(--ink-2); }
+  section p + p { margin-top: 1em; }
+  footer { margin-top: 2rem; }
+  footer p { max-width: 39rem; }
+  footer div { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.3rem; }
+  details { margin-top: 2rem; color: var(--ink-3); }
+  summary { width: fit-content; cursor: pointer; }
+  details p { margin-top: 1rem; font-size: 1rem; }
+  @media (max-width: 720px) {
+    section { grid-template-columns: 1fr; gap: .9rem; }
+    .page-title { font-size: min(8.8vw, 2.75rem); margin-bottom: .9rem; }
+    .view { margin-block: 1.5rem .4rem; }
+    .view span { font-size: .8rem; bottom: .5rem; right: .5rem; }
+    footer .btn { padding-inline: .7rem; font-size: .875rem; }
+  }
+</style>

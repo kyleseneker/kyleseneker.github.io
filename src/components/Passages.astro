@@ -1,0 +1,88 @@
+---
+import type { Post } from '../lib/writing';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+const lines = [
+  'I have watched engineers freeze up, burn hours on “just-in-case” slides, and bury the lede to survive a meeting.',
+  'I’d been giving the other thirteen cores enough work to keep the one I cared about out of trouble.',
+  'It means saying “Ope, sorry!” when someone else steps on your foot.',
+  'You cannot ask engineers to standardize infrastructure or refactor shared libraries “in their spare time.”',
+  'They assume they are the only ones who think the deadline is impossible.',
+  '“What is the most important thing for me to learn first?”',
+];
+const passages = lines.flatMap(line => {
+  const post = posts.find(p => p.body.replace(/<[^>]*>/g, '').includes(line));
+  return post ? [{ post, line }] : [];
+});
+---
+
+{passages.length > 0 && (
+  <aside aria-label="Selected passages" class="clippings">
+    <div aria-live="polite" aria-atomic="true">
+      {passages.map(({ post, line }, i) => (
+        <figure hidden={i > 0}>
+          <blockquote cite={post.original ?? post.href}>{line}</blockquote>
+          <figcaption><a href={post.href}>{post.shortTitle} →</a></figcaption>
+        </figure>
+      ))}
+    </div>
+    <button hidden class="next-line">Another line <span aria-hidden="true">↻</span></button>
+  </aside>
+)}
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const clips = [...document.querySelectorAll<HTMLElement>('.clippings figure')];
+    const next = document.querySelector<HTMLButtonElement>('.next-line');
+    if (!next || clips.length < 2) return;
+    let page = 0;
+    next.hidden = false;
+    next.onclick = () => {
+      clips[page].hidden = true;
+      page = (page + 1) % clips.length;
+      clips[page].hidden = false;
+    };
+  });
+</script>
+
+<style>
+  .clippings {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.55rem 1.5rem 1.55rem 4.4rem;
+    margin: 2rem 0;
+    background: linear-gradient(115deg,#ffbd540b,transparent 60%), var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+  }
+  .clippings::before, .clippings::after {
+    content: '';
+    position: absolute;
+    top: 1.9rem;
+    left: 1.5rem;
+    width: 12px;
+    height: 18px;
+    background: var(--rust);
+    clip-path: polygon(0 33%,25% 33%,25% 16%,50% 16%,50% 0,100% 0,100% 16%,75% 16%,75% 33%,50% 33%,50% 50%,100% 50%,100% 100%,0 100%);
+  }
+  .clippings::after { left: calc(1.5rem + 16px); }
+  figure, blockquote { margin: 0; }
+  blockquote { font: 570 clamp(1.2rem, 2.4vw, 1.55rem)/1.3 var(--display); letter-spacing: -.035em; text-wrap: pretty; }
+  figcaption { font: 500 .9rem/1.45 var(--display); margin-top: .7rem; color: var(--ink-2); }
+  a { color: var(--pine); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { flex-shrink: 0; border: 1px solid var(--rule); border-radius: 9px; cursor: pointer; color: var(--ink); font: 550 .92rem var(--display); padding: .62rem .8rem; background: transparent; }
+  button span { margin-left: .3em; color: var(--rust); }
+  button:hover { background: var(--tray); }
+  @media (max-width: 640px) {
+    .clippings { display: block; padding: 1.15rem 1.1rem; margin-block: 1.6rem; }
+    .clippings::before, .clippings::after { top: 1.35rem; left: 1.1rem; width: 9px; height: 14px; }
+    .clippings::after { left: calc(1.1rem + 12px); }
+    blockquote { text-indent: 1.95rem; }
+    button { margin-top: 1rem; }
+  }
+</style>

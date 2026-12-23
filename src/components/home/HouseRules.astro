@@ -1,0 +1,100 @@
+---
+import Icon from './Icon.astro';
+import { triggers, effects } from '../../scripts/house-rules';
+import '../../styles/house-rules.css';
+---
+<dialog id="rules" aria-labelledby="rules-title" aria-describedby="rules-help">
+  <p class="eyebrow" id="rules-mode">Office automation</p>
+  <h2 id="rules-title">House rules</h2>
+  <p id="rules-help">Pick a trigger on the left, then an effect on the right. You can also drag a cable between them. Pick the same pair again to disconnect it.</p>
+  <div class="patchboard">
+    <div class="jacks" role="group" aria-label="Triggers">
+      {triggers.map(({ label, color, objects }, i) => (
+        <button data-trigger={objects[0]} style={`--cable:${color}`} aria-pressed="false">
+          <svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
+            {i === 0 && <>
+              <path fill="#817261" d="M2 2h3v2h2v2h6V4h2V2h3v13h-2v2H4v-2H2z"/>
+              <path fill="#28282b" d="M3 4h2v2h2v1h6V6h2V4h2v10h-2v2H5v-2H3z"/>
+              <path fill="#ffce57" d="M5 9h3v3H5zm7 0h3v3h-3z"/>
+              <path fill="#f18664" d="M9 12h2v2H9z"/>
+              <path fill="#d2c0a1" d="M0 12h4v1H0zm16 0h4v1h-4z"/>
+            </>}
+            {i === 1 && <>
+              <path fill="#aa5526" d="M0 5h2V3h16v2h2v8H0z"/>
+              <path fill="#f3a84d" d="M5 2h10v3h1v10h-2v2H6v-2H4V5h1z"/>
+              <path fill="#ffe1a3" d="M9 3h2v8h3v5H6v-5h3z"/>
+              <path fill="#251f1a" d="M6 8h2v3H6zm6 0h2v3h-2zm-4 4h4v2H8z"/>
+              <path fill="#f27663" d="M9 15h2v4H9z"/>
+            </>}
+            {i === 2 && <>
+              <path fill="#80a955" d="M2 4h4v2h2v4h2V4h2V2h4v4h-2v2h-2v3h2V9h4v3h-8V9H4V8H2z"/>
+              <path fill="#b7d665" d="M2 4h4v2H2zm10-2h4v2h-4zm-3 5H7V5h2z"/>
+              <path fill="#cb6437" d="M4 12h12v2h-1v5H5v-5H4z"/>
+              <path fill="#fea460" d="M4 12h12v2H4zm2 3h2v3H6z"/>
+            </>}
+            {i === 3 && <>
+              <path fill="#8d9818" d="M6 2h8v2h2v2h2v8h-2v2h-2v2H6v-2H4v-2H2V6h2V4h2z"/>
+              <path fill="#dce340" d="M6 2h7v2h2v3h1v5h-2v2h-2v2H6v-1H4v-2H2V6h2V4h2z"/>
+              <path fill="#ffffda" d="M3 6h4V4h4V2h2v2h-2v2H7v2H3zm4 10h2v-4h2v-2h2V8h5v2h-5v2h-2v2H9v3H7z"/>
+            </>}
+            {i === 4 && <>
+              <path fill="#c58648" d="M8 9h4v8h3v2H5v-2h3z"/>
+              <path fill="#ffb441" d="M7 1h6v2h2v2h2v6h-2v2H5v-2H3V5h2V3h2z"/>
+              <path fill="#fff0a9" d="M7 2h6v2h2v6h-2v2H7v-2H5V4h2z"/>
+              <path fill="#fffbe9" d="M6 5h2V3h3v2H8v3H6z"/>
+            </>}
+          </svg>
+          <span>{label}</span><i aria-hidden="true"></i>
+        </button>
+      ))}
+    </div>
+    <svg class="patchcords" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true">
+      {triggers.map(({ color }) => (
+        <g style={`color:${color}`}>
+          <path stroke="#080707" stroke-width="9"/>
+          <path stroke="currentColor" stroke-width="6"/>
+          <path stroke="#fff9d8" stroke-width="1.5" opacity=".55" transform="translate(0 -2)"/>
+        </g>
+      ))}
+    </svg>
+    <div class="jacks outputs" role="group" aria-label="Effects for selected trigger">
+      {effects.map(({ label, key }, i) => (
+        <button data-effect={key} aria-pressed="false">
+          <i aria-hidden="true"></i><span>{label}</span>
+          <svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
+            {i === 0 && <>
+              <path fill="#8a8075" d="M4 1h12v18H4z"/><path fill="#141619" d="M5 2h10v16H5z"/>
+              <path fill="#ff745c" d="M7 3h6v4H7z"/><path fill="#c4da59" d="M7 8h6v4H7z"/><path fill="#8fc6fb" d="M7 13h6v4H7z"/>
+              <path fill="#44332c" d="M9 4h2v2H9zm0 5h2v2H9zm0 5h2v2H9z"/>
+            </>}
+            {i === 1 && <>
+              <path fill="#ffb150" d="M6 4h5V3h6V2h1v13h-1v1h-4v-1h-1v-3h2v-1h2V7h-5v1H8v9H6v1H2v-1H1v-3h2v-1h3z"/>
+              <path fill="#ffe9ac" d="M6 4h5V3h6v1h-6v1H6zM2 14h4v1H2zm11-2h3v1h-3z"/>
+            </>}
+            {i === 2 && <>
+              <path fill="#ffe7a2" d="M8 2h4v2H9v2H7v5h2v2h3v1h4v-2h2v3h-2v2h-3v1H7v-2H4v-2H2V7h2V4h4z"/>
+              <path fill="#ffaf42" d="M15 3h1v2h2v1h-2v2h-1V6h-2V5h2zm-4 5h1v1h1v1h-1v1h-1v-1h-1V9h1z"/>
+            </>}
+            {i === 3 && <>
+              <path fill="#f75e4c" d="M1 5h2V3h5v2h4V3h5v2h2v6h-2v2h-2v2h-2v2h-2v2H9v-2H7v-2H5v-2H3v-2H1z"/>
+              <path fill="#ffafa1" d="M3 6h2V5h2v2H5v2H3z"/>
+            </>}
+            {i === 4 && <>
+              <path fill="#adb9cc" d="M1 7h2V5h3V3h2V2h5v2h2v2h2v1h2v5H1z"/>
+              <path fill="#edf3fd" d="M2 7h2V5h3V3h6v2h2v2h2v2H2z"/>
+              <path fill="#75b9fa" d="M4 13h2v4H4zm5 2h2v4H9zm5-2h2v4h-2z"/>
+            </>}
+          </svg>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div id="rule-status" role="status"></div>
+  <input id="rules-url" readonly hidden aria-label="Link to these rules"/>
+  <div class="choices">
+    <button id="mix-rules">Shuffle</button>
+    <button id="clear-rules">Clear</button>
+    <button id="copy-rules" aria-label="Copy link to these rules" title="Copy link to these rules"><Icon name="link" size={18}/></button>
+    <button class="primary" id="apply-rules">Save &amp; try</button>
+  </div>
+</dialog>

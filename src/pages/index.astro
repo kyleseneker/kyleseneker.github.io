@@ -1,43 +1,66 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostList from '../components/PostList.astro';
+import Scene from '../components/home/Scene.astro';
+import Homelab from '../components/home/Homelab.astro';
+import Panels from '../components/home/Panels.astro';
+import Icon from '../components/home/Icon.astro';
+import { skyline } from '../data/skyline';
 import { profile } from '../data/profile';
-import { projects } from '../data/projects';
-import { getPosts } from '../lib/substack';
+import { posts } from '../lib/writing';
+import RoomBar from '../components/RoomBar.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/office.css';
 
-const posts = (await getPosts()).slice(0, 5);
+const latest = posts.find(post => post.body);
 ---
+<Base office>
+  <div id="office" class="no-hints" transition:persist="office" data-room="studio" data-light="day" data-power="online" data-weather="clear" style={`--night-skyline:url(${skyline.night})`}>
+    <button id="skip-room">Skip to radio and room controls</button>
+    <SiteHeader />
 
-<Base>
-  <h1 class="visually-hidden">{profile.name}</h1>
-  <section class="intro">
-    <p class="lede">
-      I lead the Compute team for NVIDIA DGX Cloud. We build the automation that turns racks of bare metal into AI
-      infrastructure.
-    </p>
-    <p>
-      I work mostly in Go, Ruby and Python. I write about the messy parts of engineering and leadership, and I build
-      open source tools for Kubernetes and self-hosting on the side.
-    </p>
-  </section>
+    <div class="visit">
+      <div class="hello">
+        <div class="studio-only">
+          <h1><span class="hello-prefix">Hey, I’m </span><em>Kyle<span class="surname"> Seneker</span><span>.</span></em></h1>
+          <p>I’m a <a href="#work">{profile.title.toLowerCase()}</a> working on Kubernetes for GPU clusters. My own cluster fits <a href="#lab">in a closet</a>.</p>
+          {latest && (
+            <a class="note latest" href={`#writing/${latest.slug}`} title={latest.title}>
+              <Icon name="book" size={18}/><span>Latest · {latest.shortTitle}</span>
+            </a>
+          )}
+        </div>
+        <div class="lab-only">
+          <h1>The <em>lab<span>.</span></em></h1>
+          <p>
+            <span id="lab-intro">I use <a href="#lab">this box</a> to play around with Kubernetes. Mostly it runs my media apps.</span>
+            <span id="outage" hidden>That was the server.<br/><span></span></span>
+          </p>
+          <button class="note" id="invitation">
+            <Icon name="plug" size={19}/><span>Please don’t unplug anything</span>
+          </button>
+        </div>
+        <div class="room-nav" role="group" aria-label="Rooms">
+          <button data-go="studio" aria-pressed="true"><Icon name="monitor" size={18}/>Office</button>
+          <button data-go="homelab" aria-pressed="false"><Icon name="server" size={18}/>Homelab</button>
+        </div>
+      </div>
+      <div class="pan"><Scene /><Homelab /></div>
+    </div>
 
-  <section>
-    <h2>Writing</h2>
-    <PostList posts={posts} />
-    <p class="more"><a href="/writing/">All writing</a></p>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-    <ul class="projects">
-      {
-        projects.map((project) => (
-          <li>
-            <a href={project.url}>{project.name}</a>
-            <span>{project.description}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+    <span id="room-keys">← → Browse objects · Enter to use · Tab to leave</span>
+    <RoomBar inRoom />
+    <Panels />
+    <noscript>
+      <style is:inline>
+        #skip-room, #office .spot, #office .controls, #office .note, #office .room-nav, #office #lighting, #office [data-open] {display:none}
+        #office dialog:target {display:block;position:relative;margin:1rem auto;max-height:none}
+        #office dialog:target .close {display:none}
+      </style>
+      <p>Turn on JavaScript to play in the office. You can still browse the <a href="#lab">homelab</a>, <a href="/projects/">projects</a> and <a href="/writing/">writing</a>.</p>
+    </noscript>
+  </div>
 </Base>
+
+<script>
+  import '../scripts/office';
+</script>

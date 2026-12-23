@@ -1,0 +1,91 @@
+---
+interface Props { repo: string }
+const { repo } = Astro.props;
+const row = Array.from({ length: 8 }, (_, i) => i);
+---
+
+<svg viewBox="0 0 84 48" shape-rendering="crispEdges" aria-hidden="true">
+  <ellipse cx="42" cy="42" rx="27" ry="3" fill="#100f12" opacity=".55" />
+  {repo === 'arrchitect' && (
+    <g>
+      <path fill="none" stroke="#8cabd0" stroke-width="2" d="M17 33v-8h9v-6h16v-5m0 6h17v5h8v8" />
+      <path fill="none" stroke="#f4a444" stroke-width="2" d="M42 17v19"/>
+      <path fill="#ffde8c" class="flow" d="M24 23h4v4h-4zM57 23h4v4h-4zM40 26h4v4h-4z"/>
+      {[17,42,67].map((x,i) => (
+        <g transform={`translate(${x} 34)`}>
+          <path fill="#090e15" d="M-9 -5h18v10H-9z"/>
+          <path fill={['#8cabd0','#f4a444','#8cabd0'][i]} d="M-10-7h20V4h-20z"/>
+          <path fill="#282733" d="M-8-5H8V2H-8z"/>
+          <path fill="#fff0c3" d="M-6-2H0v1h-6zM4-3h2v3H4z"/>
+        </g>
+      ))}
+      <path fill="#ea7142" d="M31 5h22v12H31z"/>
+      <path fill="#ffbc58" d="M31 4h22v10H31z"/>
+      <path fill="#191919" d="M34 6h16v6H34z"/>
+      <path fill="#fff9cd" d="M36 7h3v4h-3zM42 8h6v2h-6z"/>
+    </g>
+  )}
+  {repo === 'tinybpf' && (
+    <g>
+      {row.map(i => (
+        <path transform={`translate(0 ${9+i*4})`} fill="#bb9875" d="M20 0h8v2h-8zm36 0h8v2h-8z"/>
+      ))}
+      {row.map(i => (
+        <path transform={`translate(${27+i*4} 0)`} fill="#ffce88" d="M0 3h2v8H0zm0 34h2v8H0z"/>
+      ))}
+      <path fill="#627489" d="M25 7h34v34H25z"/>
+      <path fill="#344357" d="M26 9h32v31H26z"/>
+      <path fill="#10171e" d="M29 12h26v24H29z"/>
+      <path fill="#f68446" d="M34 16h16v16H34z"/>
+      <path fill="#ffce75" d="M34 16h14v14H34z"/>
+      <path fill="#ffebae" d="M34 16h8v8h-8zM43 25h5v5h-5z"/>
+      <path fill="#fff0b4" class="flow" d="M27 9h2v2h-2zM52 32h1v2h-1z"/>
+    </g>
+  )}
+  {repo === 'homelab' && (
+    <g>
+      <path fill="#3d454e" d="M24 4h36v38H24z"/>
+      <path fill="#111519" d="M26 6h32v34H26z"/>
+      <path fill="#938e85" d="M27 7h30v4H27zm0 14h30v6H27zm0 10h30v7H27z"/>
+      <path fill="#656c76" d="M28 18h28v2H28zm0 10h28v2H28z"/>
+      <path fill="#dcd7c5" d="M30 14h12v4H30z"/>
+      <path fill="#22282f" d="M32 15h6v1h-6zM28 32h20v5H28z"/>
+      {row.map(i => <path transform={`translate(${29+i*3} 0)`} fill="#272933" d="M0 8h2v2H0zM0 22h2v4H0z"/>)}
+      <path fill="#ffbe60" d="M49 33h6v2h-6zM54 22h2v2h-2zM40 15h1v1h-1z"/>
+      <path fill="#b5dc6f" class="flow" d="M29 9h2v1h-2zM32 9h2v1h-2zM44 9h2v1h-2zM41 25h2v1h-2zM35 25h2v1h-2z"/>
+      <path fill="none" stroke="#f2954a" d="M39 9v3h7v4h-5M51 9v5h3V9"/>
+    </g>
+  )}
+  {repo === 'sunroof' && (
+    <g>
+      <path fill="#cf6c34" d="M20 9h10v5H20z"/>
+      <path fill="#dcb990" d="M35 6h16v9H35z"/>
+      <path fill="#fcdfb1" d="M36 6h14v6H36zM18 12h48v28H18z"/>
+      <path fill="#805145" d="M18 19h48v18H18z"/>
+      <path fill="#d88247" d="M19 20h46v15H19z"/>
+      <path fill="#422e31" d="M34 14h16v3h4v4h2v10h-3v4h-4v3H35v-3h-4v-4h-3V21h2v-4h4zM54 14h8v4h-8z"/>
+      <circle cx="42" cy="26" r="10" fill="#b8b4a0"/>
+      <circle cx="42" cy="26" r="8" fill="#2a3c53"/>
+      <circle cx="42" cy="26" r="5" fill="#131a2b"/>
+      <path fill="#9ebbd8" d="M37 21h5v4h-5zm8 8h2v2h-2z"/>
+      <path fill="#ffedce" class="flow" d="M38 21h3v2h-3zM22 14h4v3h-4z"/>
+    </g>
+  )}
+  {repo === 'goedit' && (
+    <g>
+      <path fill="#b69473" d="M21 5h42v32H21zM18 38h48v5H18z"/>
+      <path fill="#ffda9a" d="M21 4h40v31H21z"/>
+      <path fill="#625045" d="M24 7h34v22H24zM49 31h7v2h-7zM22 39h39v2H22z"/>
+      <path fill="#141a1b" d="M26 9h30v18H26z"/>
+      <path fill="#ffe190" d="M29 12h7v2h-7zM38 12h9v2h-9zM32 16h6v2h-6zM29 20h4v2h-4z"/>
+      <path fill="#9cbfe6" d="M40 16h11v2H40z"/>
+      <path class="flow" fill="#ff8657" d="M36 20h3v4h-3zM26 31h2v2h-2z"/>
+    </g>
+  )}
+</svg>
+
+<style>
+  svg { width: 100%; max-height: 9rem; }
+  :global(summary:hover) .flow { animation: blink .85s steps(2,end) infinite; }
+  @keyframes blink { 50% { opacity: .18; } }
+</style>

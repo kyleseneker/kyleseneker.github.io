@@ -1,0 +1,112 @@
+---
+import { cartTop, horizontal, rise, vertical } from '../../data/room';
+import { models, outline, p1s, pitch, thickness } from '../../data/prints';
+import FilamentRack from './FilamentRack.astro';
+import P1S from './P1S.astro';
+
+const [x,y] = cartTop;
+const front = `matrix(${horizontal} ${-rise} 0 ${vertical} ${x} ${y})`;
+const setback = 65;
+const printerX = (500 - p1s.width) / 2 - setback;
+const printerY = -p1s.height - 2 * setback * rise / vertical;
+const side = `matrix(1 ${2 * rise / vertical} 0 1 0 0)`;
+const top = `matrix(1 0 -1 ${-2 * rise / vertical} 0 0)`;
+// Extend the exposed edges of the print back along the room's depth axis.
+const depth = thickness / pitch;
+const lift = (2 * depth * rise / vertical).toFixed(3);
+const prints = models.map(({id, rows}) => {
+  const sides = [], tops = [], recesses = [];
+  for (const [y, row] of rows.entries()) {
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] !== '#') continue;
+      if (row[x-1] !== '#') {
+        const wall = row.indexOf('#') < x ? recesses : sides;
+        wall.push(`M${x} ${y}v1l-${depth}-${lift}v-1Z`);
+      }
+      if (rows[y-1]?.[x] !== '#') {
+        const ledge = rows.slice(0,y).some(above => above[x] === '#') ? recesses : tops;
+        ledge.push(`M${x} ${y}h1l-${depth}-${lift}h-1Z`);
+      }
+    }
+  }
+  return { id, rows, face: outline(rows), sides: sides.join(''), tops: tops.join(''), recesses: recesses.join('') };
+});
+---
+<defs>
+  <clipPath id="behind-toolbox">
+    <path d="M0 0H1536V1024H398V750Q398 747 394 746L336.5 730Q336 724 327 721L297 712.5Q291 711 287 716.5L275 714.3L228 729Q221 731 221 735L220 748V1024H0Z"/>
+  </clipPath>
+  <linearGradient id="p1-case" x2=".8" y2="1">
+    <stop stop-color="#696560"/><stop offset=".21" stop-color="#474644"/>
+    <stop offset="1" stop-color="#252627"/>
+  </linearGradient>
+  <linearGradient id="p1-side" x2=".5" y2="1">
+    <stop stop-color="#51483f"/><stop offset=".13" stop-color="#393530"/><stop offset="1" stop-color="#201e1e"/>
+  </linearGradient>
+  <linearGradient id="p1-metal" x2="0" y2="1">
+    <stop stop-color="#f1d9b3"/><stop offset=".36" stop-color="#8b837b"/><stop offset=".72" stop-color="#4c4540"/><stop offset="1" stop-color="#252326"/>
+  </linearGradient>
+  <linearGradient id="p1-fiber" x2="0" y2="1">
+    <stop stop-color="#291814" stop-opacity=".4"/><stop offset=".26" stop-color="#fff6c2" stop-opacity=".28"/>
+    <stop offset=".5" stop-color="#181315" stop-opacity="0"/><stop offset="1" stop-color="#170f0b" stop-opacity=".72"/>
+  </linearGradient>
+  <pattern id="p1-lines" width="1" height=".4" patternUnits="userSpaceOnUse">
+    <path d="M0 .1H1" stroke="#180f07" stroke-opacity=".18" stroke-width=".12"/>
+  </pattern>
+  <g id="p1-caster">
+    <rect x="-17" width="34" height="55" fill="url(#p1-metal)"/>
+    <circle cy="67" r="33" fill="#171414" stroke="#3e3430" stroke-width="3"/>
+    <circle cy="67" r="12" fill="#756354"/>
+  </g>
+  {prints.map(({id,rows,face,sides,tops,recesses}) => (
+    <g id={`p1-${id}`} transform={`translate(${-rows[0].length*pitch/2} ${-rows.length*pitch}) scale(${pitch})`}>
+      <g style="display:var(--angled,none)" fill="currentColor">
+        <path d={sides} style="filter:brightness(.55)"/>
+        <path d={tops} style="filter:brightness(1.18)"/>
+        <path d={recesses} style="filter:brightness(.24)"/>
+      </g>
+      <path d={face} fill="currentColor"/>
+      <path d={face} fill="url(#p1-lines)"/>
+    </g>
+  ))}
+</defs>
+<g class="hardware" clip-path="url(#behind-toolbox)">
+  <g fill="url(#rack-cast)" transform={`translate(${x} ${y})`}>
+    <ellipse cx="2" cy="178" rx="155" ry="50"/>
+    <ellipse cx="9" cy="196" rx="33" ry="9"/>
+    <ellipse cx="98" cy="171" rx="31" ry="9"/>
+    <ellipse cx="-92" cy="173" rx="28" ry="9"/>
+    <ellipse cx="-62" cy="-60" rx="111" ry="181"/>
+  </g>
+  <!-- A 500 × 470 mm steel stand with a front-loading spool rack. -->
+  <g transform={front}>
+    <g transform={side}>
+      <path d="M-445 25H0V557H-445Z" fill="url(#p1-side)" stroke="#211b17" stroke-width="7"/>
+      <path d="M-427 44H-25V541H-427Z" fill="none" stroke="#625347" stroke-width="3"/>
+      {Array.from({ length: 6 }, (_, i) => (
+        <path d={`M-335 ${65 + i*21}h221`} stroke-width="9" stroke="#161515" stroke-linecap="round"/>
+      ))}
+      <use href="#p1-caster" x="-411" y="560" opacity=".8"/>
+      <rect x="-470" width="470" height="38" fill="#795438" stroke="#261b10" stroke-width="4"/>
+      <path d="M-468 5H0" stroke="#e2a66c" stroke-width="5"/>
+    </g>
+    <rect x="0" y="28" width="495" height="529" rx="5" fill="url(#p1-case)" stroke="#1c1716" stroke-width="6"/>
+    <FilamentRack />
+    <rect x="18" y="51" width="463" height="140" rx="2" fill="#37302b" stroke="#171311" stroke-width="5"/>
+    <path d="M30 61H469" stroke="#a98b66" stroke-width="4"/>
+    <path d="M156 114H344" stroke-width="22" stroke="#131110"/>
+    <path d="M156 105H344" stroke-width="12" stroke="#bd9467"/>
+    {[36,445].map(x => <use href="#p1-caster" x={x} y="560"/>)}
+    <rect width="500" height="38" fill="#9b6741" stroke="#392616" stroke-width="4"/>
+    <path transform={top} d="M0 0H500V470H0Z" fill="#ad8057" stroke="#f8c98b" stroke-width="5"/>
+    <path d="M0 8H500" stroke="#e3a367" stroke-width="4"/>
+  </g>
+  <g transform={`${front} translate(${printerX} ${printerY})`}>
+    <P1S />
+  </g>
+  <g id="shelf-print" visibility="hidden" transform={`matrix(${horizontal} ${-rise} 0 ${vertical} 619 224)`}>
+    <ellipse rx="102" ry="15" fill="url(#rack-cast)"/>
+    <use id="p1-souvenir" href="#p1-cat" style="--angled:inline"/>
+  </g>
+  <path id="print-sparkle" opacity="0" fill="#ffdc81" d="M596 171q0 14 10 14-10 0-10 14 0-14-10-14 10 0 10-14ZM638 176q0 18 12 18-12 0-12 18 0-18-12-18 12 0 12-18ZM649 162q0 10 7 10-7 0-7 10 0-10-7-10 7 0 7-10Z"/>
+</g>

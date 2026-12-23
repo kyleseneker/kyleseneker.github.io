@@ -1,0 +1,142 @@
+---
+import { skyline } from '../../data/skyline';
+---
+<dialog id="film" aria-labelledby="film-title">
+  <p class="eyebrow">Movie night · 16 seconds</p>
+  <h2 id="film-title">One Small Box</h2>
+  <svg class="screen" viewBox="0 0 800 450" role="img" aria-label="A black cat blasts off from Kansas City in a cardboard box. On the moon, the tabby is already there, waiting for a friend.">
+    <defs>
+      <radialGradient id="orbit" cx=".7" cy=".75" r=".85">
+        <stop stop-color="#274969"/><stop offset="1" stop-color="#090e23"/>
+      </radialGradient>
+      <linearGradient id="horizon-fade" x2="0" y2="1">
+        <stop stop-color="white" stop-opacity="0"/><stop offset=".23" stop-color="white"/>
+      </linearGradient>
+      <mask id="atmosphere"><rect width="800" height="450" fill="url(#horizon-fade)"/></mask>
+      <linearGradient id="glass" x2=".8" y2="1">
+        <stop stop-color="#c0ecff" stop-opacity=".86"/><stop offset=".36" stop-color="#73beff" stop-opacity=".35"/><stop offset="1" stop-color="#385278" stop-opacity=".8"/>
+      </linearGradient>
+      <linearGradient id="lunar-dust" x2="0" y2="1"><stop stop-color="#f3dfc3"/><stop offset="1" stop-color="#858597"/></linearGradient>
+      <g id="space-cat" stroke="#141626" stroke-width="4" stroke-linejoin="round">
+        <circle cy="-34" r="72" fill="url(#glass)" stroke="#def5ff"/>
+        <path d="M-60-51Q-51-85-21-93M-3-96H6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        <path d="M-36 8Q-38-11-22-21H22Q38-11 36 8" fill="#ec6736"/>
+        <path d="M-46-48Q-49-84-43-84L-20-66Q0-72 20-66L43-84Q49-83 46-48C73 14-73 14-46-48Z" fill="currentColor"/>
+        <path d="M-41-75L-39-57L-29-64ZM41-75L39-57L29-64Z" fill="#ee8e76" stroke="none"/>
+        <g id="cat-eyes">
+          <path d="M-23-43h.1M23-43h.1" stroke="#ffc754" stroke-width="22" stroke-linecap="round"/>
+          <path d="M-23-46v6M23-46v6" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <path d="M-3-33H3L0-30Z" stroke="#ffac95"/>
+        <path d="M-37-30l-21-4m21 10-18 3m92-9 21-4m-21 10 18 3" stroke="#c1cad7" stroke-width="2.5"/>
+        <rect x="-64" y="-9" width="128" height="20" rx="10" fill="#f2f3ed"/>
+        <path d="M-53 1h24m5 0h4" stroke="#e76b32" stroke-width="6"/>
+      </g>
+    </defs>
+    <path fill="url(#orbit)" d="M0 0H800V450H0Z"/>
+    <g id="starlight" fill="#ffe6ba">
+      {Array.from({length: 140}, (_, i) => (
+        <circle cx={(Math.sin(i*9.3)+1)*400} cy={(i*379)%1060-610} r={i%8===0 ? 2.2 : 1.1} opacity={.4+i%5*.15}/>
+      ))}
+    </g>
+    <g id="planet">
+      <circle r="51" fill="#609ecf" stroke="#b7e3ff" stroke-width="4"/>
+      <path d="M-45-24Q-30-52 5-50L21-40 2-30 8-22-18-16-22-3-15 5 5 6 12 16-6 37-7 48-14 41-17 17-33 0Z" fill="#9ccb84"/>
+      <path d="M-47-13h19m23 3h43m-18 6h18M-39 22h41" stroke="#eefaff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M11-49A50 50 0 0 1-1 50Q50 4 11-49" fill="#173464" opacity=".48"/>
+    </g>
+    <g id="launchpad">
+      <image mask="url(#atmosphere)" href={skyline.night} width="800" height="450" preserveAspectRatio="xMidYMid slice" />
+      <path d="M0 351H800V450H0Z" fill="#202334"/>
+      <path d="M0 347H800V363H0Z" fill="#4b4d5b"/>
+      <path d="M0 347H800" stroke="#f7b868" stroke-width="4" stroke-dasharray="74 10"/>
+      <ellipse cx="400" cy="366" rx="133" ry="12" fill="#101424" />
+    </g>
+    <g id="moon-ground">
+      <path d="M-40 331Q395 238 840 337V480H-40Z" fill="url(#lunar-dust)" stroke="#fff4d9" stroke-width="5"/>
+      {[[55,340,48],[99,406,90],[721,371,68],[407,425,105],[474,310,38],[620,440,27],[164,374,12]].map(([cx,cy,rx])=>
+        <g>
+          <ellipse cx={cx} cy={cy+4} rx={rx} ry={rx*.15} fill="#ffefd1"/>
+          <ellipse cx={cx} cy={cy} rx={rx} ry={rx*.15} fill="#828192"/>
+        </g>
+      )}
+      <ellipse cx="264" cy="352" rx="96" ry="11" fill="#6a6175" opacity=".68"/>
+      <ellipse cx="554" cy="348" rx="99" ry="16" fill="#69637b"/>
+      <clipPath id="crater">
+        <path d="M455 155H653V348Q555 370 455 348Z"/>
+      </clipPath>
+      <g clip-path="url(#crater)">
+        <g id="moon-friend">
+          <use href="#space-cat" color="#a99987"/>
+          <path d="M-18-66l3 11m15-12v12m18-11-3 11" stroke="#514136" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-56 39Q-55 6-34 4H34Q54 6 56 39Z" fill="#eff6ff" stroke="#202237" stroke-width="4"/>
+          <path d="M-24 18H24V34H-24Z" fill="#e55b2f"/>
+        </g>
+      </g>
+      <path d="M455 348Q555 370 653 348Q555 383 455 348Z" fill="#ffebcc"/>
+    </g>
+    <g id="box-rocket" stroke="#181627" stroke-width="4" stroke-linejoin="round">
+      <g id="plume" stroke="none">
+        <path d="M-35 65Q-43 105-24 146L-18 123 0 196 18 138 25 154Q41 109 35 65" fill="#ff6028"/>
+        <path d="M-24 65Q-24 107 0 153Q24 107 24 65" fill="#ffbe38"/>
+        <path d="M-16 65Q-16 92 0 121Q16 92 16 65" fill="#fff8c5"/>
+      </g>
+      <path d="M-36 52H36L42 76H-42Z" fill="#575262"/>
+      <path d="M-73 0L-92-26H92L73 0Z" fill="#a86436"/>
+      <use href="#space-cat" color="#292a39"/>
+      <path d="M-76 0H76L69 74H-69Z" fill="#e39a55"/>
+      <path d="M-76 0L-118 29H-46L0 0L46 29H118L76 0Z" fill="#ffcf86"/>
+      <path d="M-14 3H14V72H-14Z" fill="#ffcf86" stroke="none"/>
+      <g transform="translate(0 37) rotate(34)" stroke="#732c24" stroke-width="3">
+        <path d="M-11-1L-22 18-7 12H7L22 18 11-1" fill="#fb5734"/>
+        <path d="M0-26Q18-8 8 13H-8Q-18-8 0-26Z" fill="#fff8e5"/>
+        <path d="M0-26L-8-13H8Z" fill="#fa5d36"/>
+        <circle cy="-2" r="5" fill="#94c4e7"/>
+        <path d="M-4 15L0 25 4 15" fill="#ffb644"/>
+      </g>
+      <path d="M-56 43v16m-6-10 6-7 6 7m8-6v16m-6-10 6-7 6 7" fill="none" stroke-width="3"/>
+    </g>
+    <text id="countdown" x="150" y="164" fill="#fff7d5" stroke="#181627" stroke-width="9" paint-order="stroke" font-family="Kalam, sans-serif" font-size="100" text-anchor="middle"></text>
+    <path id="reunion" fill="#ff654c" stroke="#ffe6b3" stroke-width="4" d="M0-10C-26-45-62-9 0 34C62-9 26-45 0-10Z"/>
+  </svg>
+  <div class="choices">
+    <button class="primary" id="roll">Play</button>
+    <input aria-label="Film position in seconds" type="range" id="playhead" min="0" max="16" value="0" step=".1"/>
+    <span id="runtime">0:00 / 0:16</span>
+  </div>
+  <div class="links">
+    <button data-open="lab" id="projector">Server rack →</button>
+    <button data-open="records">Make a soundtrack →</button>
+  </div>
+</dialog>
+<style>
+  :global(#office) #film { width: min(92vw, 810px); }
+  :global(#office) #film .eyebrow { margin-right: 43px; }
+  .screen { display: block; border-radius: 12px; width: 100%; overflow: hidden; background: #0c1223; }
+  .choices { margin-top: 16px; gap: 12px; }
+  #roll { min-width: 5.6em; }
+  input { flex: 1; min-width: 50px; width: 50px; margin: 0; accent-color: var(--rust); }
+  #runtime { font: 13px var(--mono); }
+  @media (max-width: 500px) {
+    :global(#office) #film { padding: 18px; }
+    #runtime { font-size: 11px; }
+    .choices { gap: 6px; }
+  }
+  @media (min-width: 501px) and (max-height: 800px) {
+    :global(#office) #film { width: min(92vw, 810px, (100dvh - 275px) * 1.77 + 40px); padding: 20px; }
+    .choices { margin-top: 12px; }
+  }
+  @media (orientation: landscape) and (min-width: 480px) and (max-height: 630px) {
+    :global(#office) #film[open] {
+      --sidebar: 159px;
+      --compact-width: min(96vw, 940px, 199px + (100dvh - 98px) * 1.77);
+      width: var(--compact-width);
+      padding: 12px;
+      grid-template-rows: auto auto 1fr auto;
+    }
+    .screen { grid-area: 1 / 1 / 4; }
+    .choices { grid-area: 4 / 1; margin-top: 10px; gap: 8px; }
+    #runtime { font-size: 11px; }
+    :global(#office) #film .links { grid-row: 3 / 5; align-self: start; gap: 18px; }
+  }
+</style>

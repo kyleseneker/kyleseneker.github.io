@@ -1,0 +1,30 @@
+---
+import { slope } from '../../data/room';
+
+interface Props { x: number; y: number; bench?: boolean }
+const { x, y, bench } = Astro.props;
+const paper = bench ? 'bench-paper' : 'desk-paper';
+---
+<g transform={`matrix(1 ${-slope} 0 1 ${x} ${y}) rotate(${bench ? 3 : -4})`} class="paper-scrap">
+  <defs>
+    <linearGradient id={paper} x2=".2" y2="1">
+      <stop stop-color="#f6d798"/><stop offset=".19" stop-color="#ffe7b0"/>
+      <stop offset=".89" stop-color="#e7c381"/><stop offset="1" stop-color="#ffebc2"/>
+    </linearGradient>
+  </defs>
+  <path d="M-33-37H34L38 29L23 47H-31Z" fill="#100900" opacity=".64" style="filter:blur(3px)"/>
+  <path d="M-33-40H33L34 26L19 41Q-10 39-35 41Z" fill={`url(#${paper})`} stroke="#9d804f"/>
+  <path d="M34 26L19 41L17 24Z" fill="#ac8759"/>
+  <path d="M34 26L19 41L20 28Z" fill="#fff1c6"/>
+  <path d="M-19-45L19-50L18-46L21-35L-18-31L-17-36Z" fill="#e1c198" stroke="#887452" opacity=".8"/>
+  <g stroke="#483427" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".88">
+    <path d="M-23-22q7-7 11-1t13 0l9 1m6-1 6-1M-23-13l10-1 2 2 5-3 9 2m4-1 14 1M-24-5q4-3 9-1l4 1 10-2"/>
+    {bench ?
+      <path d="M-24 6h15v15h-15zM6 5h15v11H6zM-8 13l12-3m-6-3 6 3-4 6M-17 22v7H9" stroke="#854020"/> :
+      <g stroke-linejoin="round">
+        <path fill="#86a368" stroke="#41553c" d="M-26 20l13-21 10 12 10-15 16 22Z"/>
+        <path d="M-17 30C-13 23 7 33-2 25S6 18 8 13" stroke="#af3e24" stroke-width="3.2"/>
+        <circle cx="18" cy="-5" r="5" fill="#cc5921" stroke="none"/>
+      </g>}
+  </g>
+</g>
