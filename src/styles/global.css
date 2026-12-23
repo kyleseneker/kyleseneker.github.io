@@ -1,29 +1,18 @@
+@import './palette.css';
+
 :root {
   color-scheme: dark;
-  --canvas: #111213;
-  --halo: #302a25;
-  --paper: #202122;
   --paper-2: #2c2d2e;
   --paper-3: #434448;
-  --ink: #fcf8f1;
-  --ink-2: #cccac5;
-  --ink-3: #aaa8a3;
-  --rust: #ffbd54;
   --pine: #ffca73;
-  --orange: #f5784b;
-  --rule: #f6eee12e;
-  --hi: #875025;
   --red: var(--rust);
   --well: #121314;
   --tray: #323334;
   --hover: #454443;
-  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --display: "Space Grotesk Variable", var(--ui);
   --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --condensed: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --label: var(--display);
   --hand: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --frame: clamp(1640px, 80vw, 2220px);
   --gutter: max(5.25vw, (100vw - var(--frame)) / 2);
   font-family: var(--ui);

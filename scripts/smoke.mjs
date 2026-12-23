@@ -42,7 +42,14 @@ export async function checkSite(page, expected = process.env.SITE_RELEASE) {
   const pdf = await page.request.get('/resume.pdf', { timeout: 10000, maxRedirects: 0 });
   assert.equal(pdf.status(), 200, '/resume.pdf');
   assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
-  for (const [path, type] of [['/og.png', /^image\/png$/], [songs[0].url, /^audio\/(mpeg|mp3)$/]]) {
+  for (const [path, type] of [
+    ['/og.png', /^image\/png$/],
+    [songs[0].url, /^audio\/(mpeg|mp3)$/],
+    // The homelab docs and apt page load these.
+    ['/shared/site.css', /^text\/css$/],
+    ['/shared/mkdocs.css', /^text\/css$/],
+    ['/shared/fonts/space-grotesk-latin-wght-normal.woff2', /^font\/woff2$/],
+  ]) {
     const asset = await page.request.head(path, { timeout: 10000, maxRedirects: 0 });
     assert.equal(asset.status(), 200, path);
     assert.match(asset.headers()['content-type']?.split(';')[0] ?? '', type, path);
@@ -62,7 +69,7 @@ async function live(browser) {
     assert.equal(response.status(), 200, response.url());
     const actual = await checkSite(page);
     assert.deepEqual(errors, []);
-    console.log('Verified office, lab, notebook, main pages, PDF, preview and radio asset for', actual);
+    console.log('Verified office, lab, notebook, main pages, PDF, preview, radio and shared styles for', actual);
     if (process.env.GITHUB_STEP_SUMMARY && process.env.SITE_RELEASE) {
       await appendFile(process.env.GITHUB_STEP_SUMMARY, `Verified [the public site](${origin}/) at release \`${actual}\`.\n`);
     }

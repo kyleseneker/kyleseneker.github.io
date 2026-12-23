@@ -8,6 +8,7 @@ export interface Project {
   preview: string;
   story: string;
   reveal: string;
+  docs?: string;
   related?: { href: string; label: string };
   onResume?: boolean;
 }
@@ -47,6 +48,7 @@ export const projects: Project[] = [
     reveal: 'Restart the host',
     related: { href: '/#log', label: 'A letter to core 12' },
     folderNote: 'Three nodes share one power button.',
+    docs: '/homelab/',
     url: 'https://github.com/kyleseneker/homelab',
     description: 'Terraform and Argo CD configuration for my home Kubernetes cluster',
   },

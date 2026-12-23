@@ -1,0 +1,16 @@
+:root {
+  --canvas: #111213;
+  --halo: #302a25;
+  --paper: #202122;
+  --code-bg: #17181a;
+  --ink: #fcf8f1;
+  --ink-2: #cccac5;
+  --ink-3: #aaa8a3;
+  --rust: #ffbd54;
+  --orange: #f5784b;
+  --rule: #f6eee12e;
+  --hi: #875025;
+  --ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display: 'Space Grotesk Variable', var(--ui);
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}

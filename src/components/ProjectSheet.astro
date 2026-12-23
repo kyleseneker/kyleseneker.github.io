@@ -9,7 +9,7 @@ interface Props {
   inRoom?: boolean;
 }
 const { project, inRoom } = Astro.props;
-const { repo, name, story, preview, stack, reveal, related, url } = project;
+const { repo, name, story, preview, stack, reveal, related, docs, url } = project;
 ---
 
 <article class="project-sheet" id={inRoom ? undefined : repo} data-project={repo} hidden={inRoom}>
@@ -17,6 +17,7 @@ const { repo, name, story, preview, stack, reveal, related, url } = project;
     <p>{inRoom ? preview : story}</p>
     <Fragment slot="sources">
       {inRoom && <a href={`/projects/#${repo}`}>Why I built it →</a>}
+      {docs && <a href={docs} target={inRoom ? '_blank' : undefined} data-astro-reload>Read the docs →</a>}
       <a href={url} target={inRoom ? '_blank' : undefined} rel="noopener">GitHub ↗</a>
       {related && <a href={related.href}>{related.label} →</a>}
       {!inRoom && repo === 'homelab' && <a href="/#ms01">Inside the MS-01 →</a>}
