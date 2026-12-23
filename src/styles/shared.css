@@ -1,4 +1,4 @@
-/* The header and single-page styles for the other sites on kyle.seneker.io.
+/* The fonts and header for the other sites on kyle.seneker.io.
    They load this with palette.css as /shared/site.css, so an edit changes all of them. */
 @font-face { font-family: 'Space Grotesk Variable'; src: url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -16,22 +16,6 @@
   .site-bar { gap: 9px; font-size: 19px; }
   .site-bar .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-
-/* Single pages without a docs tool. */
-.site-single { min-height: 100svh; margin: 0; display: flex; flex-direction: column; color: var(--ink-2); font: 400 1.08rem/1.7 var(--ui); background: radial-gradient(ellipse 72vw min(52rem, 85vh) at 68% 12rem, var(--halo), transparent 75%) no-repeat, var(--canvas); }
-.site-single > header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-inline: 5.25vw; padding-block: clamp(14px, 3vh, 30px); }
-.site-single > header > a { color: var(--ink-2); font: 500 .95rem var(--display); text-decoration: none; }
-.site-single main { flex: 1; box-sizing: border-box; width: min(100% - 10.5vw, 54rem); margin-inline: auto; padding-block: clamp(2.5rem, 7svh, 6rem); }
-.site-single h1 { margin: 0 0 1.2rem; color: var(--ink); font: 700 clamp(2.75rem, 6vw, 4.85rem)/1.04 var(--display); letter-spacing: -.055em; }
-.site-single h1::after { content: '.'; color: var(--orange); }
-.site-single .lede { max-width: 39rem; margin: 0 0 2rem; font: 400 clamp(1.09rem, 1.6vw, 1.28rem)/1.52 var(--display); letter-spacing: -.012em; }
-.site-single main a { color: inherit; text-decoration: underline dotted 1px; text-underline-offset: .23em; }
-.site-single a:hover { color: var(--rust); }
-.site-single code { font: .9em var(--mono); overflow-wrap: anywhere; }
-.site-single .buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2.4rem; padding: 0; list-style: none; }
-.site-single .buttons a { display: block; padding: .55rem .9rem; border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); color: var(--ink); font: 550 .95rem/1.4 var(--display); text-decoration: none; }
-.site-single .buttons a:hover { border-color: var(--rust); }
-.site-single .label { display: block; margin-bottom: .3rem; color: var(--rust); font: 500 .83rem/1.6 var(--mono); }
 
 :focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .site-bar :is(a, img) { transition: none; } }

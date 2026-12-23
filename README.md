@@ -52,7 +52,7 @@ npm run dev
 | Books, pennants and 3D prints | `shelf.ts`, `pennants.ts` and `prints.ts` in [`src/data`](src/data) |
 | Notes taped up in each room | [`Notes.astro`](src/components/home/Notes.astro) and [`Sketch.astro`](src/components/home/Sketch.astro) |
 | Search results | [`Explore.astro`](src/components/home/Explore.astro) |
-| Colors and fonts | [`palette.css`](src/styles/palette.css). The homelab docs and apt page use them too |
+| Colors and fonts | [`palette.css`](src/styles/palette.css). The homelab and apt docs use them too |
 
 ### Essays
 
@@ -68,7 +68,7 @@ Reading order, short titles and summaries are in [`src/lib/essay.ts`](src/lib/es
 - **The dialogs** are collected in `Panels.astro`. [`office.ts`](src/scripts/office.ts) opens them, handles the `/#` links and connects the two rooms. Each activity has its own script in [`src/scripts`](src/scripts).
 - **The skyline** is [one SVG](src/art/kansas-city.svg) with day, dusk and night palettes. If a tower moves, move its beacon in `window-seat.ts` too.
 - **Moving between pages** keeps the office and radio running, using Astro's client router. Someone who lands on an essay doesn't download the office.
-- **The other sites** on this domain, [homelab](https://kyle.seneker.io/homelab/) and [apt](https://kyle.seneker.io/apt/), live in their own repos and load their look from `/shared/`. That's `palette.css` and [`shared.css`](src/styles/shared.css), plus [`mkdocs.css`](public/shared/mkdocs.css) for docs built with MkDocs. A change there shows up on all of them.
+- **The other sites** on this domain, [homelab](https://kyle.seneker.io/homelab/) and [apt](https://kyle.seneker.io/apt/), live in their own repos and load their look from `/shared/`. That's `palette.css`, [`shared.css`](src/styles/shared.css) and a [MkDocs theme](public/shared/mkdocs.css). A change there shows up on all of them.
 - **Weather** comes from [Open-Meteo](https://open-meteo.com) for a fixed point in Kansas City. If it's down, the clock sets the light.
 - **Anything a visitor makes** stays in their browser's local storage. Shared songs and views travel in the link.
 
