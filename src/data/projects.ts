@@ -23,6 +23,7 @@ export const projects: Project[] = [
     reveal: 'Rebuild the stack',
     related: { href: '/#lab', label: 'Visit the rack' },
     folderNote: 'The last five minutes of rebuilding my media stack.',
+    docs: '/arrchitect/',
     url: 'https://github.com/kyleseneker/arrchitect',
     description: 'Kubernetes resources for configuring and connecting self-hosted media apps',
     onResume: true,

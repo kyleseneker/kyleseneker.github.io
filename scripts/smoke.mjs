@@ -45,7 +45,7 @@ export async function checkSite(page, expected = process.env.SITE_RELEASE) {
   for (const [path, type] of [
     ['/og.png', /^image\/png$/],
     [songs[0].url, /^audio\/(mpeg|mp3)$/],
-    // The homelab and apt docs load these.
+    // The docs sites load these.
     ['/shared/site.css', /^text\/css$/],
     ['/shared/mkdocs.css', /^text\/css$/],
     ['/shared/fonts/space-grotesk-latin-wght-normal.woff2', /^font\/woff2$/],
