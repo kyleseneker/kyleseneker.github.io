@@ -95,7 +95,7 @@ body { background: radial-gradient(ellipse 72vw 34rem at 68% 0, var(--halo), tra
 .md-typeset :is(h1, h2, h3, h4) { color: var(--ink); font-family: var(--display); text-wrap: balance; }
 .md-typeset h1 { margin-bottom: .7em; font-size: 2.35rem; font-weight: 700; letter-spacing: -.05em; line-height: 1.06; }
 .md-content .md-typeset h1::after { content: '.'; color: var(--orange); }
-.md-typeset h1 .headerlink { position: absolute; margin-left: .9rem; }
+.md-typeset h1 .headerlink { display: none; }
 .md-typeset h2 { font-size: 1.4rem; font-weight: 640; letter-spacing: -.035em; }
 .md-typeset h3 { font-size: 1.1rem; font-weight: 620; letter-spacing: -.025em; }
 .md-typeset :is(strong, b) { color: var(--ink); font-weight: 650; }
