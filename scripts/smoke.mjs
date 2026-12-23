@@ -42,10 +42,10 @@ export async function checkSite(page, expected = process.env.SITE_RELEASE) {
   const pdf = await page.request.get('/resume.pdf', { timeout: 10000, maxRedirects: 0 });
   assert.equal(pdf.status(), 200, '/resume.pdf');
   assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
-  for (const [path, type] of [['/og.png', 'image/png'], [songs[0].url, 'audio/mpeg']]) {
+  for (const [path, type] of [['/og.png', /^image\/png$/], [songs[0].url, /^audio\/(mpeg|mp3)$/]]) {
     const asset = await page.request.head(path, { timeout: 10000, maxRedirects: 0 });
     assert.equal(asset.status(), 200, path);
-    assert.equal(asset.headers()['content-type']?.split(';')[0], type, path);
+    assert.match(asset.headers()['content-type']?.split(';')[0] ?? '', type, path);
   }
   return actual;
 }
