@@ -1,6 +1,6 @@
 type Badge = 'power' | 'cat' | 'dogs' | 'stars' | 'dusk' | 'mail' | 'music' | 'pixel' | 'city';
 
-// The black cat follows you to the notebook and laptop.
+// The tuxedo cat follows you to the notebook and laptop.
 let scratches = 0;
 let rewardCat: (() => void) | undefined;
 export function scratchCat() {

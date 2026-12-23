@@ -252,6 +252,19 @@ test('keyboard visitors can bypass or explore the entire room', async t => {
   }
 });
 
+test('petting both dogs and both cats across the rooms earns their stickers', async t => {
+  const page = await visit(t);
+  const pet = name => page.getByRole('button', { name: 'Pet the ' + name, exact: true }).click();
+  await pet('pit bull mix');
+  await pet('black terrier mix');
+  await page.waitForSelector('[data-sticker=dogs]:not(.locked)', { state: 'attached' });
+  await pet('tuxedo cat');
+  await pet('orange cat');
+  await page.click('[data-go=homelab]');
+  await pet('stowaway');
+  await page.waitForSelector('[data-sticker=cat]:not(.locked)', { state: 'attached' });
+});
+
 const deskDestinations = {
   trail: '#shelf[open] [data-book=camp][aria-pressed=true]',
   rocket: '#film[open]',
