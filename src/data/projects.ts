@@ -75,6 +75,7 @@ export const projects: Project[] = [
     reveal: 'Try the editor',
     related: { href: '/#keys', label: 'Race the cat' },
     folderNote: 'A terminal editor you can quit with :wq.',
+    docs: '/goedit/',
     url: 'https://github.com/kyleseneker/goedit',
     description: 'A Vim-inspired terminal editor written in Go',
   },
