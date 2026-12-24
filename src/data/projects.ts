@@ -36,6 +36,7 @@ export const projects: Project[] = [
     story: 'I wanted to write an eBPF probe and its userspace loader in Go. TinyGo gets the probe as far as LLVM IR. From there, tinybpf builds a BPF ELF object and reads it back to generate the loader. Each map gets its own field, which means the Go compiler can tell me when I’ve misspelled one.',
     reveal: 'Follow the build',
     folderNote: 'An eBPF probe and loader, both written in Go.',
+    docs: '/tinybpf/',
     url: 'https://github.com/kyleseneker/tinybpf',
     description: 'A toolchain for compiling eBPF with TinyGo and generating typed Go loaders',
     onResume: true,
