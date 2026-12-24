@@ -71,7 +71,7 @@ export const projects: Project[] = [
     repo: 'goedit',
     stack: 'Go · Terminal',
     preview: 'Edit my weekend plans. Press Esc, then type :wq to save or :q! to leave them alone.',
-    story: 'Type a line, backspace over the whole thing and type it again. In canonical mode the terminal driver keeps all that indecision to itself. An editor needs to see every keystroke. Getting the terminal into raw mode was the start of a small editor in Go, with three modes and some familiar key bindings from Vim.',
+    story: 'Type a line, backspace over the whole thing and type it again. In canonical mode the terminal driver keeps all that indecision to itself. An editor needs to see every keystroke, so goedit, my take on Vim, started with getting the terminal into raw mode. It has split windows and project search now, but it still thinks in keystrokes. When I repeat a change with the period key, it just types the whole thing again.',
     reveal: 'Try the editor',
     related: { href: '/#keys', label: 'Race the cat' },
     folderNote: 'A terminal editor you can quit with :wq.',
