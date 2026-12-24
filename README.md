@@ -68,7 +68,7 @@ Reading order, short titles and summaries are in [`src/lib/essay.ts`](src/lib/es
 - **The dialogs** are collected in `Panels.astro`. [`office.ts`](src/scripts/office.ts) opens them, handles the `/#` links and connects the two rooms. Each activity has its own script in [`src/scripts`](src/scripts).
 - **The skyline** is [one SVG](src/art/kansas-city.svg) with day, dusk and night palettes. If a tower moves, move its beacon in `window-seat.ts` too.
 - **Moving between pages** keeps the office and radio running, using Astro's client router. Someone who lands on an essay doesn't download the office.
-- **The other sites** on this domain, [homelab](https://kyle.seneker.io/homelab/), [apt](https://kyle.seneker.io/apt/), [arrchitect](https://kyle.seneker.io/arrchitect/) and [tinybpf](https://kyle.seneker.io/tinybpf/), live in their own repos and load their look from `/shared/`. That's `palette.css`, [`shared.css`](src/styles/shared.css) and a [MkDocs theme](public/shared/mkdocs.css). A change there shows up on all of them.
+- **The other sites** on this domain, [homelab](https://kyle.seneker.io/homelab/), [apt](https://kyle.seneker.io/apt/), [Arrchitect](https://kyle.seneker.io/arrchitect/) and [tinybpf](https://kyle.seneker.io/tinybpf/), live in their own repos and load their look from `/shared/`. That's `palette.css`, [`shared.css`](src/styles/shared.css) and a [MkDocs theme](public/shared/mkdocs.css). A change there shows up on all of them.
 - **Weather** comes from [Open-Meteo](https://open-meteo.com) for a fixed point in Kansas City. If it's down, the clock sets the light.
 - **Anything a visitor makes** stays in their browser's local storage. Shared songs and views travel in the link.
 
@@ -80,7 +80,7 @@ A push to `main` runs [the workflow](.github/workflows/deploy.yml), which tests 
 
 The site address comes from the repo's Pages settings. Local builds use `kyle.seneker.io`.
 
-Visitor counts are off unless the `GOATCOUNTER_CODE` Actions variable is set. If it is, the About page says so.
+Visitor counts go to [GoatCounter](https://www.goatcounter.com) while the `GOATCOUNTER_CODE` Actions variable is set, and the About page says so. Clear it and nothing is counted.
 
 ## Credits
 
